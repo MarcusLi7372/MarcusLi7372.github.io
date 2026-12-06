@@ -365,3 +365,5 @@ body.modal .side{z-index:30}
 @media(prefers-reduced-motion:reduce){.tr-item.front .fx i,.tr-item.front .tr-plate,.tr-item.front .tr-plate img{animation:none!important}}
 .mgrid{grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr))}.mi{min-width:0}.mi-sz{flex-wrap:wrap}
 @media(min-width:900px){.ct-hint{right:180px!important;bottom:70px!important}}
+#hero .ln{white-space:nowrap}@media(max-width:899px){.ct-head h1{font-size:clamp(30px,10vw,40px)}}
+@media(max-height:800px){.ct-hint,.ct-tip{display:none!important}}

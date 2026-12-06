@@ -74,7 +74,7 @@ $('#copyIg').onclick=async()=>{try{await navigator.clipboard.writeText('@fokingg
   SV.appendChild(mk('circle',{cx,cy,r:P*.74,fill:'none',stroke:'#F2E4CF','stroke-width':2,'stroke-dasharray':'2 9'}));
   const sp=mk('g',{id:'sprk'});const cols=['#D9708F','#F4D35E','#9DBA6A','#C98A4B','#F7CFD8'];for(let k=0;k<46;k++){const a=Math.random()*Math.PI*2,r=P*(.2+Math.random()*.5);sp.appendChild(mk('rect',{x:cx+r*Math.cos(a)-4,y:cy+r*Math.sin(a)-1.5,width:8,height:3,rx:1.5,fill:cols[k%5],transform:`rotate(${Math.random()*180} ${cx+r*Math.cos(a)} ${cy+r*Math.sin(a)})`}))}SV.appendChild(sp);
   SV.appendChild(mk('circle',{cx,cy,r:22,fill:'#E7C37A'}));}
- function geom(){const w=stage.clientWidth,h=stage.clientHeight,ph=w<560;iw=ph?72:112;cx=w/2;cy=h-(ph?70:30);R=Math.max(110,Math.min(ph?w*.42:w*.34,h-(ph?260:280),300));drawStand()}
+ function geom(){const w=stage.clientWidth,h=stage.clientHeight,ph=w<560;iw=ph?72:112;cx=w/2;cy=h-(ph?70:30);const hd=$('.ct-head'),hb=hd?hd.offsetTop+hd.offsetHeight+8:160;iw=Math.max(ph?56:84,Math.min(iw,(cy-hb)*.42));R=Math.max(90,Math.min(ph?w*.42:w*.34,cy-hb-iw*1.12,300));drawStand()}
  function place(){const half=Math.PI/2+.25;let best=-1,bd=9;
   els.forEach((el,i)=>{const a=((base+i*step)%(Math.PI*2)+Math.PI*3)%(Math.PI*2)-Math.PI,aa=Math.abs(a),on=aa<half,x=cx+R*Math.sin(a),y=cy-R*Math.cos(a),k=Math.max(0,1-aa/(Math.PI/2)),sc=.72+(stage.clientWidth<560?.36:.5)*k*k;
    if(aa<bd){bd=aa;best=i}
@@ -116,6 +116,10 @@ $('#copyIg').onclick=async()=>{try{await navigator.clipboard.writeText('@fokingg
   if(it){it.classList.remove('crumb');void it.offsetWidth;it.classList.add('crumb')}$('#ctHint').classList.add('gone')}
  function crumbs(x,y){if(reduce)return;for(let k=0;k<12;k++){const c=document.createElement('i');c.className='crumb-p';c.style.left=x+'px';c.style.top=y+'px';c.style.background=['#C98A4B','#4A2A1E','#F7CFD8','#EFD3A2'][k%4];document.body.appendChild(c);
   const a=-Math.PI/2+(Math.random()-.5)*2.2,d=40+Math.random()*60;c.animate([{transform:'translate(-50%,-50%)'},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+60}px) rotate(${Math.random()*360}deg)`,opacity:0}],{duration:700+Math.random()*300,easing:'cubic-bezier(.2,.6,.4,1)'}).onfinish=()=>c.remove()}}
+ /* first screen fits every device: the stand fills the space between the header and the bottom tabs */
+ function fit(){const top=stage.getBoundingClientRect().top+scrollY,tb=$('.tabs'),fixedTabs=tb&&getComputedStyle(tb).position==='fixed',dock=fixedTabs?innerHeight-tb.getBoundingClientRect().top+8:16;
+  const h=Math.round(Math.max(400,Math.min(innerWidth<900?720:760,innerHeight-top-dock)));stage.style.setProperty('height',h+'px','important')}
+ fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,300));addEventListener('load',fit);
  geom();place();new ResizeObserver(()=>{geom();place()}).observe(stage);requestAnimationFrame(loop);
 })();
 function openSide(){const b=$('#sideBar');b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse')}
