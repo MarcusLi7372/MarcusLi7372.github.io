@@ -903,6 +903,36 @@ body.modal .side{z-index:30}
 .iggrid img{border-radius:50%!important;aspect-ratio:1;object-fit:cover}
 .lb-card img{border-radius:50%;aspect-ratio:1;width:min(100%,420px);height:auto;min-height:0;margin:20px auto;box-shadow:0 0 0 6px #FFFDF9,0 0 0 10px #F7CFD8;align-self:center}
 @media(max-width:700px){.lb-card img{width:min(64vw,260px);margin:18px auto 0}}
+/* LeadFlow: set --lf-accent, --lf-ink, --lf-muted, --lf-card, --lf-line, --lf-field per site */
+.lf{--lf-a:var(--lf-accent,#D9708F);--lf-i:var(--lf-ink,#3E2419);--lf-m:var(--lf-muted,#8A6A58);--lf-c:var(--lf-card,#FFFDF9);--lf-l:var(--lf-line,rgba(62,36,25,.14));--lf-f:var(--lf-field,#fff);background:var(--lf-c);border:1px solid var(--lf-l);border-radius:22px;padding:18px;color:var(--lf-i);text-align:left;margin-top:16px}
+.lf-top{display:grid;gap:8px;margin-bottom:12px}
+.lf-k{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--lf-m)}
+.lf-k b{color:var(--lf-i)}
+.lf-saved{color:var(--lf-a);font-weight:700}
+.lf-bar{height:6px;border-radius:9px;background:var(--lf-l);overflow:hidden}
+.lf-bar i{display:block;height:100%;width:8%;background:var(--lf-a);border-radius:9px;transition:width .45s cubic-bezier(.2,.9,.3,1)}
+.lf-step{animation:lfin .35s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes lfin{from{opacity:0;transform:translateX(18px)}}
+.lf-q{margin:0 0 12px;font-size:20px;line-height:1.25;color:var(--lf-i)}
+.lf-opts{display:grid;gap:8px}
+.lf-o{display:grid;gap:2px;text-align:left;width:100%;border:1.5px solid var(--lf-l);background:var(--lf-f);color:var(--lf-i);border-radius:14px;padding:12px 14px;font:inherit;cursor:pointer;transition:border-color .2s,transform .15s}
+.lf-o b{font-size:16px}.lf-o small{color:var(--lf-m);font-size:13px}
+.lf-o:hover{border-color:var(--lf-a)}.lf-o:active{transform:scale(.98)}
+.lf-o.on{border-color:var(--lf-a);box-shadow:0 0 0 3px color-mix(in srgb,var(--lf-a) 22%,transparent)}
+.lf-in{width:100%;box-sizing:border-box;border:1.5px solid var(--lf-l);background:var(--lf-f);color:var(--lf-i);border-radius:14px;padding:12px 14px;font:inherit;font-size:16px!important;resize:vertical}
+.lf-in:focus{outline:none;border-color:var(--lf-a);box-shadow:0 0 0 3px color-mix(in srgb,var(--lf-a) 22%,transparent)}
+.lf-err{min-height:18px;margin:6px 0 0;font-size:13px;color:#C0392B}
+.lf-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px}
+.lf-next,.lf-again{border:0;background:var(--lf-a);color:#fff;font:inherit;font-weight:700;border-radius:999px;padding:11px 22px;cursor:pointer}
+.lf-next:disabled{opacity:.6}
+.lf-back,.lf-skip{border:0;background:none;color:var(--lf-m);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;padding:6px 0}
+.lf-done b{display:block;font-size:22px;color:var(--lf-a)}.lf-done p{color:var(--lf-m);margin:6px 0 12px}
+.lf-muted{color:var(--lf-m);font-size:14px}
+.lf-lead{border:1px solid var(--lf-l);border-radius:14px;padding:10px 12px;margin:8px 0;background:var(--lf-f)}
+.lf-lead.part{border-style:dashed}
+.lf-lh{display:flex;justify-content:space-between;gap:8px;margin-bottom:4px}.lf-lh b{color:var(--lf-a);font-size:14px}.lf-lh small{color:var(--lf-m)}
+.lf-lr{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px;font-size:13px}.lf-lr span{color:var(--lf-m)}.lf-lr p{margin:0;overflow-wrap:anywhere}
+#lfBox{--lf-accent:var(--rasp);--lf-ink:var(--ink);--lf-muted:var(--muted);--lf-card:var(--white);--lf-line:var(--line)}#lfBox .lf-q{font-family:var(--brush);font-weight:400;font-size:26px;color:var(--rasp)}.lf-ah{font-family:var(--brush);color:var(--rasp);font-weight:400;font-size:26px;margin:14px 0 0}
 </style>
 
 <div class="loader" id="loader" role="status" aria-label="Loading Foking Good Treats">
@@ -1098,7 +1128,7 @@ body.modal .side{z-index:30}
           <div class="seg ao-seg" id="aoSeg" role="group" aria-label="Order status"><button data-f="pending" aria-pressed="true">Pending</button><button data-f="confirmed" aria-pressed="false">Confirmed</button><button data-f="paid" aria-pressed="false">Paid</button><button data-f="all" aria-pressed="false">All</button></div>
           <div id="aoList"><p class="muted">No orders yet.</p></div>
         </div>
-        <div class="admin" id="adminBox" hidden>
+        <div class="admin" id="adminBox" hidden><h3 class="lf-ah">messages</h3><div class="lf-admin"><button type="button" class="lf-next" id="lfLoad" style="margin:10px 0">See messages</button><div id="lfLeads"></div></div>
           <h3>stamp treat cards</h3>
           <p class="muted">Search by name, email, Instagram, card code or order code.</p>
           <input class="inp" id="adSearch" placeholder="Search customers" autocomplete="off">
@@ -1118,6 +1148,7 @@ body.modal .side{z-index:30}
         <p>Questions, big orders or allergies: send a DM anytime. Proudly supporting <a href="https://www.instagram.com/foking.good.nails/" target="_blank" rel="noopener" style="color:var(--rasp)">@foking.good.nails</a> too.</p>
         <div class="row"><a class="btn btn-fill" href="https://ig.me/m/fokinggoodtreats" target="_blank" rel="noopener">Message us</a><a class="btn btn-line" href="https://www.instagram.com/fokinggoodtreats/" target="_blank" rel="noopener">View Instagram</a></div>
         <button class="copy" id="copyIg" type="button">copy @fokinggoodtreats</button>
+        <div id="lfBox"></div>
         <a class="iggrid" href="https://www.instagram.com/fokinggoodtreats/" target="_blank" rel="noopener" aria-label="Open @fokinggoodtreats on Instagram" id="iggrid"></a>
       </div>
       <div class="rules" data-stagger>
@@ -1532,6 +1563,62 @@ go(1);show(location.hash.slice(1)||'home');setTimeout(moveInd,300);
 var p=seen?fetch(U+"site_views?select=views&site=eq."+S,{headers:H}).then(function(r){return r.json()}).then(function(j){return j&&j[0]&&j[0].views}):fetch(U+"rpc/bump_view",{method:"POST",headers:H,body:JSON.stringify({p_site:S})}).then(function(r){return r.json()}).then(function(v){try{sessionStorage.setItem("vc_"+S,"1")}catch(e){}return v});
 p.then(function(v){v=Number(v);if(!v)return;var box=document.getElementById("viewCount"),el=document.getElementById("viewNum");if(!box)return;box.hidden=false;var t0=performance.now(),d=1200,rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
 (function f(n){var k=rm?1:Math.min(1,(n-t0)/d),e=1-Math.pow(1-k,3);el.textContent=Math.round(v*e).toLocaleString();if(k<1)requestAnimationFrame(f)})(t0)}).catch(function(){})})();</script>
+<script>/* LeadFlow: one question at a time, starts with what they need, then how to reach them.
+   Every answer is saved the moment it's given (Supabase save_lead), so a half-finished form is still a lead.
+   Usage: LeadFlow(el,{site:'fgn',email:'owner@x.com',cc:'',title:'',questions:[...]})
+   question: {id,q,type:'choice'|'text'|'email'|'contact'|'long',options:[[value,label,sub?]],optional,ph} */
+(function(){
+var SB='https://exeupgnbqonkvcvseqmg.supabase.co',KEY='sb_publishable_rluAQ_DgrbSN16phZasCuQ_gTMgxbmR';
+function uid(){try{return crypto.randomUUID()}catch(e){return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0;return (c=='x'?r:(r&3|8)).toString(16)})}}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+window.LeadFlow=function(el,cfg){
+ var Q=cfg.questions,ans={},step=0,store='lf-'+cfg.site,id,saveT;
+ try{var s=JSON.parse(localStorage.getItem(store)||'null');if(s&&!s.done){id=s.id;ans=s.ans||{};step=Math.min(s.step||0,Q.length-1)}}catch(e){}
+ id=id||uid();
+ function keep(done){try{localStorage.setItem(store,JSON.stringify({id:id,ans:ans,step:step,done:!!done}))}catch(e){}}
+ function save(done){keep(done);var filled=Object.keys(ans).filter(function(k){return ans[k]!==''}).length;if(!filled)return Promise.resolve();
+  return fetch(SB+'/rest/v1/rpc/save_lead',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_id:id,p_site:cfg.site,p_answers:ans,p_step:filled,p_done:!!done})}).catch(function(){})}
+ el.classList.add('lf');
+ el.innerHTML='<div class="lf-top"><div class="lf-k"><b class="lf-n"></b><span class="lf-saved" aria-live="polite"></span></div><div class="lf-bar"><i></i></div></div><div class="lf-body"></div>';
+ var body=el.querySelector('.lf-body');
+ function savedTxt(){var n=Object.keys(ans).filter(function(k){return ans[k]!==''}).length;el.querySelector('.lf-saved').textContent=n?n+' of '+Q.length+' answers saved':''}
+ function render(){var q=Q[step];el.querySelector('.lf-n').textContent='Step '+(step+1)+' of '+Q.length;el.querySelector('.lf-bar i').style.width=((step)/Q.length*100+8)+'%';savedTxt();
+  var h='<div class="lf-step"><h3 class="lf-q">'+esc(typeof q.q==='function'?q.q(ans):q.q)+'</h3>';
+  if(q.type==='choice'){h+='<div class="lf-opts">'+q.options.map(function(o){return '<button type="button" class="lf-o'+(ans[q.id]===o[0]?' on':'')+'" data-v="'+esc(o[0])+'"><b>'+esc(o[1]||o[0])+'</b>'+(o[2]?'<small>'+esc(o[2])+'</small>':'')+'</button>'}).join('')+'</div>'}
+  else{var t=q.type==='email'?'email':q.type==='contact'?'text':'text';h+=(q.type==='long'?'<textarea class="lf-in" rows="3"':'<input class="lf-in" type="'+t+'"'+(q.type==='email'?' autocomplete="email"':q.type==='contact'?' autocomplete="email"':' autocomplete="name"'))+' placeholder="'+esc(q.ph||'')+'" maxlength="'+(q.type==='long'?600:120)+'"'+(q.type==='long'?'>'+esc(ans[q.id]||'')+'</textarea>':' value="'+esc(ans[q.id]||'')+'">')}
+  h+='<p class="lf-err" role="alert"></p><div class="lf-nav">'+(step?'<button type="button" class="lf-back">Back</button>':'<span></span>')+(q.type==='choice'?'<span></span>':'<button type="button" class="lf-next">'+(step===Q.length-1?(cfg.sendLabel||'Send'):'Next')+'</button>')+'</div>'+(q.optional?'<button type="button" class="lf-skip">Skip</button>':'')+'</div>';
+  body.innerHTML=h;var inp=body.querySelector('.lf-in');
+  body.querySelectorAll('.lf-o').forEach(function(b){b.onclick=function(){ans[q.id]=b.dataset.v;b.classList.add('on');save();setTimeout(next,220)}});
+  if(inp){inp.addEventListener('input',function(){ans[q.id]=inp.value.trim();clearTimeout(saveT);saveT=setTimeout(function(){save();savedTxt()},600)});inp.addEventListener('keydown',function(e){if(e.key==='Enter'&&q.type!=='long'){e.preventDefault();next()}});if(cfg.focus!==false&&step)setTimeout(function(){inp.focus({preventScroll:true})},60)}
+  var nb=body.querySelector('.lf-next');if(nb)nb.onclick=function(){next()};var bb=body.querySelector('.lf-back');if(bb)bb.onclick=function(){step--;keep();render()};
+  var sk=body.querySelector('.lf-skip');if(sk)sk.onclick=function(){ans[q.id]='';next(true)}}
+ function err(m){var e=body.querySelector('.lf-err');if(e)e.textContent=m;return false}
+ function valid(q){var v=(ans[q.id]||'').trim();if(!v&&q.optional)return true;if(!v)return err(q.type==='choice'?'Pick one to keep going.':'Please fill this in.');
+  if(q.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))return err('That email doesn\'t look right.');
+  if(q.type==='contact'&&!(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)||/^@?[A-Za-z0-9._]{2,30}$/.test(v)||/^[+\d][\d\s().-]{6,}$/.test(v)))return err('Add an email, phone number or @instagram.');return true}
+ function next(skip){var q=Q[step];if(!skip&&!valid(q))return;save();if(step<Q.length-1){step++;keep();render();return}send()}
+ function send(){var b=body.querySelector('.lf-next');if(b){b.disabled=true;b.textContent='Sending...'}
+  var data={_subject:(cfg.subject||'New message')+': '+(ans[Q[0].id]||''),_captcha:'false',_template:'table'};
+  if(cfg.cc)data._cc=cfg.cc;Q.forEach(function(q){data[q.label||q.id]=ans[q.id]||'-'});var reply=Q.map(function(q){return ans[q.id]}).filter(function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v||'')})[0];if(reply)data._replyto=reply;
+  var go=cfg.email?fetch('https://formsubmit.co/ajax/'+encodeURIComponent(cfg.email),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)}).then(function(r){if(!r.ok)throw 0}):Promise.resolve();
+  go.then(function(){return save(true)}).then(function(){el.querySelector('.lf-bar i').style.width='100%';el.querySelector('.lf-n').textContent='Sent';el.querySelector('.lf-saved').textContent='';
+   body.innerHTML='<div class="lf-done"><b>'+esc(cfg.doneTitle||'Sent!')+'</b><p>'+esc(cfg.doneText||'Thanks! You\'ll hear back soon.')+'</p><button type="button" class="lf-again">Send another</button></div>';
+   body.querySelector('.lf-again').onclick=function(){ans={};step=0;id=uid();keep();render()};id=uid();ans={};step=0;keep();if(cfg.onSent)cfg.onSent()})
+  .catch(function(){if(b){b.disabled=false;b.textContent=cfg.sendLabel||'Send'}err(cfg.failText||'That didn\'t send. Your answers are saved, so try again in a moment.')})}
+ render();return {reset:function(){ans={};step=0;render()},pick:function(v){ans[Q[0].id]=v;save();step=Math.max(step,1);keep();render()}};
+};
+/* owner view: list partial and finished leads (needs a signed-in admin Supabase client) */
+window.LeadList=async function(el,sb,site,labels){if(!el||!sb)return;el.innerHTML='<p class="lf-muted">Loading messages...</p>';
+ var r=await sb.rpc('list_leads',{p_site:site});if(r.error){el.innerHTML='';return}var rows=r.data||[];
+ if(!rows.length){el.innerHTML='<p class="lf-muted">No messages yet.</p>';return}
+ el.innerHTML=rows.map(function(x){var a=x.answers||{},d=new Date(x.updated_at);return '<div class="lf-lead'+(x.done?'':' part')+'"><div class="lf-lh"><b>'+(x.done?'Sent':'Left halfway')+'</b><small>'+d.toLocaleDateString('en-CA',{month:'short',day:'numeric'})+' '+d.toLocaleTimeString('en-CA',{hour:'numeric',minute:'2-digit'})+'</small></div>'+Object.keys(a).filter(function(k){return a[k]}).map(function(k){return '<div class="lf-lr"><span>'+esc((labels&&labels[k])||k)+'</span><p>'+esc(a[k])+'</p></div>'}).join('')+'</div>'}).join('')};
+})();
+</script>
+<script>LeadFlow(document.getElementById('lfBox'),{site:'fgt',email:'',subject:'New message',sendLabel:'Send',doneText:"Thanks! We'll get back to you soon.",questions:[
+ {id:'need',label:'About',q:'What can we help with?',type:'choice',options:[['Order question','A question about my order'],['Big or custom order','Big or custom order','Parties, events, gifts'],['Allergies','Allergies and ingredients'],['Something else','Something else']]},
+ {id:'reply',label:'Reply to',q:'Where should we reply?',type:'contact',ph:'Email, phone or @instagram'},
+ {id:'details',label:'Details',q:'Anything else we should know?',type:'long',optional:true,ph:'Dates, how many, flavours...'}]});
+(function(){var b=document.getElementById('lfLoad');if(!b)return;b.onclick=function(){if(!window.supabase)return;var c=window.__lfsb||(window.__lfsb=supabase.createClient('https://exeupgnbqonkvcvseqmg.supabase.co','sb_publishable_rluAQ_DgrbSN16phZasCuQ_gTMgxbmR'));LeadList(document.getElementById('lfLeads'),c,'fgt',{need:'About',reply:'Reply to',details:'Details'})}})();</script>
 
 </body>
 </html>
