@@ -984,10 +984,10 @@ updCount();
   if(!email||!$('#aEmail').checkValidity()){$('#aErr').textContent='Please enter a valid email.';return}if(pw.length<6){$('#aErr').textContent='Your password needs at least 6 characters.';return}
   const btn=$('#aGo');btn.disabled=true;
   if(mode==='up'){const name=$('#aName').value.trim();if(!name){$('#aErr').textContent='Please add your name.';btn.disabled=false;return}
-   const {data,error}=await sb.auth.signUp({email,password:pw,options:{data:{name,instagram:$('#aIg').value.trim()},emailRedirectTo:location.origin+'/#account'}});btn.disabled=false;
+   const {data,error}=await sb.auth.signUp({email,password:pw,options:{data:{name,instagram:$('#aIg').value.trim()},emailRedirectTo:location.origin+location.pathname+'#account'}});btn.disabled=false;
    if(error){$('#aErr').textContent=error.message;return}if(data.session){load();toast('Welcome!')}else{const r=await sb.auth.signInWithPassword({email,password:pw});if(r.error)$('#aErr').textContent=r.error.message;else{load();toast('Welcome!')}}}
   else{const {error}=await sb.auth.signInWithPassword({email,password:pw});btn.disabled=false;if(error){$('#aErr').textContent='Wrong email or password.';return}$('#aPass').value='';load()}});
- $('#aForgot').onclick=async()=>{const email=$('#aEmail').value.trim();if(!email){$('#aErr').textContent='Type your email above first.';return}if(!sb)return;await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/#account'});$('#aOk').textContent='If that email has an account, a reset link is on its way.'};
+ $('#aForgot').onclick=async()=>{const email=$('#aEmail').value.trim();if(!email){$('#aErr').textContent='Type your email above first.';return}if(!sb)return;await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname+'#account'});$('#aOk').textContent='If that email has an account, a reset link is on its way.'};
  $('#signOut').onclick=async()=>{await sb.auth.signOut();load();toast('Signed out')};
  if(sb){sb.auth.onAuthStateChange(async(ev)=>{if(ev==='PASSWORD_RECOVERY'){nav('account');setTimeout(async()=>{const pw=window.prompt('Choose a new password (at least 6 characters)');if(pw&&pw.length>=6){const {error}=await sb.auth.updateUser({password:pw});toast(error?"Couldn't change your password":'Password changed')}},300)}if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')load()});load()}
  else{$('#acctBtn').hidden=true}
