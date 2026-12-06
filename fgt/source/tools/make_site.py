@@ -48,7 +48,6 @@ s = s[:i] + '''<a href="#home" data-v="home"><svg viewBox="0 0 24 24"><path d="M
 replace_between('  <!-- HOME -->', '  <!-- ACCOUNT -->', '''  <!-- HOME -->
   <section class="view" data-view="home">
     <div class="bunting" aria-hidden="true"></div>
-    <div class="preview-note" role="note"><b>Preview</b> A sample site made for @fokinggoodtreats by Stars &amp; Sites. Prices and photos are from the Instagram page.</div>
     <div class="counter" id="counter">
       <div class="ct-stage" id="ctStage">
         <div class="ct-head"><div class="kick">homemade treats · Yonge &amp; Steeles</div><h1 id="hero"><span class="ln">foking</span> <span class="ln">good treats</span></h1><p>Spin the treat stand. Tap a treat or drag it into the bag.</p></div>
@@ -86,7 +85,7 @@ replace_between('  <!-- HOME -->', '  <!-- ACCOUNT -->', '''  <!-- HOME -->
             <label class="field"><b>Email</b><input class="inp" id="fEmail" type="email" autocomplete="email" maxlength="120"></label>
             <label class="field"><b>Instagram</b><small>optional</small><input class="inp" id="fIg" placeholder="@yourname" maxlength="60"></label>
             <label class="field"><b>Anything else?</b><small>allergies, a note for the box</small><textarea class="inp" id="fNotes" maxlength="300"></textarea></label>
-            <label class="agree"><input type="checkbox" id="fAgree"> I agree to the <a href="#contact">order policies</a> and to my details being used to fill my order.</label>
+            <label class="agree"><input type="checkbox" id="fAgree"><span>I agree to the <a href="#contact">order policies</a> and to my details being used to fill my order.</span></label>
             <p class="err" id="err4"></p>
             <button class="btn btn-fill side-go" id="sendBtn" type="button">Place my order</button>
             <button class="copy" id="editBox" type="button">Change my box</button>
@@ -111,6 +110,7 @@ replace_between('  <!-- HOME -->', '  <!-- ACCOUNT -->', '''  <!-- HOME -->
         <p id="packMsg">packing your order...</p>
       </div>
     </div>
+    <div class="preview-note" role="note"><b>Preview</b> A sample site made for @fokinggoodtreats by Stars &amp; Sites. Prices and photos are from the Instagram page.</div>
     <div class="quick home-quick" data-stagger>
       <a href="#menu"><b>from $7</b><span>half a dozen</span></a>
       <a href="#menu"><b>Mon to Fri</b><span>order 9am to 5pm</span></a>

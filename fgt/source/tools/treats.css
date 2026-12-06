@@ -291,3 +291,30 @@ body.modal .side{z-index:30}
 .policies summary{cursor:pointer;font-weight:700;color:var(--ink)}
 .policies details p{margin:8px 0 0;font-size:14px;color:var(--muted);line-height:1.55}
 .agree{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--muted)}.agree input{width:18px;height:18px;margin-top:1px;accent-color:var(--rasp);flex:none}.agree a{color:var(--rasp-2)}
+
+/* layout fixes: phones and tablets */
+.preview-note{margin:18px 0 0}
+@media(max-width:899px){
+ .home>.bunting,.view[data-view="home"]>.bunting{display:none}
+ .counter{padding-top:6px;padding-bottom:20px}
+ .ct-stage{height:clamp(460px,calc(100svh - 176px),660px)!important}
+ .side{transition:transform .3s cubic-bezier(.2,.9,.3,1),opacity .25s}
+ .side.open{z-index:60}
+ .side.open .side-in{max-height:min(56svh,520px)}
+ .home-quick{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .home-quick a{padding:12px 10px}.home-quick b{font-size:22px!important;line-height:1.05}.home-quick span{font-size:12px}
+}
+@media(min-width:560px) and (max-width:899px){.ct-stage{height:min(640px,calc(100svh - 176px))!important}}
+@media(min-width:900px){.ct-hint{right:176px;bottom:176px}}
+@media(max-width:899px){
+ .side{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;top:auto!important;margin-top:10px;z-index:1!important;transform:none!important;opacity:1!important}
+ .side.open .side-in{max-height:none;overflow:visible}
+ .counter{padding-bottom:10px!important}
+}
+/* app feel: buttons squish, the total rolls */
+.btn,.pill,.tr-plate,.stand-b,.qty button,.sl-sz button,.side-bar,.tabs a{transition:transform .18s cubic-bezier(.2,.9,.3,1.6)}
+.btn:active,.pill:active,.stand-b:active,.qty button:active,.sl-sz button:active,.side-bar:active,.tabs a:active{transform:scale(.92,.88)}
+.tr-plate:active{transform:scale(.9)}
+.roll{display:inline-block;height:1em;line-height:1;overflow:hidden;vertical-align:-.12em}
+.roll>span{display:block;transition:transform .6s cubic-bezier(.2,.9,.3,1.15)}
+.roll i{display:block;height:1em;font-style:normal}

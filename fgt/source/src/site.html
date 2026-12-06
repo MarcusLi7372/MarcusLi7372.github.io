@@ -751,6 +751,33 @@ body.modal .side{z-index:30}
 .policies summary{cursor:pointer;font-weight:700;color:var(--ink)}
 .policies details p{margin:8px 0 0;font-size:14px;color:var(--muted);line-height:1.55}
 .agree{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--muted)}.agree input{width:18px;height:18px;margin-top:1px;accent-color:var(--rasp);flex:none}.agree a{color:var(--rasp-2)}
+
+/* layout fixes: phones and tablets */
+.preview-note{margin:18px 0 0}
+@media(max-width:899px){
+ .home>.bunting,.view[data-view="home"]>.bunting{display:none}
+ .counter{padding-top:6px;padding-bottom:20px}
+ .ct-stage{height:clamp(460px,calc(100svh - 176px),660px)!important}
+ .side{transition:transform .3s cubic-bezier(.2,.9,.3,1),opacity .25s}
+ .side.open{z-index:60}
+ .side.open .side-in{max-height:min(56svh,520px)}
+ .home-quick{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .home-quick a{padding:12px 10px}.home-quick b{font-size:22px!important;line-height:1.05}.home-quick span{font-size:12px}
+}
+@media(min-width:560px) and (max-width:899px){.ct-stage{height:min(640px,calc(100svh - 176px))!important}}
+@media(min-width:900px){.ct-hint{right:176px;bottom:176px}}
+@media(max-width:899px){
+ .side{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;top:auto!important;margin-top:10px;z-index:1!important;transform:none!important;opacity:1!important}
+ .side.open .side-in{max-height:none;overflow:visible}
+ .counter{padding-bottom:10px!important}
+}
+/* app feel: buttons squish, the total rolls */
+.btn,.pill,.tr-plate,.stand-b,.qty button,.sl-sz button,.side-bar,.tabs a{transition:transform .18s cubic-bezier(.2,.9,.3,1.6)}
+.btn:active,.pill:active,.stand-b:active,.qty button:active,.sl-sz button:active,.side-bar:active,.tabs a:active{transform:scale(.92,.88)}
+.tr-plate:active{transform:scale(.9)}
+.roll{display:inline-block;height:1em;line-height:1;overflow:hidden;vertical-align:-.12em}
+.roll>span{display:block;transition:transform .6s cubic-bezier(.2,.9,.3,1.15)}
+.roll i{display:block;height:1em;font-style:normal}
 </style>
 
 <div class="loader" id="loader" role="status" aria-label="Loading Foking Good Treats">
@@ -815,7 +842,6 @@ body.modal .side{z-index:30}
   <!-- HOME -->
   <section class="view" data-view="home">
     <div class="bunting" aria-hidden="true"></div>
-    <div class="preview-note" role="note"><b>Preview</b> A sample site made for @fokinggoodtreats by Stars &amp; Sites. Prices and photos are from the Instagram page.</div>
     <div class="counter" id="counter">
       <div class="ct-stage" id="ctStage">
         <div class="ct-head"><div class="kick">homemade treats · Yonge &amp; Steeles</div><h1 id="hero"><span class="ln">foking</span> <span class="ln">good treats</span></h1><p>Spin the treat stand. Tap a treat or drag it into the bag.</p></div>
@@ -853,7 +879,7 @@ body.modal .side{z-index:30}
             <label class="field"><b>Email</b><input class="inp" id="fEmail" type="email" autocomplete="email" maxlength="120"></label>
             <label class="field"><b>Instagram</b><small>optional</small><input class="inp" id="fIg" placeholder="@yourname" maxlength="60"></label>
             <label class="field"><b>Anything else?</b><small>allergies, a note for the box</small><textarea class="inp" id="fNotes" maxlength="300"></textarea></label>
-            <label class="agree"><input type="checkbox" id="fAgree"> I agree to the <a href="#contact">order policies</a> and to my details being used to fill my order.</label>
+            <label class="agree"><input type="checkbox" id="fAgree"><span>I agree to the <a href="#contact">order policies</a> and to my details being used to fill my order.</span></label>
             <p class="err" id="err4"></p>
             <button class="btn btn-fill side-go" id="sendBtn" type="button">Place my order</button>
             <button class="copy" id="editBox" type="button">Change my box</button>
@@ -878,6 +904,7 @@ body.modal .side{z-index:30}
         <p id="packMsg">packing your order...</p>
       </div>
     </div>
+    <div class="preview-note" role="note"><b>Preview</b> A sample site made for @fokinggoodtreats by Stars &amp; Sites. Prices and photos are from the Instagram page.</div>
     <div class="quick home-quick" data-stagger>
       <a href="#menu"><b>from $7</b><span>half a dozen</span></a>
       <a href="#menu"><b>Mon to Fri</b><span>order 9am to 5pm</span></a>
@@ -1167,11 +1194,17 @@ $('#copyIg').onclick=async()=>{try{await navigator.clipboard.writeText('@fokingg
   const a=-Math.PI/2+(Math.random()-.5)*2.2,d=40+Math.random()*60;c.animate([{transform:'translate(-50%,-50%)'},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+60}px) rotate(${Math.random()*360}deg)`,opacity:0}],{duration:700+Math.random()*300,easing:'cubic-bezier(.2,.6,.4,1)'}).onfinish=()=>c.remove()}}
  geom();place();new ResizeObserver(()=>{geom();place()}).observe(stage);requestAnimationFrame(loop);
 })();
-function openSide(){/* desktop sidebar is always there; on phones the bar pulses */const b=$('#sideBar');b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse')}
+function openSide(){const b=$('#sideBar');b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse')}
+/* the floating box bar only shows while the stand is on screen, so it never covers other text */
+(()=>{const c=$('#counter');if(!c||!('IntersectionObserver' in window))return;new IntersectionObserver(es=>{es.forEach(e=>{document.body.classList.toggle('atCounter',e.isIntersecting)})},{threshold:.25}).observe(c)})();
 $('#sideBar').onclick=()=>{const s=$('#side'),o=!s.classList.contains('open');s.classList.toggle('open',o);$('#sideBar').setAttribute('aria-expanded',o);document.body.classList.toggle('sheet',o)};
 let pick='',orderCode='',stage2=false;
+/* slot-roll: the total rolls like a slot machine when it changes */
+function rollTo(el,txt){if(el.dataset.v===txt)return;el.dataset.v=txt;if(reduce||!el.isConnected){el.textContent=txt;return}
+ el.innerHTML=[...txt].map(ch=>/\d/.test(ch)?`<span class="roll"><span style="transform:translateY(-${+ch*10}%)">${'0123456789'.split('').map(d=>'<i>'+d+'</i>').join('')}</span></span>`:`<span>${ch}</span>`).join('');
+ el.querySelectorAll('.roll>span').forEach((s,k)=>{const y=s.style.transform;s.style.transform='translateY(0)';s.style.transitionDelay=(k*60)+'ms';requestAnimationFrame(()=>requestAnimationFrame(()=>s.style.transform=y))})}
 function renderSide(){const n=box.reduce((t,l)=>t+l.q,0),tot=money(boxTotal());
- $('#bagN').textContent=n;$('#bagN').hidden=!n;$('#sbCnt').textContent=n+(n===1?' item':' items');$('#sbTot').textContent=tot;$('#sideTot').textContent=tot;$('#sideCnt').textContent=n?n+(n===1?' item':' items'):'empty';
+ $('#bagN').textContent=n;$('#bagN').hidden=!n;$('#sbCnt').textContent=n+(n===1?' item':' items');$('#sbTot').textContent=tot;rollTo($('#sideTot'),tot);$('#sideCnt').textContent=n?n+(n===1?' item':' items'):'empty';
  $('#packBtn').disabled=!n;$('#bigNote').hidden=dozens()<=2;
  if(!n&&stage2){stage2=false;$('#checkout').hidden=true;$('#packBtn').hidden=false}
  $('#sideList').innerHTML=n?box.map((l,i)=>{const m=byId(l.id),z=m.sz[l.s];return `<div class="sl" data-i="${i}"><img alt="" src="${photo(m)}"><div class="sl-m"><b>${m.n}</b><div class="sl-sz">${m.sz.map((x,k)=>`<button type="button" data-s="${k}" aria-pressed="${k===l.s}">${x[0].replace('1 cake, about 16 squares','whole cake')}</button>`).join('')}</div><div class="sl-row"><span class="qty"><button type="button" data-d="-1" aria-label="One less">−</button><span>${l.q}</span><button type="button" data-d="1" aria-label="One more">+</button></span><strong>${money(z[1]*l.q)}</strong></div></div></div>`}).join('')
@@ -1185,7 +1218,7 @@ function pickupDays(){const d=new Date(),day=d.getDay();let toSat=(6-day+7)%7;if
 pickupDays().forEach(t=>{const b=document.createElement('button');b.type='button';b.className='pill';b.textContent=t;b.setAttribute('aria-pressed','false');b.onclick=()=>{pick=t;$$('#pDays .pill').forEach(x=>x.setAttribute('aria-pressed',x===b))};$('#pDays').appendChild(b)});
 const lines=()=>box.map(l=>{const m=byId(l.id),z=m.sz[l.s];return `${l.q} x ${z[0]} ${m.n} (${money(z[1]*l.q)})`});
 /* pack my order: treats drop into her box, the flaps close, the sticker goes on */
-$('#packBtn').onclick=()=>{if(!box.length)return;const P=$('#pack'),I=$('#pbItems');I.innerHTML='';P.hidden=false;document.body.classList.add('modal');$('#pbox').classList.remove('shut');$('#packMsg').textContent='packing your order...';
+$('#packBtn').onclick=e=>{if(!box.length)return;if(e&&e.clientX)bowBurst(e.clientX,e.clientY,18);const P=$('#pack'),I=$('#pbItems');I.innerHTML='';P.hidden=false;document.body.classList.add('modal');$('#pbox').classList.remove('shut');$('#packMsg').textContent='packing your order...';
  const list=box.flatMap(l=>Array(Math.min(l.q,3)).fill(l.id)).slice(0,9);
  list.forEach((id,k)=>{const im=document.createElement('img');im.src=photo(byId(id));im.alt='';im.style.setProperty('--x',((k%3)-1)*34+'px');im.style.setProperty('--d',(reduce?0:.25+k*.18)+'s');I.appendChild(im)});
  const tEnd=reduce?300:600+list.length*180+700;

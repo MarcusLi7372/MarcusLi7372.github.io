@@ -117,11 +117,17 @@ $('#copyIg').onclick=async()=>{try{await navigator.clipboard.writeText('@fokingg
   const a=-Math.PI/2+(Math.random()-.5)*2.2,d=40+Math.random()*60;c.animate([{transform:'translate(-50%,-50%)'},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+60}px) rotate(${Math.random()*360}deg)`,opacity:0}],{duration:700+Math.random()*300,easing:'cubic-bezier(.2,.6,.4,1)'}).onfinish=()=>c.remove()}}
  geom();place();new ResizeObserver(()=>{geom();place()}).observe(stage);requestAnimationFrame(loop);
 })();
-function openSide(){/* desktop sidebar is always there; on phones the bar pulses */const b=$('#sideBar');b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse')}
+function openSide(){const b=$('#sideBar');b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse')}
+/* the floating box bar only shows while the stand is on screen, so it never covers other text */
+(()=>{const c=$('#counter');if(!c||!('IntersectionObserver' in window))return;new IntersectionObserver(es=>{es.forEach(e=>{document.body.classList.toggle('atCounter',e.isIntersecting)})},{threshold:.25}).observe(c)})();
 $('#sideBar').onclick=()=>{const s=$('#side'),o=!s.classList.contains('open');s.classList.toggle('open',o);$('#sideBar').setAttribute('aria-expanded',o);document.body.classList.toggle('sheet',o)};
 let pick='',orderCode='',stage2=false;
+/* slot-roll: the total rolls like a slot machine when it changes */
+function rollTo(el,txt){if(el.dataset.v===txt)return;el.dataset.v=txt;if(reduce||!el.isConnected){el.textContent=txt;return}
+ el.innerHTML=[...txt].map(ch=>/\d/.test(ch)?`<span class="roll"><span style="transform:translateY(-${+ch*10}%)">${'0123456789'.split('').map(d=>'<i>'+d+'</i>').join('')}</span></span>`:`<span>${ch}</span>`).join('');
+ el.querySelectorAll('.roll>span').forEach((s,k)=>{const y=s.style.transform;s.style.transform='translateY(0)';s.style.transitionDelay=(k*60)+'ms';requestAnimationFrame(()=>requestAnimationFrame(()=>s.style.transform=y))})}
 function renderSide(){const n=box.reduce((t,l)=>t+l.q,0),tot=money(boxTotal());
- $('#bagN').textContent=n;$('#bagN').hidden=!n;$('#sbCnt').textContent=n+(n===1?' item':' items');$('#sbTot').textContent=tot;$('#sideTot').textContent=tot;$('#sideCnt').textContent=n?n+(n===1?' item':' items'):'empty';
+ $('#bagN').textContent=n;$('#bagN').hidden=!n;$('#sbCnt').textContent=n+(n===1?' item':' items');$('#sbTot').textContent=tot;rollTo($('#sideTot'),tot);$('#sideCnt').textContent=n?n+(n===1?' item':' items'):'empty';
  $('#packBtn').disabled=!n;$('#bigNote').hidden=dozens()<=2;
  if(!n&&stage2){stage2=false;$('#checkout').hidden=true;$('#packBtn').hidden=false}
  $('#sideList').innerHTML=n?box.map((l,i)=>{const m=byId(l.id),z=m.sz[l.s];return `<div class="sl" data-i="${i}"><img alt="" src="${photo(m)}"><div class="sl-m"><b>${m.n}</b><div class="sl-sz">${m.sz.map((x,k)=>`<button type="button" data-s="${k}" aria-pressed="${k===l.s}">${x[0].replace('1 cake, about 16 squares','whole cake')}</button>`).join('')}</div><div class="sl-row"><span class="qty"><button type="button" data-d="-1" aria-label="One less">−</button><span>${l.q}</span><button type="button" data-d="1" aria-label="One more">+</button></span><strong>${money(z[1]*l.q)}</strong></div></div></div>`}).join('')
@@ -135,7 +141,7 @@ function pickupDays(){const d=new Date(),day=d.getDay();let toSat=(6-day+7)%7;if
 pickupDays().forEach(t=>{const b=document.createElement('button');b.type='button';b.className='pill';b.textContent=t;b.setAttribute('aria-pressed','false');b.onclick=()=>{pick=t;$$('#pDays .pill').forEach(x=>x.setAttribute('aria-pressed',x===b))};$('#pDays').appendChild(b)});
 const lines=()=>box.map(l=>{const m=byId(l.id),z=m.sz[l.s];return `${l.q} x ${z[0]} ${m.n} (${money(z[1]*l.q)})`});
 /* pack my order: treats drop into her box, the flaps close, the sticker goes on */
-$('#packBtn').onclick=()=>{if(!box.length)return;const P=$('#pack'),I=$('#pbItems');I.innerHTML='';P.hidden=false;document.body.classList.add('modal');$('#pbox').classList.remove('shut');$('#packMsg').textContent='packing your order...';
+$('#packBtn').onclick=e=>{if(!box.length)return;if(e&&e.clientX)bowBurst(e.clientX,e.clientY,18);const P=$('#pack'),I=$('#pbItems');I.innerHTML='';P.hidden=false;document.body.classList.add('modal');$('#pbox').classList.remove('shut');$('#packMsg').textContent='packing your order...';
  const list=box.flatMap(l=>Array(Math.min(l.q,3)).fill(l.id)).slice(0,9);
  list.forEach((id,k)=>{const im=document.createElement('img');im.src=photo(byId(id));im.alt='';im.style.setProperty('--x',((k%3)-1)*34+'px');im.style.setProperty('--d',(reduce?0:.25+k*.18)+'s');I.appendChild(im)});
  const tEnd=reduce?300:600+list.length*180+700;
