@@ -778,6 +778,53 @@ body.modal .side{z-index:30}
 .roll{display:inline-block;height:1em;line-height:1;overflow:hidden;vertical-align:-.12em}
 .roll>span{display:block;transition:transform .6s cubic-bezier(.2,.9,.3,1.15)}
 .roll i{display:block;height:1em;font-style:normal}
+
+/* each treat gets its own show when it turns to the front */
+.fx{position:absolute;inset:0;pointer-events:none;z-index:2}
+.fx i{position:absolute;left:50%;top:50%;opacity:0}
+.tr-item.front .fx i{animation-duration:2.4s;animation-iteration-count:infinite;animation-timing-function:cubic-bezier(.2,.7,.3,1)}
+.fx i:nth-child(1){--a:-80deg}.fx i:nth-child(2){--a:-35deg}.fx i:nth-child(3){--a:10deg}.fx i:nth-child(4){--a:55deg}.fx i:nth-child(5){--a:100deg}.fx i:nth-child(6){--a:145deg}.fx i:nth-child(7){--a:190deg}.fx i:nth-child(8){--a:235deg}
+.fx i:nth-child(2n){animation-delay:.3s}.fx i:nth-child(3n){animation-delay:.6s}
+@keyframes burst{0%{opacity:0;transform:rotate(var(--a)) translateX(10px) scale(.4)}20%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateX(78%) scale(1)}}
+@keyframes fxrise{0%{opacity:0;transform:translate(var(--x,0),20px) rotate(0)}25%{opacity:1}100%{opacity:0;transform:translate(calc(var(--x,0px) * 1.6),-120%) rotate(200deg)}}
+@keyframes fall{0%{opacity:0;transform:translate(var(--x,0),-90%) rotate(0)}20%{opacity:1}100%{opacity:0;transform:translate(var(--x,0),70%) rotate(160deg)}}
+@keyframes drip{0%{opacity:0;transform:translate(var(--x,0),10%) scaleY(.4)}30%{opacity:1}100%{opacity:0;transform:translate(var(--x,0),95%) scaleY(1.3)}}
+.fx i:nth-child(1){--x:-38px}.fx i:nth-child(2){--x:30px}.fx i:nth-child(3){--x:-14px}.fx i:nth-child(4){--x:42px}.fx i:nth-child(5){--x:-46px}.fx i:nth-child(6){--x:8px}.fx i:nth-child(7){--x:22px}.fx i:nth-child(8){--x:-26px}
+/* chocolate chip: chips pop out, the cookie does a little roll */
+.t-cc .fx i{width:9px;height:9px;margin:-4px;border-radius:50% 50% 50% 0;background:#4A2A1E}
+.t-cc.front .fx i{animation-name:burst}
+.t-cc.front .tr-plate img{animation:roll 2.4s ease-in-out infinite}
+@keyframes roll{0%,100%{transform:rotate(0)}40%{transform:rotate(-14deg)}70%{transform:rotate(10deg)}}
+/* double chocolate: chocolate drips, the cookie squishes */
+.t-dc .fx i{width:8px;height:22px;margin-left:-4px;top:62%;border-radius:4px 4px 6px 6px;background:linear-gradient(#5A3424,#3E2419)}
+.t-dc.front .fx i{animation-name:drip}
+.t-dc.front .tr-plate{animation:squish 1.6s cubic-bezier(.3,1.6,.4,1) infinite}
+@keyframes squish{0%,100%{transform:scale(1)}20%{transform:scale(1.08,.9)}40%{transform:scale(.95,1.06)}60%{transform:scale(1)}}
+/* matcha: little green leaves float up, the cookie drifts */
+.t-mt .fx i{width:14px;height:8px;margin:-4px -7px;border-radius:0 100% 0 100%;background:#8DB07A}
+.t-mt.front .fx i{animation-name:fxrise;animation-duration:3s!important}
+.t-mt.front .tr-plate img{animation:drift 3s ease-in-out infinite}
+@keyframes drift{50%{transform:rotate(8deg) scale(1.04)}}
+/* black sesame: seeds rain down, slow spin */
+.t-bs .fx i{width:4px;height:8px;margin:-4px -2px;border-radius:50%;background:#1F1714}
+.t-bs.front .fx i{animation-name:fall;animation-duration:1.8s!important}
+.t-bs.front .tr-plate img{animation:spinslow 6s linear infinite}
+@keyframes spinslow{to{transform:rotate(360deg)}}
+/* lemon blueberry: blueberries bounce out, lemon wedges twirl */
+.t-lb .fx i{width:10px;height:10px;margin:-5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#8C9BE0,#3D4C9E)}
+.t-lb .fx i:nth-child(3n){width:14px;height:8px;border-radius:14px 14px 0 0;background:#F4D35E}
+.t-lb.front .fx i{animation-name:burst;animation-duration:1.8s!important}
+.t-lb.front .tr-plate{animation:hopx 1.2s cubic-bezier(.3,1.7,.5,1) infinite}
+@keyframes hopx{0%,100%{transform:translateY(0)}30%{transform:translateY(-10px)}}
+/* apple cake: apple slices and cinnamon float up, the cake sways */
+.t-ac .fx i{width:14px;height:9px;margin:-4px -7px;border-radius:9px 9px 2px 2px;background:linear-gradient(#C0392B 0 30%,#F6E3B4 30%)}
+.t-ac .fx i:nth-child(2n){width:5px;height:5px;border-radius:50%;background:#A0522D}
+.t-ac.front .fx i{animation-name:fxrise;animation-duration:2.6s!important}
+.t-ac.front .tr-plate img{animation:sway 2.6s ease-in-out infinite}
+@keyframes sway{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+@media(prefers-reduced-motion:reduce){.tr-item.front .fx i,.tr-item.front .tr-plate,.tr-item.front .tr-plate img{animation:none!important}}
+.mgrid{grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr))}.mi{min-width:0}.mi-sz{flex-wrap:wrap}
+@media(min-width:900px){.ct-hint{right:180px!important;bottom:70px!important}}
 </style>
 
 <div class="loader" id="loader" role="status" aria-label="Loading Foking Good Treats">
@@ -1137,8 +1184,8 @@ $('#copyIg').onclick=async()=>{try{await navigator.clipboard.writeText('@fokingg
 /* ---------- the counter: a turning treat stand (top half of a cake stand), a bag, and a sidebar box ---------- */
 (()=>{const stage=$('#ctStage'),W=$('#wheel'),bag=$('#bag'),N=MENU.length,step=Math.PI*2/N;
  let base=0,target=0,vel=0,R=300,cx=0,cy=0,iw=110,spinning=null,last=performance.now(),idle=true,lastAuto=performance.now(),feat=-1;
- const els=MENU.map((m,i)=>{const d=document.createElement('div');d.className='tr-item'+(inSeason(m)?'':' off');d.setAttribute('role','listitem');d.dataset.i=i;
-  d.innerHTML=`<div class="tr-bob" style="animation-delay:${(-i*.37).toFixed(2)}s"><span class="tr-shadow"></span><button type="button" class="tr-plate" aria-label="Add ${m.n} to the bag"><img alt="${m.n}" draggable="false"></button><span class="tr-crumbs" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div><span class="tr-n">${m.n.replace(' cookies','')}</span>${inSeason(m)?'<span class="tr-cta">tap or drag to the bag</span>':`<span class="tr-s">back in ${m.season}</span>`}`;
+ const els=MENU.map((m,i)=>{const d=document.createElement('div');d.className='tr-item t-'+m.id+(inSeason(m)?'':' off');d.setAttribute('role','listitem');d.dataset.i=i;
+  d.innerHTML=`<div class="tr-bob" style="animation-delay:${(-i*.37).toFixed(2)}s"><span class="tr-shadow"></span><button type="button" class="tr-plate" aria-label="Add ${m.n} to the bag"><img alt="${m.n}" draggable="false"></button><span class="tr-crumbs" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="fx" aria-hidden="true">${'<i></i>'.repeat(8)}</span></div><span class="tr-n">${m.n.replace(' cookies','')}</span>${inSeason(m)?'<span class="tr-cta">tap or drag to the bag</span>':`<span class="tr-s">back in ${m.season}</span>`}`;
   d.querySelector('img').src=photo(m);W.appendChild(d);return d});
  /* the stand itself: plate, scalloped rim, sprinkles that turn with it, and the pedestal */
  const SV=$('#belt'),NS='http://www.w3.org/2000/svg',mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
@@ -1158,19 +1205,20 @@ $('#copyIg').onclick=async()=>{try{await navigator.clipboard.writeText('@fokingg
    el.style.transform=`translate(${x-iw/2}px,${y-iw}px) scale(${sc.toFixed(3)})`;el.style.opacity=on?String(Math.min(1,.25+k*1.1)):'0';el.style.pointerEvents=on&&aa<Math.PI/2?'':'none';el.style.width=iw+'px';el.style.zIndex=String(10+Math.round(k*50))});
   if(best!==feat){feat=best;els.forEach((el,i)=>el.classList.toggle('front',i===best&&bd<step*.35))}
   const sp=$('#sprk');if(sp)sp.setAttribute('transform',`rotate(${(base*180/Math.PI).toFixed(2)} ${cx} ${cy})`)}
- function loop(t){const dt=Math.min(50,t-last);last=t;if(view==='home'){if(!spinning){
-   if(Math.abs(vel)>.00004){base+=vel*dt;vel*=Math.pow(.92,dt/16);if(Math.abs(vel)<=.00004)target=Math.round(base/step)*step}
-   else{if(idle&&!reduce&&t-lastAuto>3400){lastAuto=t;target=Math.round(base/step)*step-step}base+=(target-base)*Math.min(1,dt*.008)}}place()}requestAnimationFrame(loop)}
- const turn=d=>{vel=0;idle=false;target=Math.round(base/step)*step+d*step;setTimeout(()=>idle=true,4000)};
+ /* always turning slowly on its own; swipes, flicks, the mouse wheel and the arrows speed it up, then it eases back to the slow turn */
+ const SLOW=reduce?0:-0.00016,MAXV=0.006;
+ function loop(t){const dt=Math.min(50,t-last);last=t;if(view==='home'&&!spinning){vel+=(SLOW-vel)*(1-Math.pow(.965,dt/16));base+=vel*dt}if(view==='home')place();requestAnimationFrame(loop)}
+ const boost=d=>{vel=Math.max(-MAXV,Math.min(MAXV,(Math.sign(vel)===Math.sign(d)?vel:0)+d))};
+ stage.addEventListener('wheel',e=>{const h=Math.abs(e.deltaX)>Math.abs(e.deltaY);if(!h&&!e.shiftKey)return;e.preventDefault();boost(-(h?e.deltaX:e.deltaY)*0.00002)},{passive:false});
+ let hx=null;stage.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||spinning)return;if(hx!==null){const dx=e.clientX-hx;if(Math.abs(dx)>2)boost(dx*0.00002)}hx=e.clientX});stage.addEventListener('pointerleave',()=>hx=null);
  $('#standL').onclick=()=>turn(1);$('#standR').onclick=()=>turn(-1);
  stage.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('.bag,.stand-b'))return;const it=e.target.closest('.tr-item');idle=false;document.body.classList.add('nosel');
   spinning={x:e.clientX,y:e.clientY,b:base,t:performance.now(),it,moved:false,mode:null,id:e.pointerId}});
  addEventListener('pointermove',e=>{const s=spinning;if(!s||e.pointerId!==s.id)return;const dx=e.clientX-s.x,dy=e.clientY-s.y;
   if(!s.mode&&Math.hypot(dx,dy)>8){s.mode=(s.it&&Math.abs(dy)>Math.abs(dx)*.8&&!s.it.classList.contains('off'))?'grab':'spin';s.moved=true;if(s.mode==='grab')startDrag(s.it,e)}
-  if(s.mode==='spin'){const nb=s.b+dx/R;vel=(nb-base)/Math.max(8,performance.now()-s.t);s.t=performance.now();base=nb;target=base;place()}
+  if(s.mode==='spin'){const nb=s.b+dx/R,now=performance.now();vel=Math.max(-MAXV,Math.min(MAXV,(nb-base)/Math.max(8,now-s.t)));s.t=now;base=nb;place()}
   if(s.mode==='grab')moveDrag(e)});
  const up=e=>{const s=spinning;if(!s||e.pointerId!==s.id)return;spinning=null;document.body.classList.remove('nosel');setTimeout(()=>{idle=true;lastAuto=performance.now()},3000);
-  if(s.mode==='spin'&&Math.abs(vel)<.00004)target=Math.round(base/step)*step;
   if(s.mode==='grab'){endDrag(e);return}
   if(!s.moved&&s.it){const m=MENU[+s.it.dataset.i];if(!inSeason(m)){toast(m.n+' are back in '+m.season);return}fly(s.it,m)}};
  addEventListener('pointerup',up);addEventListener('pointercancel',up);

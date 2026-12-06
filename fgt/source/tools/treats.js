@@ -60,8 +60,8 @@ $('#copyIg').onclick=async()=>{try{await navigator.clipboard.writeText('@fokingg
 /* ---------- the counter: a turning treat stand (top half of a cake stand), a bag, and a sidebar box ---------- */
 (()=>{const stage=$('#ctStage'),W=$('#wheel'),bag=$('#bag'),N=MENU.length,step=Math.PI*2/N;
  let base=0,target=0,vel=0,R=300,cx=0,cy=0,iw=110,spinning=null,last=performance.now(),idle=true,lastAuto=performance.now(),feat=-1;
- const els=MENU.map((m,i)=>{const d=document.createElement('div');d.className='tr-item'+(inSeason(m)?'':' off');d.setAttribute('role','listitem');d.dataset.i=i;
-  d.innerHTML=`<div class="tr-bob" style="animation-delay:${(-i*.37).toFixed(2)}s"><span class="tr-shadow"></span><button type="button" class="tr-plate" aria-label="Add ${m.n} to the bag"><img alt="${m.n}" draggable="false"></button><span class="tr-crumbs" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div><span class="tr-n">${m.n.replace(' cookies','')}</span>${inSeason(m)?'<span class="tr-cta">tap or drag to the bag</span>':`<span class="tr-s">back in ${m.season}</span>`}`;
+ const els=MENU.map((m,i)=>{const d=document.createElement('div');d.className='tr-item t-'+m.id+(inSeason(m)?'':' off');d.setAttribute('role','listitem');d.dataset.i=i;
+  d.innerHTML=`<div class="tr-bob" style="animation-delay:${(-i*.37).toFixed(2)}s"><span class="tr-shadow"></span><button type="button" class="tr-plate" aria-label="Add ${m.n} to the bag"><img alt="${m.n}" draggable="false"></button><span class="tr-crumbs" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="fx" aria-hidden="true">${'<i></i>'.repeat(8)}</span></div><span class="tr-n">${m.n.replace(' cookies','')}</span>${inSeason(m)?'<span class="tr-cta">tap or drag to the bag</span>':`<span class="tr-s">back in ${m.season}</span>`}`;
   d.querySelector('img').src=photo(m);W.appendChild(d);return d});
  /* the stand itself: plate, scalloped rim, sprinkles that turn with it, and the pedestal */
  const SV=$('#belt'),NS='http://www.w3.org/2000/svg',mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
@@ -81,19 +81,20 @@ $('#copyIg').onclick=async()=>{try{await navigator.clipboard.writeText('@fokingg
    el.style.transform=`translate(${x-iw/2}px,${y-iw}px) scale(${sc.toFixed(3)})`;el.style.opacity=on?String(Math.min(1,.25+k*1.1)):'0';el.style.pointerEvents=on&&aa<Math.PI/2?'':'none';el.style.width=iw+'px';el.style.zIndex=String(10+Math.round(k*50))});
   if(best!==feat){feat=best;els.forEach((el,i)=>el.classList.toggle('front',i===best&&bd<step*.35))}
   const sp=$('#sprk');if(sp)sp.setAttribute('transform',`rotate(${(base*180/Math.PI).toFixed(2)} ${cx} ${cy})`)}
- function loop(t){const dt=Math.min(50,t-last);last=t;if(view==='home'){if(!spinning){
-   if(Math.abs(vel)>.00004){base+=vel*dt;vel*=Math.pow(.92,dt/16);if(Math.abs(vel)<=.00004)target=Math.round(base/step)*step}
-   else{if(idle&&!reduce&&t-lastAuto>3400){lastAuto=t;target=Math.round(base/step)*step-step}base+=(target-base)*Math.min(1,dt*.008)}}place()}requestAnimationFrame(loop)}
- const turn=d=>{vel=0;idle=false;target=Math.round(base/step)*step+d*step;setTimeout(()=>idle=true,4000)};
+ /* always turning slowly on its own; swipes, flicks, the mouse wheel and the arrows speed it up, then it eases back to the slow turn */
+ const SLOW=reduce?0:-0.00016,MAXV=0.006;
+ function loop(t){const dt=Math.min(50,t-last);last=t;if(view==='home'&&!spinning){vel+=(SLOW-vel)*(1-Math.pow(.965,dt/16));base+=vel*dt}if(view==='home')place();requestAnimationFrame(loop)}
+ const boost=d=>{vel=Math.max(-MAXV,Math.min(MAXV,(Math.sign(vel)===Math.sign(d)?vel:0)+d))};
+ stage.addEventListener('wheel',e=>{const h=Math.abs(e.deltaX)>Math.abs(e.deltaY);if(!h&&!e.shiftKey)return;e.preventDefault();boost(-(h?e.deltaX:e.deltaY)*0.00002)},{passive:false});
+ let hx=null;stage.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||spinning)return;if(hx!==null){const dx=e.clientX-hx;if(Math.abs(dx)>2)boost(dx*0.00002)}hx=e.clientX});stage.addEventListener('pointerleave',()=>hx=null);
  $('#standL').onclick=()=>turn(1);$('#standR').onclick=()=>turn(-1);
  stage.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('.bag,.stand-b'))return;const it=e.target.closest('.tr-item');idle=false;document.body.classList.add('nosel');
   spinning={x:e.clientX,y:e.clientY,b:base,t:performance.now(),it,moved:false,mode:null,id:e.pointerId}});
  addEventListener('pointermove',e=>{const s=spinning;if(!s||e.pointerId!==s.id)return;const dx=e.clientX-s.x,dy=e.clientY-s.y;
   if(!s.mode&&Math.hypot(dx,dy)>8){s.mode=(s.it&&Math.abs(dy)>Math.abs(dx)*.8&&!s.it.classList.contains('off'))?'grab':'spin';s.moved=true;if(s.mode==='grab')startDrag(s.it,e)}
-  if(s.mode==='spin'){const nb=s.b+dx/R;vel=(nb-base)/Math.max(8,performance.now()-s.t);s.t=performance.now();base=nb;target=base;place()}
+  if(s.mode==='spin'){const nb=s.b+dx/R,now=performance.now();vel=Math.max(-MAXV,Math.min(MAXV,(nb-base)/Math.max(8,now-s.t)));s.t=now;base=nb;place()}
   if(s.mode==='grab')moveDrag(e)});
  const up=e=>{const s=spinning;if(!s||e.pointerId!==s.id)return;spinning=null;document.body.classList.remove('nosel');setTimeout(()=>{idle=true;lastAuto=performance.now()},3000);
-  if(s.mode==='spin'&&Math.abs(vel)<.00004)target=Math.round(base/step)*step;
   if(s.mode==='grab'){endDrag(e);return}
   if(!s.moved&&s.it){const m=MENU[+s.it.dataset.i];if(!inSeason(m)){toast(m.n+' are back in '+m.season);return}fly(s.it,m)}};
  addEventListener('pointerup',up);addEventListener('pointercancel',up);
