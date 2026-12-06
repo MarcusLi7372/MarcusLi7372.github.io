@@ -139,7 +139,7 @@ replace_between('  <!-- HOME -->', '  <!-- ACCOUNT -->', '''  <!-- HOME -->
   <!-- MENU -->
   <section class="view" data-view="menu" hidden>
     <div class="bunting" aria-hidden="true"></div>
-    <div class="vhead"><h2>the menu</h2><p>Prices from the menu posts. Pick a size and add it to your box, or spin the wheel on the Order tab.</p></div>
+    <div class="vhead"><h2>the menu</h2><p>Prices from the menu posts. Pick a size and add it to your box, or use the treat stand on the home page.</p></div>
     <div class="filters" id="filters" role="group" aria-label="Filter the menu"></div>
     <div class="mgrid" id="mgrid" data-stagger></div>
     <div class="vhead" style="margin-top:44px"><h2>fresh from the oven</h2><p>Recent bakes from the Instagram page. Tap one to see it bigger.</p></div>
@@ -250,6 +250,8 @@ i = s.index("go(1);if(location.hash==='#sent')"); j = s.index('\n', i)
 s = s[:i] + "go(1);show(location.hash.slice(1)||'home');setTimeout(moveInd,300);" + s[j:]
 
 s = s.replace("location.origin+'/#account'", "location.origin+location.pathname+'#account'")
+s = s.replace("const w=$('#wipe');w.classList.remove('go');void w.offsetWidth;w.classList.add('go');clearTimeout(wipeT);wipeT=setTimeout(()=>swap(view),480)", "cookieRain();clearTimeout(wipeT);wipeT=setTimeout(()=>swap(view),430)")
+assert 'cookieRain();' in s
 # ---------- view counter ----------
 s = s.replace('var S="fgn",', 'var S="fgt",')
 

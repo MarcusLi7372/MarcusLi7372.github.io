@@ -411,3 +411,22 @@ body.modal .side{z-index:30}
 .pk-box.lid .pk-items{opacity:0;transition:opacity .15s .35s}
 .pk-lid .pk-print{backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .pk-lid{backface-visibility:visible}
+
+/* cookie rain between tabs */
+.wipe{display:none!important}
+.rain{position:fixed;inset:0;z-index:80;pointer-events:none;overflow:hidden}
+.rain-veil{position:absolute;inset:0;background:#FBF4EA;opacity:0}
+.rc{position:absolute;top:0;border-radius:50%;box-shadow:inset -4px -5px 0 rgba(62,36,25,.18),0 6px 10px -6px rgba(62,36,25,.4);will-change:transform}
+.rc-cc{background:radial-gradient(circle at 30% 34%,#4A2A1E 0 7%,transparent 8%),radial-gradient(circle at 64% 28%,#4A2A1E 0 6%,transparent 7%),radial-gradient(circle at 56% 62%,#4A2A1E 0 8%,transparent 9%),radial-gradient(circle at 28% 70%,#4A2A1E 0 5%,transparent 6%),radial-gradient(circle at 78% 66%,#4A2A1E 0 5%,transparent 6%),#D9A066}
+.rc-dc{background:radial-gradient(circle at 34% 36%,#FFFDF9 0 5%,transparent 6%),radial-gradient(circle at 66% 60%,#FFFDF9 0 5%,transparent 6%),radial-gradient(circle at 40% 72%,#2A1810 0 7%,transparent 8%),#5A3424}
+.rc-mt{background:radial-gradient(circle at 30% 40%,#FFFDF9 0 6%,transparent 7%),radial-gradient(circle at 66% 62%,#FFFDF9 0 6%,transparent 7%),#9DBA6A}
+.rc-sn{background:radial-gradient(circle at 35% 35%,#B8742F 0 5%,transparent 6%),radial-gradient(circle at 65% 55%,#B8742F 0 5%,transparent 6%),radial-gradient(circle at 45% 70%,#B8742F 0 4%,transparent 5%),#EFD3A2}
+/* every photo is round like a cookie */
+.mi-img{aspect-ratio:auto;display:grid;place-items:center;padding:18px 18px 4px;background:radial-gradient(circle at 50% 55%,#FCE6EC 0 40%,transparent 62%),var(--paper)}
+.mi-img img{width:min(190px,78%);height:auto;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 6px #FFFDF9,0 0 0 9px #F7CFD8,0 14px 20px -12px rgba(62,36,25,.55)}
+.shot{padding:14px 14px 12px;border-radius:22px;text-align:center}
+.shot img,.shot:nth-child(n) img{aspect-ratio:1!important;border-radius:50%!important;width:86%;margin:0 auto;box-shadow:0 0 0 5px #FFFDF9,0 0 0 8px #F7CFD8}
+.marq img{border-radius:50%;box-shadow:0 0 0 4px #FFFDF9,0 0 0 6px #F7CFD8}
+.iggrid img{border-radius:50%!important;aspect-ratio:1;object-fit:cover}
+.lb-card img{border-radius:50%;aspect-ratio:1;width:min(100%,420px);height:auto;min-height:0;margin:20px auto;box-shadow:0 0 0 6px #FFFDF9,0 0 0 10px #F7CFD8;align-self:center}
+@media(max-width:700px){.lb-card img{width:min(64vw,260px);margin:18px auto 0}}

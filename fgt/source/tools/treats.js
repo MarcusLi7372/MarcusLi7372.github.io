@@ -23,6 +23,15 @@ const money=n=>'$'+(Math.round(n*100)%100?n.toFixed(2):n);
 const byId=id=>MENU.find(m=>m.id===id);
 const seasonTxt=m=>m.season?(inSeason(m)?m.season+' flavour · in season now':'back in '+m.season):'';
 
+/* ---------- switching tabs: it rains cookies ---------- */
+function cookieRain(){const L=document.createElement('div');L.className='rain';L.setAttribute('aria-hidden','true');document.body.appendChild(L);
+ const veil=document.createElement('i');veil.className='rain-veil';L.appendChild(veil);veil.animate([{opacity:0},{opacity:.92,offset:.45},{opacity:.92,offset:.55},{opacity:0}],{duration:900,easing:'ease-in-out',fill:'forwards'});
+ const kinds=['cc','dc','mt','cc','sn'],n=innerWidth<600?18:30;
+ for(let k=0;k<n;k++){const c=document.createElement('i'),s=34+Math.random()*58;c.className='rc rc-'+kinds[k%kinds.length];Object.assign(c.style,{width:s+'px',height:s+'px',left:(Math.random()*104-2)+'vw'});L.appendChild(c);
+  const r0=Math.random()*180,r1=r0+(Math.random()<.5?-1:1)*(180+Math.random()*260),d=700+Math.random()*350;
+  c.animate([{transform:`translateY(-${s+40}px) rotate(${r0}deg)`},{transform:`translateY(calc(100vh + ${s}px)) rotate(${r1}deg)`}],{duration:d,delay:Math.random()*260,easing:'cubic-bezier(.45,.05,.7,.9)',fill:'both'})}
+ setTimeout(()=>L.remove(),1400)}
+
 /* ---------- the box (cart) ---------- */
 let box=[];try{box=JSON.parse(localStorage.getItem('fgtBox')||'[]').filter(l=>byId(l.id)&&byId(l.id).sz[l.s])}catch(e){}
 const saveBox=()=>{try{localStorage.setItem('fgtBox',JSON.stringify(box))}catch(e){}updCount()};

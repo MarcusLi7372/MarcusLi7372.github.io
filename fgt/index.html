@@ -884,6 +884,25 @@ body.modal .side{z-index:30}
 .pk-box.lid .pk-items{opacity:0;transition:opacity .15s .35s}
 .pk-lid .pk-print{backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .pk-lid{backface-visibility:visible}
+
+/* cookie rain between tabs */
+.wipe{display:none!important}
+.rain{position:fixed;inset:0;z-index:80;pointer-events:none;overflow:hidden}
+.rain-veil{position:absolute;inset:0;background:#FBF4EA;opacity:0}
+.rc{position:absolute;top:0;border-radius:50%;box-shadow:inset -4px -5px 0 rgba(62,36,25,.18),0 6px 10px -6px rgba(62,36,25,.4);will-change:transform}
+.rc-cc{background:radial-gradient(circle at 30% 34%,#4A2A1E 0 7%,transparent 8%),radial-gradient(circle at 64% 28%,#4A2A1E 0 6%,transparent 7%),radial-gradient(circle at 56% 62%,#4A2A1E 0 8%,transparent 9%),radial-gradient(circle at 28% 70%,#4A2A1E 0 5%,transparent 6%),radial-gradient(circle at 78% 66%,#4A2A1E 0 5%,transparent 6%),#D9A066}
+.rc-dc{background:radial-gradient(circle at 34% 36%,#FFFDF9 0 5%,transparent 6%),radial-gradient(circle at 66% 60%,#FFFDF9 0 5%,transparent 6%),radial-gradient(circle at 40% 72%,#2A1810 0 7%,transparent 8%),#5A3424}
+.rc-mt{background:radial-gradient(circle at 30% 40%,#FFFDF9 0 6%,transparent 7%),radial-gradient(circle at 66% 62%,#FFFDF9 0 6%,transparent 7%),#9DBA6A}
+.rc-sn{background:radial-gradient(circle at 35% 35%,#B8742F 0 5%,transparent 6%),radial-gradient(circle at 65% 55%,#B8742F 0 5%,transparent 6%),radial-gradient(circle at 45% 70%,#B8742F 0 4%,transparent 5%),#EFD3A2}
+/* every photo is round like a cookie */
+.mi-img{aspect-ratio:auto;display:grid;place-items:center;padding:18px 18px 4px;background:radial-gradient(circle at 50% 55%,#FCE6EC 0 40%,transparent 62%),var(--paper)}
+.mi-img img{width:min(190px,78%);height:auto;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 6px #FFFDF9,0 0 0 9px #F7CFD8,0 14px 20px -12px rgba(62,36,25,.55)}
+.shot{padding:14px 14px 12px;border-radius:22px;text-align:center}
+.shot img,.shot:nth-child(n) img{aspect-ratio:1!important;border-radius:50%!important;width:86%;margin:0 auto;box-shadow:0 0 0 5px #FFFDF9,0 0 0 8px #F7CFD8}
+.marq img{border-radius:50%;box-shadow:0 0 0 4px #FFFDF9,0 0 0 6px #F7CFD8}
+.iggrid img{border-radius:50%!important;aspect-ratio:1;object-fit:cover}
+.lb-card img{border-radius:50%;aspect-ratio:1;width:min(100%,420px);height:auto;min-height:0;margin:20px auto;box-shadow:0 0 0 6px #FFFDF9,0 0 0 10px #F7CFD8;align-self:center}
+@media(max-width:700px){.lb-card img{width:min(64vw,260px);margin:18px auto 0}}
 </style>
 
 <div class="loader" id="loader" role="status" aria-label="Loading Foking Good Treats">
@@ -1039,7 +1058,7 @@ body.modal .side{z-index:30}
   <!-- MENU -->
   <section class="view" data-view="menu" hidden>
     <div class="bunting" aria-hidden="true"></div>
-    <div class="vhead"><h2>the menu</h2><p>Prices from the menu posts. Pick a size and add it to your box, or spin the wheel on the Order tab.</p></div>
+    <div class="vhead"><h2>the menu</h2><p>Prices from the menu posts. Pick a size and add it to your box, or use the treat stand on the home page.</p></div>
     <div class="filters" id="filters" role="group" aria-label="Filter the menu"></div>
     <div class="mgrid" id="mgrid" data-stagger></div>
     <div class="vhead" style="margin-top:44px"><h2>fresh from the oven</h2><p>Recent bakes from the Instagram page. Tap one to see it bigger.</p></div>
@@ -1188,7 +1207,7 @@ function swap(v){const o=v==='order';if(o)v='home';$$('.view').forEach(s=>s.hidd
 function show(v){if(!VIEWS.includes(v))v='home';if(v===view)return;view=v;
   $$('#tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});moveInd();
   if(first||reduce){first=false;swap(v);return}
-  const w=$('#wipe');w.classList.remove('go');void w.offsetWidth;w.classList.add('go');clearTimeout(wipeT);wipeT=setTimeout(()=>swap(view),480)}
+  cookieRain();clearTimeout(wipeT);wipeT=setTimeout(()=>swap(view),430)}
 addEventListener('hashchange',()=>show(location.hash.slice(1)));addEventListener('resize',moveInd);
 function nav(v){if(location.hash==='#'+v)show(v);else location.hash=v}
 
@@ -1216,6 +1235,15 @@ const photo=m=>m.img?B+m.img+'.webp':art(m.art),plate=m=>m.plate?B+m.plate+'.web
 const money=n=>'$'+(Math.round(n*100)%100?n.toFixed(2):n);
 const byId=id=>MENU.find(m=>m.id===id);
 const seasonTxt=m=>m.season?(inSeason(m)?m.season+' flavour · in season now':'back in '+m.season):'';
+
+/* ---------- switching tabs: it rains cookies ---------- */
+function cookieRain(){const L=document.createElement('div');L.className='rain';L.setAttribute('aria-hidden','true');document.body.appendChild(L);
+ const veil=document.createElement('i');veil.className='rain-veil';L.appendChild(veil);veil.animate([{opacity:0},{opacity:.92,offset:.45},{opacity:.92,offset:.55},{opacity:0}],{duration:900,easing:'ease-in-out',fill:'forwards'});
+ const kinds=['cc','dc','mt','cc','sn'],n=innerWidth<600?18:30;
+ for(let k=0;k<n;k++){const c=document.createElement('i'),s=34+Math.random()*58;c.className='rc rc-'+kinds[k%kinds.length];Object.assign(c.style,{width:s+'px',height:s+'px',left:(Math.random()*104-2)+'vw'});L.appendChild(c);
+  const r0=Math.random()*180,r1=r0+(Math.random()<.5?-1:1)*(180+Math.random()*260),d=700+Math.random()*350;
+  c.animate([{transform:`translateY(-${s+40}px) rotate(${r0}deg)`},{transform:`translateY(calc(100vh + ${s}px)) rotate(${r1}deg)`}],{duration:d,delay:Math.random()*260,easing:'cubic-bezier(.45,.05,.7,.9)',fill:'both'})}
+ setTimeout(()=>L.remove(),1400)}
 
 /* ---------- the box (cart) ---------- */
 let box=[];try{box=JSON.parse(localStorage.getItem('fgtBox')||'[]').filter(l=>byId(l.id)&&byId(l.id).sz[l.s])}catch(e){}
