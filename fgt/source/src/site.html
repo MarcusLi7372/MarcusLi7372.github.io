@@ -576,7 +576,7 @@ body{background-color:var(--paper);background-image:radial-gradient(circle at 20
 .jp-nails i:nth-child(3){width:48px!important;height:48px!important}
 /* ---------- the counter ---------- */
 .counter{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:start;padding-top:18px}
-.ct-stage{position:relative;isolation:isolate;height:640px;border-radius:30px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;
+.ct-stage{position:relative;isolation:isolate;height:720px;border-radius:30px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;
  background:radial-gradient(120% 70% at 50% 0%,#FDF1E6,#F2E4CF 70%),var(--paper-2);border:1px solid var(--line)}
 .ct-stage:active{cursor:grabbing}
 .ct-stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:repeating-linear-gradient(90deg,#E9D2B4 0 60px,#E2C7A4 60px 120px);border-top:3px solid #C9A985}
@@ -657,7 +657,7 @@ body{background-color:var(--paper);background-image:radial-gradient(circle at 20
 .pbox.shut .pb-seal{transform:none}
 @media(max-width:899px){
  .counter{grid-template-columns:minmax(0,1fr);padding-bottom:150px}
- .ct-stage{height:540px}
+ .ct-stage{height:620px}
  .bag{width:124px;bottom:30px}.ct-head{top:10px}.ct-head h2{font-size:30px}.ct-head p{font-size:13px}.ct-stage::after{height:96px}
  .side{position:fixed;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(92px + env(safe-area-inset-bottom,0px));top:auto;z-index:45;border-radius:22px}
  .side-bar{display:flex;width:100%;align-items:center;gap:10px;border:0;background:var(--rasp);color:#fff;padding:12px 16px;font:700 15px var(--body);text-align:left}
@@ -665,7 +665,7 @@ body{background-color:var(--paper);background-image:radial-gradient(circle at 20
  .side-bar svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.5;transition:transform .25s}
  .side.open .side-bar svg{transform:rotate(180deg)}
  .side-bar.pulse{animation:cntpop .45s cubic-bezier(.2,.9,.2,1.6)}
- .side-in{display:none;max-height:min(62svh,560px)}
+ .side-in{display:none;max-height:min(50svh,460px)}
  .side.open .side-in{display:grid}
  .view[data-view="order"]:not([hidden])~.vcount{margin-bottom:160px}
 }
@@ -674,6 +674,21 @@ body.modal .side{z-index:30}
 .nosel,.nosel *{user-select:none!important;-webkit-user-select:none!important}
 .belt::before{content:none}
 .tr-n{max-width:140px;overflow:hidden;text-overflow:ellipsis}@media(max-width:559px){.tr-n{font-size:14px;max-width:110px}.tr-s{font-size:11px}}
+
+/* home hero lives on the counter */
+.ct-head .kick{font-family:var(--type);font-size:15px;color:var(--muted)}
+.ct-head h1{font-family:var(--brush);color:var(--rasp);font-size:clamp(40px,5.4vw,64px);line-height:.95;font-weight:400;margin:2px 0 4px;text-shadow:3px 3px 0 var(--blush)}
+.ct-head h1 .ln span{display:inline-block;animation:drop .6s cubic-bezier(.2,.9,.2,1.4) both}
+.home-quick{margin-top:22px}
+.tr-item{touch-action:none}
+/* pour scroll */
+.pour{position:fixed;left:0;right:0;bottom:0;height:0;z-index:-1;pointer-events:none;transition:height .25s ease-out}
+.pour i{position:absolute;inset:38px 0 0;background:linear-gradient(rgba(201,138,75,.22),rgba(158,100,60,.3))}
+.pour svg{position:absolute;left:0;top:0;width:200%;height:40px;animation:wave 6s linear infinite}
+.pour .w1{fill:rgba(201,138,75,.22)}.pour .w2{fill:rgba(158,100,60,.16)}
+.pour:not(.on) svg{opacity:0}
+@keyframes wave{to{transform:translateX(-50%)}}
+@media(max-width:899px){.ct-head h1{font-size:40px}.ct-head .kick{font-size:13px}}
 </style>
 
 <div class="loader" id="loader" role="status" aria-label="Loading Foking Good Treats">
@@ -739,49 +754,9 @@ body.modal .side{z-index:30}
   <section class="view" data-view="home">
     <div class="bunting" aria-hidden="true"></div>
     <div class="preview-note" role="note"><b>Preview</b> A sample site made for @fokinggoodtreats by Stars &amp; Sites. Prices and photos are from the Instagram page.</div>
-    <div class="home" id="homeTrail">
-      <div class="hero-l">
-        <div class="sticker" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="stk" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text font-size="11.5" letter-spacing="2.2" fill="#9E4A63"><textPath href="#stk">HOMEMADE · SMALL BATCH · YONGE &amp; STEELES ·</textPath></text></svg><img alt="" src="https://exeupgnbqonkvcvseqmg.supabase.co/storage/v1/object/public/fgt/ig/logo.jpg"></div>
-        <div class="kick">homemade treats · Yonge &amp; Steeles</div>
-        <h1 id="hero"><span class="ln">foking</span><span class="ln">good treats</span></h1>
-        <p class="lead">Cookies, muffins and seasonal bakes, made at home in small batches. Order Monday to Friday, pick up Saturday to Monday.</p>
-        <div class="ctas"><a class="btn btn-fill" href="#menu">See the menu</a><a class="btn btn-line" href="#order">Start your order</a></div>
-        <div class="quick" data-stagger>
-          <a href="#menu"><b>from $7</b><span>half a dozen</span></a>
-          <a href="#menu"><b>5 cookies</b><span>plus seasonal flavours</span></a>
-          <a href="#contact"><b>Sat to Mon</b><span>pickup</span></a>
-        </div>
-      </div>
-      <div class="tbar" id="tbar" aria-roledescription="carousel" aria-label="Treats on the counter">
-        <div class="tb-head"><b>on the counter</b><span>swipe, tap a treat to add it</span></div>
-        <div class="tb-track" id="tbTrack"></div>
-        <div class="tb-nav"><button class="tb-b" id="tbPrev" type="button" aria-label="Previous treat"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="tb-dots" id="tbDots"></div><button class="tb-b" id="tbNext" type="button" aria-label="Next treat"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
-      </div>
-    </div>
-    <div class="how" data-stagger>
-      <div><span>1</span><b>Fill your box</b><p>Pick your treats and how many.</p></div>
-      <div><span>2</span><b>Choose a pickup day</b><p>Order Mon to Fri, 9am to 5pm. Pickup is Sat to Mon.</p></div>
-      <div><span>3</span><b>Pay by e-Transfer</b><p>You get an email confirming your order.</p></div>
-      <div><span>4</span><b>Pick it up</b><p>At Yonge &amp; Steeles on the day you chose.</p></div>
-    </div>
-    <div class="marq" aria-label="Recent bakes"><div class="tr" id="marq"></div></div>
-  </section>
-
-  <!-- MENU -->
-  <section class="view" data-view="menu" hidden>
-    <div class="bunting" aria-hidden="true"></div>
-    <div class="vhead"><h2>the menu</h2><p>Prices from the menu posts. Pick a size and add it to your box, or spin the wheel on the Order tab.</p></div>
-    <div class="filters" id="filters" role="group" aria-label="Filter the menu"></div>
-    <div class="mgrid" id="mgrid" data-stagger></div>
-    <div class="vhead" style="margin-top:44px"><h2>fresh from the oven</h2><p>Recent bakes from the Instagram page. Tap one to see it bigger.</p></div>
-    <div class="grid" id="grid" data-stagger></div>
-  </section>
-
-  <!-- ORDER: the counter -->
-  <section class="view" data-view="order" hidden>
-    <div class="counter">
+    <div class="counter" id="counter">
       <div class="ct-stage" id="ctStage">
-        <div class="ct-head"><h2>the counter</h2><p>Swipe the wheel to spin it. Drag a treat into the bag, or just tap it.</p></div>
+        <div class="ct-head"><div class="kick">homemade treats · Yonge &amp; Steeles</div><h1 id="hero"><span class="ln">foking</span> <span class="ln">good treats</span></h1><p>Spin the wheel. Drag a treat into the bag, or just tap it.</p></div>
         <svg class="belt" id="belt" aria-hidden="true"><circle id="beltC" fill="none"/><circle id="beltD" fill="none"/></svg>
         <div class="wheel" id="wheel" role="list" aria-label="Treats on the wheel"></div>
         <div class="bag" id="bag" aria-hidden="true">
@@ -840,6 +815,28 @@ body.modal .side{z-index:30}
         <p id="packMsg">packing your order...</p>
       </div>
     </div>
+    <div class="quick home-quick" data-stagger>
+      <a href="#menu"><b>from $7</b><span>half a dozen</span></a>
+      <a href="#menu"><b>Mon to Fri</b><span>order 9am to 5pm</span></a>
+      <a href="#contact"><b>Sat to Mon</b><span>pickup at Yonge &amp; Steeles</span></a>
+    </div>
+    <div class="how" data-stagger>
+      <div><span>1</span><b>Fill your box</b><p>Pick your treats and how many.</p></div>
+      <div><span>2</span><b>Choose a pickup day</b><p>Order Mon to Fri, 9am to 5pm. Pickup is Sat to Mon.</p></div>
+      <div><span>3</span><b>Pay by e-Transfer</b><p>You get an email confirming your order.</p></div>
+      <div><span>4</span><b>Pick it up</b><p>At Yonge &amp; Steeles on the day you chose.</p></div>
+    </div>
+    <div class="marq" aria-label="Recent bakes"><div class="tr" id="marq"></div></div>
+  </section>
+
+  <!-- MENU -->
+  <section class="view" data-view="menu" hidden>
+    <div class="bunting" aria-hidden="true"></div>
+    <div class="vhead"><h2>the menu</h2><p>Prices from the menu posts. Pick a size and add it to your box, or spin the wheel on the Order tab.</p></div>
+    <div class="filters" id="filters" role="group" aria-label="Filter the menu"></div>
+    <div class="mgrid" id="mgrid" data-stagger></div>
+    <div class="vhead" style="margin-top:44px"><h2>fresh from the oven</h2><p>Recent bakes from the Instagram page. Tap one to see it bigger.</p></div>
+    <div class="grid" id="grid" data-stagger></div>
   </section>
 
 
@@ -971,7 +968,7 @@ const VIEWS=['home','menu','order','contact','account'];let view='';
 function moveInd(){const a=$('#tabs a[aria-current="page"]'),ind=$('#ind');if(!a)return;ind.style.left=a.offsetLeft+'px';ind.style.width=a.offsetWidth+'px'}
 let wipeT=0,first=true;
 function stagger(root){root.querySelectorAll('[data-stagger]').forEach(g=>[...g.children].forEach((c,i)=>{c.classList.remove('rise');void c.offsetWidth;c.style.animationDelay=(.08+i*.06)+'s';c.classList.add('rise')}))}
-function swap(v){$$('.view').forEach(s=>s.hidden=s.dataset.view!==v);scrollTo(0,0);stagger($(`.view[data-view="${v}"]`))}
+function swap(v){const o=v==='order';if(o)v='home';$$('.view').forEach(s=>s.hidden=s.dataset.view!==v);scrollTo(0,0);if(o)setTimeout(()=>{const c=$('#counter');if(c)scrollTo({top:c.getBoundingClientRect().top+scrollY-(innerWidth<900?70:96),behavior:reduce?'auto':'smooth'})},120);stagger($(`.view[data-view="${v}"]`))}
 function show(v){if(!VIEWS.includes(v))v='home';if(v===view)return;view=v;
   $$('#tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});moveInd();
   if(first||reduce){first=false;swap(v);return}
@@ -986,11 +983,8 @@ const inSeason=m=>!m.season||SEASON[m.season].includes(MON);
 const S3=(a,b,c)=>[['½ dozen',a],['1 dozen',b],['2 dozen',c]];
 const MENU=[
  {id:'cc',n:'Chocolate chip cookies',c:'cookies',img:'choc-chip-tray',plate:'choc-chip-box',sz:S3(7,13,25)},
- {id:'sd',n:'Snickerdoodle cookies',c:'cookies',art:'sd',sz:S3(7,13,25)},
  {id:'dc',n:'Double chocolate chip cookies',c:'cookies',img:'double-choc',sz:S3(7,13,25)},
- {id:'cr',n:'Chocolate crinkle cookies',c:'cookies',art:'cr',sz:S3(8,15,28)},
  {id:'mt',n:'Matcha cookies',c:'cookies',img:'matcha',plate:'matcha-box',sz:S3(8,15,28)},
- {id:'gb',n:'Gingerbread cookies',c:'seasonal',season:'winter',art:'gb',sz:[['½ dozen',7],['1 dozen',13]]},
  {id:'bs',n:'Black sesame cookies',c:'seasonal',season:'spring',img:'black-sesame',sz:S3(8,15,29)},
  {id:'lb',n:'Lemon blueberry muffins',c:'seasonal',season:'summer',img:'muffins',sz:[['½ dozen',10],['1 dozen',18]]},
  {id:'ac',n:'Apple cake',c:'seasonal',season:'fall',img:'apple-cake',sz:[['1 cake, about 16 squares',12]]}
@@ -1036,32 +1030,10 @@ $('#lbPrev').onclick=()=>stepLb(-1);$('#lbNext').onclick=()=>stepLb(1);
 addEventListener('keydown',e=>{if($('#lb').hidden)return;if(e.key==='Escape')closeLb();if(e.key==='ArrowRight')stepLb(1);if(e.key==='ArrowLeft')stepLb(-1)});
 $('#copyIg').onclick=async()=>{try{await navigator.clipboard.writeText('@fokinggoodtreats');toast('Copied')}catch(e){toast('@fokinggoodtreats')}};
 
-/* ---------- home: the treat bar (swipe or tap to add) ---------- */
-(()=>{const T=$('#tbTrack'),items=MENU.filter(inSeason).sort((a,b)=>!!b.img-!!a.img);let idx=0,paused=false,timer=0,raf=0;
- items.forEach((m,i)=>{const b=document.createElement('button');b.type='button';b.className='tb-card';b.dataset.i=i;b.setAttribute('aria-label','Add '+m.sz[0][0]+' '+m.n+', '+money(m.sz[0][1]));
-  b.innerHTML=`<span class="tb-plate"><img alt="" draggable="false"></span><b>${m.n}</b><span class="tb-p">${m.sz[0][0]} · ${money(m.sz[0][1])}</span><i class="tb-add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add</i>`;
-  b.querySelector('img').src=plate(m);b.onclick=e=>{addToBox(m.id,0,e);b.classList.remove('added');void b.offsetWidth;b.classList.add('added')};T.appendChild(b);
-  const d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Show '+m.n);d.onclick=()=>go2(i);$('#tbDots').appendChild(d)});
- const cards=[...T.children],dots=[...$('#tbDots').children];
- function paint(){raf=0;const r=T.getBoundingClientRect(),c=r.left+r.width/2;let best=0,bd=1e9;
-  cards.forEach((el,i)=>{const e=el.getBoundingClientRect(),off=(e.left+e.width/2-c)/r.width,a=Math.abs(off);if(a<bd){bd=a;best=i}
-   el.style.transform=reduce?'':`perspective(900px) rotateY(${Math.max(-50,Math.min(50,-off*70))}deg) scale(${1-Math.min(.28,a*.38)})`;el.style.opacity=String(1-Math.min(.55,a*.7));el.style.zIndex=String(100-Math.round(a*100))});
-  idx=best;dots.forEach((d,i)=>d.setAttribute('aria-current',i===best))}
- const req=()=>{if(!raf)raf=requestAnimationFrame(paint)};
- function go2(i){idx=(i+cards.length)%cards.length;const el=cards[idx];T.scrollTo({left:el.offsetLeft-(T.clientWidth-el.offsetWidth)/2,behavior:reduce?'auto':'smooth'})}
- T.addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
- $('#tbPrev').onclick=()=>go2(idx-1);$('#tbNext').onclick=()=>go2(idx+1);
- ['pointerenter','focusin','touchstart'].forEach(ev=>$('#tbar').addEventListener(ev,()=>paused=true,{passive:true}));['pointerleave','focusout'].forEach(ev=>$('#tbar').addEventListener(ev,()=>paused=false));
- function tick(){if(!paused&&!reduce&&view==='home'&&!document.hidden)go2(idx+1)}timer=setInterval(tick,3200);
- setTimeout(()=>{go2(0);paint()},60);new ResizeObserver(req).observe(T)})();
-
-/* ---------- image trail: treat photos drop behind the cursor on the home page (desktop) ---------- */
-(()=>{const zone=$('#homeTrail');if(!zone||!matchMedia('(hover:hover) and (pointer:fine)').matches||reduce)return;
- const srcs=[...MENU.filter(m=>m.img).map(m=>B+m.img+'.webp'),...GALLERY.slice(0,6).map(p=>B+p[0]+'.webp')];let k=0,lx=-999,ly=-999,live=0;
- zone.addEventListener('pointermove',e=>{if(e.target.closest('a,button,input,.tbar'))return;const dx=e.clientX-lx,dy=e.clientY-ly;if(dx*dx+dy*dy<90*90||live>7)return;lx=e.clientX;ly=e.clientY;
-  const im=new Image();im.src=srcs[k++%srcs.length];im.className='trail-img';im.alt='';im.style.left=e.clientX+'px';im.style.top=e.clientY+'px';im.style.setProperty('--r',(Math.random()*16-8).toFixed(1)+'deg');
-  document.body.appendChild(im);live++;setTimeout(()=>{im.remove();live--},950)})})();
-
+/* ---------- pour scroll: the page fills up like a glass of chocolate milk as you scroll ---------- */
+(()=>{const P=document.createElement('div');P.className='pour';P.setAttribute('aria-hidden','true');P.innerHTML='<svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path class="w1" d="M0 20 Q150 0 300 20 T600 20 T900 20 T1200 20 V40 H0z"/><path class="w2" d="M0 24 Q150 8 300 24 T600 24 T900 24 T1200 24 V40 H0z"/></svg><i></i>';document.body.appendChild(P);
+ let raf=0;const upd=()=>{raf=0;const max=document.documentElement.scrollHeight-innerHeight;const k=max>40?Math.min(1,scrollY/max):0;P.style.height=(reduce?0:Math.round(k*innerHeight*.92))+'px';P.classList.toggle('on',k>0.01)};
+ addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);addEventListener('hashchange',()=>setTimeout(upd,600));upd()})();
 
 /* ---------- the counter: a wheel of treats, a bag, and a sidebar box ---------- */
 (()=>{const stage=$('#ctStage'),W=$('#wheel'),bag=$('#bag'),N=MENU.length;let base=0,vel=0,R=600,cx=0,cy=0,iw=120,dragging=null,spinning=null,last=performance.now(),idle=true,shown=false;
@@ -1069,13 +1041,13 @@ $('#copyIg').onclick=async()=>{try{await navigator.clipboard.writeText('@fokingg
   d.innerHTML=`<button type="button" class="tr-plate" aria-label="Add ${m.n} to the bag"><img alt="" draggable="false"></button><span class="tr-n">${m.n.replace(' cookies','')}</span>${inSeason(m)?'':`<span class="tr-s">back in ${m.season}</span>`}`;
   d.querySelector('img').src=photo(m);W.appendChild(d);return d});
  const step=Math.PI*2/N;
- function geom(){const w=stage.clientWidth,h=stage.clientHeight,ph=w<560;iw=ph?74:118;cx=w/2;cy=ph?104:132;R=Math.max(120,Math.min(ph?w*.4:w*.36,h-cy-(ph?250:330)+iw/2,250));$('#beltC').style.strokeWidth=(iw+34)+'px';
+ function geom(){const w=stage.clientWidth,h=stage.clientHeight,ph=w<560;iw=ph?78:118;cx=w/2;cy=ph?168:200;R=Math.max(120,Math.min(ph?w*.38:w*.34,h-cy-(ph?250:330)+iw/2,240));$('#beltC').style.strokeWidth=(iw+34)+'px';
   const C=$('#beltC'),D=$('#beltD');[C,D].forEach(c=>{c.setAttribute('cx',cx);c.setAttribute('cy',cy);c.setAttribute('r',R)});$('#belt').setAttribute('viewBox',`0 0 ${w} ${stage.clientHeight}`)}
  function place(){const visible=Math.PI*(stage.clientWidth<560?.5:.56);
   els.forEach((el,i)=>{let a=((base+i*step)%(Math.PI*2)+Math.PI*3)%(Math.PI*2)-Math.PI;const x=cx+R*Math.sin(a),y=cy+R*Math.cos(a),on=Math.abs(a)<visible;
    el.style.transform=`translate(${x-iw/2}px,${y-iw/2}px)`;el.style.opacity=on?String(1-Math.min(.7,Math.pow(Math.abs(a)/visible,2)*.7)):'0';el.style.zIndex=String(10+Math.round((1-Math.abs(a)/Math.PI)*50));el.style.pointerEvents=on?'':'none';el.style.width=iw+'px';el.classList.toggle('front',Math.abs(a)<step/2)});
   $('#beltD').style.strokeDashoffset=String(-base*R)}
- function loop(t){const dt=Math.min(50,t-last);last=t;if(view==='order'){if(!spinning){if(Math.abs(vel)>.00001){base+=vel*dt;vel*=Math.pow(.94,dt/16)}else if(idle&&!reduce)base+=0.00022*dt}place()}requestAnimationFrame(loop)}
+ function loop(t){const dt=Math.min(50,t-last);last=t;if(view==='home'){if(!spinning){if(Math.abs(vel)>.00001){base+=vel*dt;vel*=Math.pow(.94,dt/16)}else if(idle&&!reduce)base+=0.00022*dt}place()}requestAnimationFrame(loop)}
  /* spin by swiping the stage; grab a treat by pulling it down or sideways off the wheel */
  stage.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('.bag'))return;const it=e.target.closest('.tr-item');idle=false;
   document.body.classList.add('nosel');spinning={x:e.clientX,y:e.clientY,b:base,t:performance.now(),it,moved:false,mode:null,id:e.pointerId}});

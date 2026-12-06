@@ -49,24 +49,71 @@ replace_between('  <!-- HOME -->', '  <!-- ACCOUNT -->', '''  <!-- HOME -->
   <section class="view" data-view="home">
     <div class="bunting" aria-hidden="true"></div>
     <div class="preview-note" role="note"><b>Preview</b> A sample site made for @fokinggoodtreats by Stars &amp; Sites. Prices and photos are from the Instagram page.</div>
-    <div class="home" id="homeTrail">
-      <div class="hero-l">
-        <div class="sticker" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="stk" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text font-size="11.5" letter-spacing="2.2" fill="#9E4A63"><textPath href="#stk">HOMEMADE · SMALL BATCH · YONGE &amp; STEELES ·</textPath></text></svg><img alt="" src="''' + LOGO + '''"></div>
-        <div class="kick">homemade treats · Yonge &amp; Steeles</div>
-        <h1 id="hero"><span class="ln">foking</span><span class="ln">good treats</span></h1>
-        <p class="lead">Cookies, muffins and seasonal bakes, made at home in small batches. Order Monday to Friday, pick up Saturday to Monday.</p>
-        <div class="ctas"><a class="btn btn-fill" href="#menu">See the menu</a><a class="btn btn-line" href="#order">Start your order</a></div>
-        <div class="quick" data-stagger>
-          <a href="#menu"><b>from $7</b><span>half a dozen</span></a>
-          <a href="#menu"><b>5 cookies</b><span>plus seasonal flavours</span></a>
-          <a href="#contact"><b>Sat to Mon</b><span>pickup</span></a>
+    <div class="counter" id="counter">
+      <div class="ct-stage" id="ctStage">
+        <div class="ct-head"><div class="kick">homemade treats · Yonge &amp; Steeles</div><h1 id="hero"><span class="ln">foking</span> <span class="ln">good treats</span></h1><p>Spin the wheel. Drag a treat into the bag, or just tap it.</p></div>
+        <svg class="belt" id="belt" aria-hidden="true"><circle id="beltC" fill="none"/><circle id="beltD" fill="none"/></svg>
+        <div class="wheel" id="wheel" role="list" aria-label="Treats on the wheel"></div>
+        <div class="bag" id="bag" aria-hidden="true">
+          <svg viewBox="0 0 200 210">
+            <path class="bag-back" d="M28 52h144l-8 150H36z" fill="#B98250"/>
+            <path d="M40 54c10-30 34-44 60-44s50 14 60 44" fill="none" stroke="#8C5A30" stroke-width="7" stroke-linecap="round"/>
+            <path class="bag-front" d="M22 70h156l-10 136H32z" fill="#D2A06A"/>
+            <path d="M22 70h156l-3 22H25z" fill="#C08C57"/>
+            <path d="M30 70l8-18M170 70l-8-18" stroke="#A9733F" stroke-width="3"/>
+            <circle cx="100" cy="140" r="34" fill="#FFFDF9" stroke="#9E4A63" stroke-width="2"/>
+            <circle cx="100" cy="140" r="28" fill="none" stroke="#F7CFD8" stroke-width="2" stroke-dasharray="3 4"/>
+            <text x="100" y="135" text-anchor="middle" font-family="Patrick Hand SC,cursive" font-size="13" fill="#D9708F">foking good</text>
+            <text x="100" y="151" text-anchor="middle" font-family="Patrick Hand SC,cursive" font-size="13" fill="#D9708F">treats</text>
+            <g fill="#6B3F26"><circle cx="90" cy="160" r="4"/><circle cx="100" cy="163" r="4"/><circle cx="110" cy="160" r="4"/></g>
+          </svg>
+          <span class="bag-n" id="bagN" hidden>0</span>
         </div>
+        <p class="ct-tip">Tap a treat to drop it in the bag. Choose sizes in your box.</p>
       </div>
-      <div class="tbar" id="tbar" aria-roledescription="carousel" aria-label="Treats on the counter">
-        <div class="tb-head"><b>on the counter</b><span>swipe, tap a treat to add it</span></div>
-        <div class="tb-track" id="tbTrack"></div>
-        <div class="tb-nav"><button class="tb-b" id="tbPrev" type="button" aria-label="Previous treat"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="tb-dots" id="tbDots"></div><button class="tb-b" id="tbNext" type="button" aria-label="Next treat"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+      <aside class="side" id="side" aria-label="Your box">
+        <button class="side-bar" id="sideBar" type="button" aria-expanded="false"><span><b id="sbCnt">0 items</b> in your box</span><strong id="sbTot">$0</strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+        <div class="side-in">
+          <div class="side-h"><h3>your box</h3><small id="sideCnt">empty</small></div>
+          <div class="side-list" id="sideList"></div>
+          <div class="side-tot"><span>Total</span><b id="sideTot">$0</b></div>
+          <p class="hint" id="bigNote" hidden>More than 2 dozen? Please order by Wednesday so there is time to bake.</p>
+          <button class="btn btn-fill side-go" id="packBtn" type="button" disabled>Pack my order</button>
+          <div class="checkout" id="checkout" hidden>
+            <h4>pickup &amp; details</h4>
+            <div class="field"><b>Pickup day</b><small>at Yonge &amp; Steeles</small><div class="row" id="pDays" role="group" aria-label="Pickup day"></div></div>
+            <label class="field"><b>Your name</b><input class="inp" id="fName" autocomplete="name" maxlength="80"></label>
+            <label class="field"><b>Email</b><input class="inp" id="fEmail" type="email" autocomplete="email" maxlength="120"></label>
+            <label class="field"><b>Instagram</b><small>optional</small><input class="inp" id="fIg" placeholder="@yourname" maxlength="60"></label>
+            <label class="field"><b>Anything else?</b><small>allergies, a note for the box</small><textarea class="inp" id="fNotes" maxlength="300"></textarea></label>
+            <p class="err" id="err4"></p>
+            <button class="btn btn-fill side-go" id="sendBtn" type="button">Place my order</button>
+            <button class="copy" id="editBox" type="button">Change my box</button>
+            <div class="note"><b>e-Transfer only</b>You'll get an email confirming your order and how to pay.</div>
+          </div>
+          <div class="done" id="doneBox" hidden>
+            <h3>order sent!</h3>
+            <p class="lead" id="doneMsg"></p>
+            <button class="btn btn-line" id="again" type="button">Start another order</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <div class="pack" id="pack" hidden aria-live="polite">
+      <div class="pack-in">
+        <div class="pbox" id="pbox">
+          <div class="pb-items" id="pbItems"></div>
+          <div class="pb-base"></div>
+          <div class="pb-flap l"></div><div class="pb-flap r"></div>
+          <div class="pb-seal"><img alt="" src="https://exeupgnbqonkvcvseqmg.supabase.co/storage/v1/object/public/fgt/ig/logo.jpg"></div>
+        </div>
+        <p id="packMsg">packing your order...</p>
       </div>
+    </div>
+    <div class="quick home-quick" data-stagger>
+      <a href="#menu"><b>from $7</b><span>half a dozen</span></a>
+      <a href="#menu"><b>Mon to Fri</b><span>order 9am to 5pm</span></a>
+      <a href="#contact"><b>Sat to Mon</b><span>pickup at Yonge &amp; Steeles</span></a>
     </div>
     <div class="how" data-stagger>
       <div><span>1</span><b>Fill your box</b><p>Pick your treats and how many.</p></div>
@@ -143,6 +190,8 @@ s = s.replace('<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/
 s = s.replace("const ORDER_EMAIL='foking.good.nails@gmail.com';", "const LIVE=false,ORDER_EMAIL='',ORDER_FORM='https://forms.gle/Ry5AdYrCktTqjCar6';")
 s = s.replace("const VIEWS=['home','design','sets','prices','order','contact','account'];", "const VIEWS=['home','menu','order','contact','account'];")
 s = s.replace("scrollTo(0,0);place3D();stagger(", "scrollTo(0,0);stagger(")
+s = s.replace("function swap(v){$$('.view').forEach(s=>s.hidden=s.dataset.view!==v);scrollTo(0,0);stagger(", "function swap(v){const o=v==='order';if(o)v='home';$$('.view').forEach(s=>s.hidden=s.dataset.view!==v);scrollTo(0,0);if(o)setTimeout(()=>{const c=$('#counter');if(c)scrollTo({top:c.getBoundingClientRect().top+scrollY-(innerWidth<900?70:96),behavior:reduce?'auto':'smooth'})},120);stagger(")
+assert "const o=v==='order'" in s
 
 new_js = open(os.path.join(os.path.dirname(__file__), 'treats.js')).read()
 replace_between('/* ---------- her sets ---------- */', '/* ---------- accounts + nail cards (Supabase) ---------- */', new_js + '\n')

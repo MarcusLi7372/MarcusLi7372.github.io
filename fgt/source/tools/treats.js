@@ -5,11 +5,8 @@ const inSeason=m=>!m.season||SEASON[m.season].includes(MON);
 const S3=(a,b,c)=>[['½ dozen',a],['1 dozen',b],['2 dozen',c]];
 const MENU=[
  {id:'cc',n:'Chocolate chip cookies',c:'cookies',img:'choc-chip-tray',plate:'choc-chip-box',sz:S3(7,13,25)},
- {id:'sd',n:'Snickerdoodle cookies',c:'cookies',art:'sd',sz:S3(7,13,25)},
  {id:'dc',n:'Double chocolate chip cookies',c:'cookies',img:'double-choc',sz:S3(7,13,25)},
- {id:'cr',n:'Chocolate crinkle cookies',c:'cookies',art:'cr',sz:S3(8,15,28)},
  {id:'mt',n:'Matcha cookies',c:'cookies',img:'matcha',plate:'matcha-box',sz:S3(8,15,28)},
- {id:'gb',n:'Gingerbread cookies',c:'seasonal',season:'winter',art:'gb',sz:[['½ dozen',7],['1 dozen',13]]},
  {id:'bs',n:'Black sesame cookies',c:'seasonal',season:'spring',img:'black-sesame',sz:S3(8,15,29)},
  {id:'lb',n:'Lemon blueberry muffins',c:'seasonal',season:'summer',img:'muffins',sz:[['½ dozen',10],['1 dozen',18]]},
  {id:'ac',n:'Apple cake',c:'seasonal',season:'fall',img:'apple-cake',sz:[['1 cake, about 16 squares',12]]}
@@ -55,32 +52,10 @@ $('#lbPrev').onclick=()=>stepLb(-1);$('#lbNext').onclick=()=>stepLb(1);
 addEventListener('keydown',e=>{if($('#lb').hidden)return;if(e.key==='Escape')closeLb();if(e.key==='ArrowRight')stepLb(1);if(e.key==='ArrowLeft')stepLb(-1)});
 $('#copyIg').onclick=async()=>{try{await navigator.clipboard.writeText('@fokinggoodtreats');toast('Copied')}catch(e){toast('@fokinggoodtreats')}};
 
-/* ---------- home: the treat bar (swipe or tap to add) ---------- */
-(()=>{const T=$('#tbTrack'),items=MENU.filter(inSeason).sort((a,b)=>!!b.img-!!a.img);let idx=0,paused=false,timer=0,raf=0;
- items.forEach((m,i)=>{const b=document.createElement('button');b.type='button';b.className='tb-card';b.dataset.i=i;b.setAttribute('aria-label','Add '+m.sz[0][0]+' '+m.n+', '+money(m.sz[0][1]));
-  b.innerHTML=`<span class="tb-plate"><img alt="" draggable="false"></span><b>${m.n}</b><span class="tb-p">${m.sz[0][0]} · ${money(m.sz[0][1])}</span><i class="tb-add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add</i>`;
-  b.querySelector('img').src=plate(m);b.onclick=e=>{addToBox(m.id,0,e);b.classList.remove('added');void b.offsetWidth;b.classList.add('added')};T.appendChild(b);
-  const d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Show '+m.n);d.onclick=()=>go2(i);$('#tbDots').appendChild(d)});
- const cards=[...T.children],dots=[...$('#tbDots').children];
- function paint(){raf=0;const r=T.getBoundingClientRect(),c=r.left+r.width/2;let best=0,bd=1e9;
-  cards.forEach((el,i)=>{const e=el.getBoundingClientRect(),off=(e.left+e.width/2-c)/r.width,a=Math.abs(off);if(a<bd){bd=a;best=i}
-   el.style.transform=reduce?'':`perspective(900px) rotateY(${Math.max(-50,Math.min(50,-off*70))}deg) scale(${1-Math.min(.28,a*.38)})`;el.style.opacity=String(1-Math.min(.55,a*.7));el.style.zIndex=String(100-Math.round(a*100))});
-  idx=best;dots.forEach((d,i)=>d.setAttribute('aria-current',i===best))}
- const req=()=>{if(!raf)raf=requestAnimationFrame(paint)};
- function go2(i){idx=(i+cards.length)%cards.length;const el=cards[idx];T.scrollTo({left:el.offsetLeft-(T.clientWidth-el.offsetWidth)/2,behavior:reduce?'auto':'smooth'})}
- T.addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
- $('#tbPrev').onclick=()=>go2(idx-1);$('#tbNext').onclick=()=>go2(idx+1);
- ['pointerenter','focusin','touchstart'].forEach(ev=>$('#tbar').addEventListener(ev,()=>paused=true,{passive:true}));['pointerleave','focusout'].forEach(ev=>$('#tbar').addEventListener(ev,()=>paused=false));
- function tick(){if(!paused&&!reduce&&view==='home'&&!document.hidden)go2(idx+1)}timer=setInterval(tick,3200);
- setTimeout(()=>{go2(0);paint()},60);new ResizeObserver(req).observe(T)})();
-
-/* ---------- image trail: treat photos drop behind the cursor on the home page (desktop) ---------- */
-(()=>{const zone=$('#homeTrail');if(!zone||!matchMedia('(hover:hover) and (pointer:fine)').matches||reduce)return;
- const srcs=[...MENU.filter(m=>m.img).map(m=>B+m.img+'.webp'),...GALLERY.slice(0,6).map(p=>B+p[0]+'.webp')];let k=0,lx=-999,ly=-999,live=0;
- zone.addEventListener('pointermove',e=>{if(e.target.closest('a,button,input,.tbar'))return;const dx=e.clientX-lx,dy=e.clientY-ly;if(dx*dx+dy*dy<90*90||live>7)return;lx=e.clientX;ly=e.clientY;
-  const im=new Image();im.src=srcs[k++%srcs.length];im.className='trail-img';im.alt='';im.style.left=e.clientX+'px';im.style.top=e.clientY+'px';im.style.setProperty('--r',(Math.random()*16-8).toFixed(1)+'deg');
-  document.body.appendChild(im);live++;setTimeout(()=>{im.remove();live--},950)})})();
-
+/* ---------- pour scroll: the page fills up like a glass of chocolate milk as you scroll ---------- */
+(()=>{const P=document.createElement('div');P.className='pour';P.setAttribute('aria-hidden','true');P.innerHTML='<svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path class="w1" d="M0 20 Q150 0 300 20 T600 20 T900 20 T1200 20 V40 H0z"/><path class="w2" d="M0 24 Q150 8 300 24 T600 24 T900 24 T1200 24 V40 H0z"/></svg><i></i>';document.body.appendChild(P);
+ let raf=0;const upd=()=>{raf=0;const max=document.documentElement.scrollHeight-innerHeight;const k=max>40?Math.min(1,scrollY/max):0;P.style.height=(reduce?0:Math.round(k*innerHeight*.92))+'px';P.classList.toggle('on',k>0.01)};
+ addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);addEventListener('hashchange',()=>setTimeout(upd,600));upd()})();
 
 /* ---------- the counter: a wheel of treats, a bag, and a sidebar box ---------- */
 (()=>{const stage=$('#ctStage'),W=$('#wheel'),bag=$('#bag'),N=MENU.length;let base=0,vel=0,R=600,cx=0,cy=0,iw=120,dragging=null,spinning=null,last=performance.now(),idle=true,shown=false;
@@ -88,13 +63,13 @@ $('#copyIg').onclick=async()=>{try{await navigator.clipboard.writeText('@fokingg
   d.innerHTML=`<button type="button" class="tr-plate" aria-label="Add ${m.n} to the bag"><img alt="" draggable="false"></button><span class="tr-n">${m.n.replace(' cookies','')}</span>${inSeason(m)?'':`<span class="tr-s">back in ${m.season}</span>`}`;
   d.querySelector('img').src=photo(m);W.appendChild(d);return d});
  const step=Math.PI*2/N;
- function geom(){const w=stage.clientWidth,h=stage.clientHeight,ph=w<560;iw=ph?74:118;cx=w/2;cy=ph?104:132;R=Math.max(120,Math.min(ph?w*.4:w*.36,h-cy-(ph?250:330)+iw/2,250));$('#beltC').style.strokeWidth=(iw+34)+'px';
+ function geom(){const w=stage.clientWidth,h=stage.clientHeight,ph=w<560;iw=ph?78:118;cx=w/2;cy=ph?168:200;R=Math.max(120,Math.min(ph?w*.38:w*.34,h-cy-(ph?250:330)+iw/2,240));$('#beltC').style.strokeWidth=(iw+34)+'px';
   const C=$('#beltC'),D=$('#beltD');[C,D].forEach(c=>{c.setAttribute('cx',cx);c.setAttribute('cy',cy);c.setAttribute('r',R)});$('#belt').setAttribute('viewBox',`0 0 ${w} ${stage.clientHeight}`)}
  function place(){const visible=Math.PI*(stage.clientWidth<560?.5:.56);
   els.forEach((el,i)=>{let a=((base+i*step)%(Math.PI*2)+Math.PI*3)%(Math.PI*2)-Math.PI;const x=cx+R*Math.sin(a),y=cy+R*Math.cos(a),on=Math.abs(a)<visible;
    el.style.transform=`translate(${x-iw/2}px,${y-iw/2}px)`;el.style.opacity=on?String(1-Math.min(.7,Math.pow(Math.abs(a)/visible,2)*.7)):'0';el.style.zIndex=String(10+Math.round((1-Math.abs(a)/Math.PI)*50));el.style.pointerEvents=on?'':'none';el.style.width=iw+'px';el.classList.toggle('front',Math.abs(a)<step/2)});
   $('#beltD').style.strokeDashoffset=String(-base*R)}
- function loop(t){const dt=Math.min(50,t-last);last=t;if(view==='order'){if(!spinning){if(Math.abs(vel)>.00001){base+=vel*dt;vel*=Math.pow(.94,dt/16)}else if(idle&&!reduce)base+=0.00022*dt}place()}requestAnimationFrame(loop)}
+ function loop(t){const dt=Math.min(50,t-last);last=t;if(view==='home'){if(!spinning){if(Math.abs(vel)>.00001){base+=vel*dt;vel*=Math.pow(.94,dt/16)}else if(idle&&!reduce)base+=0.00022*dt}place()}requestAnimationFrame(loop)}
  /* spin by swiping the stage; grab a treat by pulling it down or sideways off the wheel */
  stage.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('.bag'))return;const it=e.target.closest('.tr-item');idle=false;
   document.body.classList.add('nosel');spinning={x:e.clientX,y:e.clientY,b:base,t:performance.now(),it,moved:false,mode:null,id:e.pointerId}});
