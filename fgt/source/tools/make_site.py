@@ -99,18 +99,29 @@ replace_between('  <!-- HOME -->', '  <!-- ACCOUNT -->', '''  <!-- HOME -->
         </div>
       </aside>
     </div>
-    <div class="pack" id="pack" hidden aria-live="polite">
-      <div class="pack-in">
-        <div class="pbox" id="pbox">
-          <div class="pb-items" id="pbItems"></div>
-          <div class="pb-base"></div>
-          <div class="pb-flap l"></div><div class="pb-flap r"></div>
-          <div class="pb-seal"><img alt="" src="https://exeupgnbqonkvcvseqmg.supabase.co/storage/v1/object/public/fgt/ig/logo.jpg"></div>
+    <div class="pack" id="pack" hidden>
+      <div class="pk-card" role="dialog" aria-modal="true" aria-label="Packing your order">
+        <div class="pk-bunting" aria-hidden="true"></div>
+        <div class="pk-scene" id="pkScene" aria-hidden="true">
+          <div class="pk-shadow"></div>
+          <div class="pk-box" id="pbox">
+            <div class="pk-in"></div>
+            <div class="pk-tis l"></div><div class="pk-tis r"></div>
+            <div class="pk-items" id="pbItems"></div>
+            <div class="pk-front"><span class="pk-print">foking good treats</span></div>
+            <div class="pk-lid"><span class="pk-print">baked with love</span></div>
+            <div class="pk-rib v"></div><div class="pk-rib h"></div>
+            <svg class="pk-bow" viewBox="0 0 120 60"><path d="M60 30C40 4 8 6 10 26s34 18 50 4z" fill="#D9708F"/><path d="M60 30C80 4 112 6 110 26S76 44 60 30z" fill="#D9708F"/><path d="M56 32l-14 26 10-2 6 4zM64 32l14 26-10-2-6 4z" fill="#B85A77"/><circle cx="60" cy="30" r="9" fill="#9E4A63"/></svg>
+            <img class="pk-seal" alt="" src="https://exeupgnbqonkvcvseqmg.supabase.co/storage/v1/object/public/fgt/ig/logo.jpg">
+          </div>
+          <div class="pk-spark" id="pkSpark"></div>
         </div>
-        <p id="packMsg">packing your order...</p>
+        <p class="pk-msg" id="packMsg" aria-live="polite">lining the box with tissue</p>
+        <ol class="pk-steps" id="pkSteps"><li>line</li><li>pack</li><li>close</li><li>bow</li></ol>
+        <p class="pk-count" id="pkCount"></p>
+        <button class="copy pk-skip" id="pkSkip" type="button">Skip</button>
       </div>
     </div>
-    <div class="preview-note" role="note"><b>Preview</b> A sample site made for @fokinggoodtreats by Stars &amp; Sites. Prices and photos are from the Instagram page.</div>
     <div class="quick home-quick" data-stagger>
       <a href="#menu"><b>from $7</b><span>half a dozen</span></a>
       <a href="#menu"><b>Mon to Fri</b><span>order 9am to 5pm</span></a>
