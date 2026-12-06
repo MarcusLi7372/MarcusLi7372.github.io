@@ -51,8 +51,8 @@ replace_between('  <!-- HOME -->', '  <!-- ACCOUNT -->', '''  <!-- HOME -->
     <div class="preview-note" role="note"><b>Preview</b> A sample site made for @fokinggoodtreats by Stars &amp; Sites. Prices and photos are from the Instagram page.</div>
     <div class="counter" id="counter">
       <div class="ct-stage" id="ctStage">
-        <div class="ct-head"><div class="kick">homemade treats · Yonge &amp; Steeles</div><h1 id="hero"><span class="ln">foking</span> <span class="ln">good treats</span></h1><p>Spin the wheel. Drag a treat into the bag, or just tap it.</p></div>
-        <svg class="belt" id="belt" aria-hidden="true"><circle id="beltC" fill="none"/><circle id="beltD" fill="none"/></svg>
+        <div class="ct-head"><div class="kick">homemade treats · Yonge &amp; Steeles</div><h1 id="hero"><span class="ln">foking</span> <span class="ln">good treats</span></h1><p>Spin the treat stand. Tap a treat or drag it into the bag.</p></div>
+        <svg class="belt" id="belt" aria-hidden="true"></svg><button class="stand-b l" id="standL" type="button" aria-label="Turn the stand left"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="stand-b r" id="standR" type="button" aria-label="Turn the stand right"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><div class="ct-hint" id="ctHint" aria-hidden="true"><svg viewBox="0 0 60 40"><path d="M4 6c20 0 36 8 46 26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 5" stroke-linecap="round"/><path d="M42 30l8 4 2-9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><span>drop it in the bag</span></div>
         <div class="wheel" id="wheel" role="list" aria-label="Treats on the wheel"></div>
         <div class="bag" id="bag" aria-hidden="true">
           <svg viewBox="0 0 200 210">
@@ -69,7 +69,7 @@ replace_between('  <!-- HOME -->', '  <!-- ACCOUNT -->', '''  <!-- HOME -->
           </svg>
           <span class="bag-n" id="bagN" hidden>0</span>
         </div>
-        <p class="ct-tip">Tap a treat to drop it in the bag. Choose sizes in your box.</p>
+        <p class="ct-tip">Spin the stand · tap or drag a treat into the bag · pick sizes in your box</p>
       </div>
       <aside class="side" id="side" aria-label="Your box">
         <button class="side-bar" id="sideBar" type="button" aria-expanded="false"><span><b id="sbCnt">0 items</b> in your box</span><strong id="sbTot">$0</strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
@@ -86,6 +86,7 @@ replace_between('  <!-- HOME -->', '  <!-- ACCOUNT -->', '''  <!-- HOME -->
             <label class="field"><b>Email</b><input class="inp" id="fEmail" type="email" autocomplete="email" maxlength="120"></label>
             <label class="field"><b>Instagram</b><small>optional</small><input class="inp" id="fIg" placeholder="@yourname" maxlength="60"></label>
             <label class="field"><b>Anything else?</b><small>allergies, a note for the box</small><textarea class="inp" id="fNotes" maxlength="300"></textarea></label>
+            <label class="agree"><input type="checkbox" id="fAgree"> I agree to the <a href="#contact">order policies</a> and to my details being used to fill my order.</label>
             <p class="err" id="err4"></p>
             <button class="btn btn-fill side-go" id="sendBtn" type="button">Place my order</button>
             <button class="copy" id="editBox" type="button">Change my box</button>
@@ -170,6 +171,15 @@ replace_between('  <!-- CONTACT -->', '<div class="vcount"', '''  <!-- CONTACT -
         <div class="rule"><b>pickup Sat to Mon</b><p>Pick up at Yonge &amp; Steeles on the day you chose.</p></div>
         <div class="rule"><b>e-Transfer only</b><p>You'll get an email confirming your order and how to pay.</p></div>
         <div class="rule"><b>big orders</b><p>More than 2 dozen? Order by Wednesday, the earlier the better.</p></div>
+      </div>
+      <div class="policies" id="policies">
+        <h3>policies</h3>
+        <p class="biz"><b>Foking Good Treats</b> · homemade treats · pickup at Yonge &amp; Steeles · contact <a href="https://www.instagram.com/fokinggoodtreats/" target="_blank" rel="noopener">@fokinggoodtreats</a> on Instagram</p>
+        <details><summary>Privacy</summary><p>When you order or make an account we collect your name, email and Instagram handle (if you add it). We only use them to confirm and fill your order and to keep your treat card. We never sell or share them. Ask us anytime to see or delete your information.</p></details>
+        <details><summary>Cookies</summary><p>This site doesn't use advertising or tracking cookies. Your browser saves your box and a few settings on your own device so they're still there when you come back. Page views are counted without cookies.</p></details>
+        <details><summary>Orders and refunds</summary><p>Every order is baked for you, so orders can't be cancelled or refunded once they're confirmed. If something is wrong with your treats, message us within 24 hours of pickup and we'll make it right.</p></details>
+        <details><summary>Allergies</summary><p>Treats are made in a home kitchen. Please ask about ingredients and allergens before you order, and tell us about any allergies in your order notes.</p></details>
+        <details><summary>Terms</summary><p>Prices are in Canadian dollars and are confirmed with your order. Payment is by e-Transfer only. Pickup is on the day you choose; treats not picked up can't be refunded. Photos on this site are of our own bakes.</p></details>
       </div>
     </div>
   </section>

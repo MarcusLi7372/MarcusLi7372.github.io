@@ -657,7 +657,7 @@ body{background-color:var(--paper);background-image:radial-gradient(circle at 20
 .pbox.shut .pb-seal{transform:none}
 @media(max-width:899px){
  .counter{grid-template-columns:minmax(0,1fr);padding-bottom:150px}
- .ct-stage{height:620px}
+ .ct-stage{height:max(470px,calc(100svh - 190px))}
  .bag{width:124px;bottom:30px}.ct-head{top:10px}.ct-head h2{font-size:30px}.ct-head p{font-size:13px}.ct-stage::after{height:96px}
  .side{position:fixed;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(92px + env(safe-area-inset-bottom,0px));top:auto;z-index:45;border-radius:22px}
  .side-bar{display:flex;width:100%;align-items:center;gap:10px;border:0;background:var(--rasp);color:#fff;padding:12px 16px;font:700 15px var(--body);text-align:left}
@@ -689,6 +689,68 @@ body.modal .side{z-index:30}
 .pour:not(.on) svg{opacity:0}
 @keyframes wave{to{transform:translateX(-50%)}}
 @media(max-width:899px){.ct-head h1{font-size:40px}.ct-head .kick{font-size:13px}}
+/* ---------- treat stand v2 (half stand, awning, food motion) ---------- */
+.ct-stage{background:radial-gradient(90% 60% at 50% 100%,#FCE6EC 0,transparent 70%),linear-gradient(#FFFBF5,#F6EADB);cursor:grab}
+.ct-stage::after{content:none}
+.ct-stage::before{content:"";position:absolute;left:0;right:0;top:0;height:54px;z-index:3;pointer-events:none;
+ background:radial-gradient(circle at 20px 0,transparent 0 0),repeating-linear-gradient(90deg,#D9708F 0 40px,#FFFDF9 40px 80px);
+ -webkit-mask:radial-gradient(circle 20px at 20px 34px,#000 98%,transparent) 0 0/40px 54px repeat-x,linear-gradient(#000 0 0) 0 0/100% 34px no-repeat;
+ mask:radial-gradient(circle 20px at 20px 34px,#000 98%,transparent) 0 0/40px 54px repeat-x,linear-gradient(#000 0 0) 0 0/100% 34px no-repeat;filter:drop-shadow(0 4px 0 rgba(62,36,25,.1))}
+.ct-head{top:66px!important}
+.belt{z-index:0}
+.wheel{z-index:1}
+.tr-item{transform-origin:50% 38%;transition:opacity .25s}
+.tr-bob{position:relative;animation:bob 2.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-7px) rotate(1.5deg)}}
+.tr-shadow{position:absolute;left:14%;right:14%;bottom:-8px;height:12px;border-radius:50%;background:rgba(62,36,25,.18);filter:blur(2px);animation:shadow 2.8s ease-in-out infinite;animation-delay:inherit}
+@keyframes shadow{0%,100%{transform:scaleX(1);opacity:.9}50%{transform:scaleX(.82);opacity:.55}}
+.tr-plate{position:relative;box-shadow:0 0 0 3px #F7CFD8,0 10px 18px -12px rgba(62,36,25,.55)}
+.tr-item.front .tr-plate{box-shadow:0 0 0 4px #D9708F,0 0 0 12px rgba(217,112,143,.16),0 18px 26px -14px rgba(62,36,25,.6)}
+.tr-item.front .tr-bob::before{content:"";position:absolute;inset:-18% -18% auto;height:60%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3Cg fill='none' stroke='%23D9708F' stroke-width='2' stroke-linecap='round' opacity='.7'%3E%3Cpath d='M18 28q-5-6 0-12t0-12'/%3E%3Cpath d='M30 26q-5-6 0-12t0-12'/%3E%3Cpath d='M42 28q-5-6 0-12t0-12'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;transform:translateY(-70%);animation:steam2 2s ease-in-out infinite;pointer-events:none}
+@keyframes steam2{0%{opacity:0;transform:translateY(-55%)}40%{opacity:1}100%{opacity:0;transform:translateY(-95%)}}
+.tr-n{margin-top:8px;font-size:17px}
+.tr-cta{display:none;font-family:var(--type);font-size:13px;color:#FFFDF9;background:var(--rasp);padding:3px 10px;border-radius:999px;margin-top:4px;white-space:nowrap;animation:pulse 1.8s ease-in-out infinite}
+.tr-item.front .tr-cta{display:inline-block}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.tr-item.hop .tr-bob{animation:hop .5s cubic-bezier(.2,.9,.2,1.4)}
+@keyframes hop{30%{transform:translateY(-22px) rotate(-8deg) scale(1.05)}100%{transform:none}}
+.tr-crumbs{position:absolute;left:50%;bottom:10%;pointer-events:none}
+.tr-crumbs i{position:absolute;width:6px;height:6px;border-radius:2px;background:#C98A4B;opacity:0}
+.tr-item.crumb .tr-crumbs i{animation:crumbfall .8s ease-in forwards}
+.tr-crumbs i:nth-child(2){left:-14px;background:#4A2A1E;animation-delay:.05s!important}.tr-crumbs i:nth-child(3){left:12px;animation-delay:.1s!important}.tr-crumbs i:nth-child(4){left:-4px;background:#EFD3A2;animation-delay:.15s!important}
+@keyframes crumbfall{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--dx,6px),46px) rotate(140deg)}}
+.crumb-p{position:fixed;width:7px;height:7px;border-radius:2px;z-index:130;pointer-events:none}
+.bag{left:auto!important;right:18px;bottom:16px!important;width:150px!important;transform:none!important;z-index:5}
+.bag.ready{transform:scale(1.06)!important}.bag.hot{transform:scale(1.14) rotate(-4deg)!important}
+@keyframes bagbump{0%{transform:scale(1)}35%{transform:scale(1.1,.9)}100%{transform:scale(1)}}
+.bag.bump{animation:bagbump .45s cubic-bezier(.2,.9,.2,1.5)!important}
+.stand-b{position:absolute;bottom:22px;z-index:6;width:46px;height:46px;border-radius:50%;border:2px solid var(--rasp);background:#FFFDF9;display:grid;place-items:center;box-shadow:0 6px 14px -8px rgba(62,36,25,.5)}
+.stand-b.l{left:18px}.stand-b.r{left:74px}
+.stand-b svg{width:20px;height:20px;fill:none;stroke:var(--rasp);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@media(hover:hover){.stand-b:hover{background:var(--rasp)}.stand-b:hover svg{stroke:#fff}}
+.ct-hint{position:absolute;right:150px;bottom:150px;z-index:5;display:flex;flex-direction:column;align-items:flex-end;color:var(--rasp-2);font-family:var(--type);font-size:15px;pointer-events:none;transition:opacity .4s}
+.ct-hint svg{width:70px;height:46px;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translate(6px,4px)}}
+.ct-hint.gone{opacity:0}
+.ct-tip{bottom:6px!important;font-size:13px!important}
+@media(max-width:899px){
+ .ct-stage::before{height:44px;-webkit-mask-size:32px 44px,100% 28px;mask-size:32px 44px,100% 28px}
+ .ct-head{top:50px!important}
+ .bag{width:96px!important;right:8px;bottom:24px!important}
+ .stand-b{width:40px;height:40px;bottom:26px}.stand-b.l{left:10px}.stand-b.r{left:58px}
+ .ct-hint{right:78px;bottom:110px;font-size:12px}.ct-hint svg{width:50px;height:34px}
+ .tr-n{font-size:14px}
+}
+@media(max-width:899px){.tr-item.front .tr-bob::before{inset:-10% -6% auto;height:45%}.ct-hint{bottom:120px}}
+.tr-item{grid-template-columns:minmax(0,1fr)}.tr-n,.tr-cta,.tr-s{justify-self:center}.tr-n{max-width:none}
+@media(max-width:899px){.ct-tip,.ct-hint{display:none}.stand-b{bottom:14px}.bag{bottom:12px!important}}
+.policies{grid-column:1/-1;background:#FFFDF9;border:1px solid var(--line);border-radius:22px;padding:18px 20px;margin-top:8px}
+.policies h3{font-family:var(--brush);color:var(--rasp);font-size:30px;font-weight:400;margin:0 0 6px}
+.policies .biz{font-size:14px;color:var(--muted);margin:0 0 8px}.policies .biz a{color:var(--rasp-2)}
+.policies details{border-top:1px dashed var(--blush);padding:10px 0}
+.policies summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.policies details p{margin:8px 0 0;font-size:14px;color:var(--muted);line-height:1.55}
+.agree{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--muted)}.agree input{width:18px;height:18px;margin-top:1px;accent-color:var(--rasp);flex:none}.agree a{color:var(--rasp-2)}
 </style>
 
 <div class="loader" id="loader" role="status" aria-label="Loading Foking Good Treats">
@@ -756,8 +818,8 @@ body.modal .side{z-index:30}
     <div class="preview-note" role="note"><b>Preview</b> A sample site made for @fokinggoodtreats by Stars &amp; Sites. Prices and photos are from the Instagram page.</div>
     <div class="counter" id="counter">
       <div class="ct-stage" id="ctStage">
-        <div class="ct-head"><div class="kick">homemade treats · Yonge &amp; Steeles</div><h1 id="hero"><span class="ln">foking</span> <span class="ln">good treats</span></h1><p>Spin the wheel. Drag a treat into the bag, or just tap it.</p></div>
-        <svg class="belt" id="belt" aria-hidden="true"><circle id="beltC" fill="none"/><circle id="beltD" fill="none"/></svg>
+        <div class="ct-head"><div class="kick">homemade treats · Yonge &amp; Steeles</div><h1 id="hero"><span class="ln">foking</span> <span class="ln">good treats</span></h1><p>Spin the treat stand. Tap a treat or drag it into the bag.</p></div>
+        <svg class="belt" id="belt" aria-hidden="true"></svg><button class="stand-b l" id="standL" type="button" aria-label="Turn the stand left"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="stand-b r" id="standR" type="button" aria-label="Turn the stand right"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><div class="ct-hint" id="ctHint" aria-hidden="true"><svg viewBox="0 0 60 40"><path d="M4 6c20 0 36 8 46 26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 5" stroke-linecap="round"/><path d="M42 30l8 4 2-9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><span>drop it in the bag</span></div>
         <div class="wheel" id="wheel" role="list" aria-label="Treats on the wheel"></div>
         <div class="bag" id="bag" aria-hidden="true">
           <svg viewBox="0 0 200 210">
@@ -774,7 +836,7 @@ body.modal .side{z-index:30}
           </svg>
           <span class="bag-n" id="bagN" hidden>0</span>
         </div>
-        <p class="ct-tip">Tap a treat to drop it in the bag. Choose sizes in your box.</p>
+        <p class="ct-tip">Spin the stand · tap or drag a treat into the bag · pick sizes in your box</p>
       </div>
       <aside class="side" id="side" aria-label="Your box">
         <button class="side-bar" id="sideBar" type="button" aria-expanded="false"><span><b id="sbCnt">0 items</b> in your box</span><strong id="sbTot">$0</strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
@@ -791,6 +853,7 @@ body.modal .side{z-index:30}
             <label class="field"><b>Email</b><input class="inp" id="fEmail" type="email" autocomplete="email" maxlength="120"></label>
             <label class="field"><b>Instagram</b><small>optional</small><input class="inp" id="fIg" placeholder="@yourname" maxlength="60"></label>
             <label class="field"><b>Anything else?</b><small>allergies, a note for the box</small><textarea class="inp" id="fNotes" maxlength="300"></textarea></label>
+            <label class="agree"><input type="checkbox" id="fAgree"> I agree to the <a href="#contact">order policies</a> and to my details being used to fill my order.</label>
             <p class="err" id="err4"></p>
             <button class="btn btn-fill side-go" id="sendBtn" type="button">Place my order</button>
             <button class="copy" id="editBox" type="button">Change my box</button>
@@ -899,6 +962,15 @@ body.modal .side{z-index:30}
         <div class="rule"><b>pickup Sat to Mon</b><p>Pick up at Yonge &amp; Steeles on the day you chose.</p></div>
         <div class="rule"><b>e-Transfer only</b><p>You'll get an email confirming your order and how to pay.</p></div>
         <div class="rule"><b>big orders</b><p>More than 2 dozen? Order by Wednesday, the earlier the better.</p></div>
+      </div>
+      <div class="policies" id="policies">
+        <h3>policies</h3>
+        <p class="biz"><b>Foking Good Treats</b> · homemade treats · pickup at Yonge &amp; Steeles · contact <a href="https://www.instagram.com/fokinggoodtreats/" target="_blank" rel="noopener">@fokinggoodtreats</a> on Instagram</p>
+        <details><summary>Privacy</summary><p>When you order or make an account we collect your name, email and Instagram handle (if you add it). We only use them to confirm and fill your order and to keep your treat card. We never sell or share them. Ask us anytime to see or delete your information.</p></details>
+        <details><summary>Cookies</summary><p>This site doesn't use advertising or tracking cookies. Your browser saves your box and a few settings on your own device so they're still there when you come back. Page views are counted without cookies.</p></details>
+        <details><summary>Orders and refunds</summary><p>Every order is baked for you, so orders can't be cancelled or refunded once they're confirmed. If something is wrong with your treats, message us within 24 hours of pickup and we'll make it right.</p></details>
+        <details><summary>Allergies</summary><p>Treats are made in a home kitchen. Please ask about ingredients and allergens before you order, and tell us about any allergies in your order notes.</p></details>
+        <details><summary>Terms</summary><p>Prices are in Canadian dollars and are confirmed with your order. Payment is by e-Transfer only. Pickup is on the day you choose; treats not picked up can't be refunded. Photos on this site are of our own bakes.</p></details>
       </div>
     </div>
   </section>
@@ -1035,46 +1107,65 @@ $('#copyIg').onclick=async()=>{try{await navigator.clipboard.writeText('@fokingg
  let raf=0;const upd=()=>{raf=0;const max=document.documentElement.scrollHeight-innerHeight;const k=max>40?Math.min(1,scrollY/max):0;P.style.height=(reduce?0:Math.round(k*innerHeight*.92))+'px';P.classList.toggle('on',k>0.01)};
  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);addEventListener('hashchange',()=>setTimeout(upd,600));upd()})();
 
-/* ---------- the counter: a wheel of treats, a bag, and a sidebar box ---------- */
-(()=>{const stage=$('#ctStage'),W=$('#wheel'),bag=$('#bag'),N=MENU.length;let base=0,vel=0,R=600,cx=0,cy=0,iw=120,dragging=null,spinning=null,last=performance.now(),idle=true,shown=false;
+/* ---------- the counter: a turning treat stand (top half of a cake stand), a bag, and a sidebar box ---------- */
+(()=>{const stage=$('#ctStage'),W=$('#wheel'),bag=$('#bag'),N=MENU.length,step=Math.PI*2/N;
+ let base=0,target=0,vel=0,R=300,cx=0,cy=0,iw=110,spinning=null,last=performance.now(),idle=true,lastAuto=performance.now(),feat=-1;
  const els=MENU.map((m,i)=>{const d=document.createElement('div');d.className='tr-item'+(inSeason(m)?'':' off');d.setAttribute('role','listitem');d.dataset.i=i;
-  d.innerHTML=`<button type="button" class="tr-plate" aria-label="Add ${m.n} to the bag"><img alt="" draggable="false"></button><span class="tr-n">${m.n.replace(' cookies','')}</span>${inSeason(m)?'':`<span class="tr-s">back in ${m.season}</span>`}`;
+  d.innerHTML=`<div class="tr-bob" style="animation-delay:${(-i*.37).toFixed(2)}s"><span class="tr-shadow"></span><button type="button" class="tr-plate" aria-label="Add ${m.n} to the bag"><img alt="${m.n}" draggable="false"></button><span class="tr-crumbs" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div><span class="tr-n">${m.n.replace(' cookies','')}</span>${inSeason(m)?'<span class="tr-cta">tap or drag to the bag</span>':`<span class="tr-s">back in ${m.season}</span>`}`;
   d.querySelector('img').src=photo(m);W.appendChild(d);return d});
- const step=Math.PI*2/N;
- function geom(){const w=stage.clientWidth,h=stage.clientHeight,ph=w<560;iw=ph?78:118;cx=w/2;cy=ph?168:200;R=Math.max(120,Math.min(ph?w*.38:w*.34,h-cy-(ph?250:330)+iw/2,240));$('#beltC').style.strokeWidth=(iw+34)+'px';
-  const C=$('#beltC'),D=$('#beltD');[C,D].forEach(c=>{c.setAttribute('cx',cx);c.setAttribute('cy',cy);c.setAttribute('r',R)});$('#belt').setAttribute('viewBox',`0 0 ${w} ${stage.clientHeight}`)}
- function place(){const visible=Math.PI*(stage.clientWidth<560?.5:.56);
-  els.forEach((el,i)=>{let a=((base+i*step)%(Math.PI*2)+Math.PI*3)%(Math.PI*2)-Math.PI;const x=cx+R*Math.sin(a),y=cy+R*Math.cos(a),on=Math.abs(a)<visible;
-   el.style.transform=`translate(${x-iw/2}px,${y-iw/2}px)`;el.style.opacity=on?String(1-Math.min(.7,Math.pow(Math.abs(a)/visible,2)*.7)):'0';el.style.zIndex=String(10+Math.round((1-Math.abs(a)/Math.PI)*50));el.style.pointerEvents=on?'':'none';el.style.width=iw+'px';el.classList.toggle('front',Math.abs(a)<step/2)});
-  $('#beltD').style.strokeDashoffset=String(-base*R)}
- function loop(t){const dt=Math.min(50,t-last);last=t;if(view==='home'){if(!spinning){if(Math.abs(vel)>.00001){base+=vel*dt;vel*=Math.pow(.94,dt/16)}else if(idle&&!reduce)base+=0.00022*dt}place()}requestAnimationFrame(loop)}
- /* spin by swiping the stage; grab a treat by pulling it down or sideways off the wheel */
- stage.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('.bag'))return;const it=e.target.closest('.tr-item');idle=false;
-  document.body.classList.add('nosel');spinning={x:e.clientX,y:e.clientY,b:base,t:performance.now(),it,moved:false,mode:null,id:e.pointerId}});
+ /* the stand itself: plate, scalloped rim, sprinkles that turn with it, and the pedestal */
+ const SV=$('#belt'),NS='http://www.w3.org/2000/svg',mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+ function drawStand(){const w=stage.clientWidth,h=stage.clientHeight;SV.setAttribute('viewBox',`0 0 ${w} ${h}`);SV.innerHTML='';const P=R+iw*.62;
+  SV.appendChild(mk('ellipse',{cx,cy:cy+18,rx:P*1.02,ry:30,fill:'rgba(62,36,25,.12)'}));
+  SV.appendChild(mk('rect',{x:cx-16,y:cy,width:32,height:h-cy,fill:'#E7C37A'}));
+  SV.appendChild(mk('circle',{cx,cy,r:P+12,fill:'#F7CFD8'}));
+  const sc=mk('g',{});const n=Math.round(P*2*Math.PI/34);for(let k=0;k<n;k++){const a=k/n*Math.PI*2;sc.appendChild(mk('circle',{cx:cx+(P+12)*Math.cos(a),cy:cy+(P+12)*Math.sin(a),r:11,fill:'#F7CFD8'}))}SV.appendChild(sc);
+  SV.appendChild(mk('circle',{cx,cy,r:P,fill:'#FFFDF9',stroke:'#D9708F','stroke-width':3}));
+  SV.appendChild(mk('circle',{cx,cy,r:P*.74,fill:'none',stroke:'#F2E4CF','stroke-width':2,'stroke-dasharray':'2 9'}));
+  const sp=mk('g',{id:'sprk'});const cols=['#D9708F','#F4D35E','#9DBA6A','#C98A4B','#F7CFD8'];for(let k=0;k<46;k++){const a=Math.random()*Math.PI*2,r=P*(.2+Math.random()*.5);sp.appendChild(mk('rect',{x:cx+r*Math.cos(a)-4,y:cy+r*Math.sin(a)-1.5,width:8,height:3,rx:1.5,fill:cols[k%5],transform:`rotate(${Math.random()*180} ${cx+r*Math.cos(a)} ${cy+r*Math.sin(a)})`}))}SV.appendChild(sp);
+  SV.appendChild(mk('circle',{cx,cy,r:22,fill:'#E7C37A'}));}
+ function geom(){const w=stage.clientWidth,h=stage.clientHeight,ph=w<560;iw=ph?72:112;cx=w/2;cy=h-(ph?70:30);R=Math.max(110,Math.min(ph?w*.42:w*.34,h-(ph?260:280),300));drawStand()}
+ function place(){const half=Math.PI/2+.25;let best=-1,bd=9;
+  els.forEach((el,i)=>{const a=((base+i*step)%(Math.PI*2)+Math.PI*3)%(Math.PI*2)-Math.PI,aa=Math.abs(a),on=aa<half,x=cx+R*Math.sin(a),y=cy-R*Math.cos(a),k=Math.max(0,1-aa/(Math.PI/2)),sc=.72+(stage.clientWidth<560?.36:.5)*k*k;
+   if(aa<bd){bd=aa;best=i}
+   el.style.transform=`translate(${x-iw/2}px,${y-iw}px) scale(${sc.toFixed(3)})`;el.style.opacity=on?String(Math.min(1,.25+k*1.1)):'0';el.style.pointerEvents=on&&aa<Math.PI/2?'':'none';el.style.width=iw+'px';el.style.zIndex=String(10+Math.round(k*50))});
+  if(best!==feat){feat=best;els.forEach((el,i)=>el.classList.toggle('front',i===best&&bd<step*.35))}
+  const sp=$('#sprk');if(sp)sp.setAttribute('transform',`rotate(${(base*180/Math.PI).toFixed(2)} ${cx} ${cy})`)}
+ function loop(t){const dt=Math.min(50,t-last);last=t;if(view==='home'){if(!spinning){
+   if(Math.abs(vel)>.00004){base+=vel*dt;vel*=Math.pow(.92,dt/16);if(Math.abs(vel)<=.00004)target=Math.round(base/step)*step}
+   else{if(idle&&!reduce&&t-lastAuto>3400){lastAuto=t;target=Math.round(base/step)*step-step}base+=(target-base)*Math.min(1,dt*.008)}}place()}requestAnimationFrame(loop)}
+ const turn=d=>{vel=0;idle=false;target=Math.round(base/step)*step+d*step;setTimeout(()=>idle=true,4000)};
+ $('#standL').onclick=()=>turn(1);$('#standR').onclick=()=>turn(-1);
+ stage.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('.bag,.stand-b'))return;const it=e.target.closest('.tr-item');idle=false;document.body.classList.add('nosel');
+  spinning={x:e.clientX,y:e.clientY,b:base,t:performance.now(),it,moved:false,mode:null,id:e.pointerId}});
  addEventListener('pointermove',e=>{const s=spinning;if(!s||e.pointerId!==s.id)return;const dx=e.clientX-s.x,dy=e.clientY-s.y;
-  if(!s.mode&&Math.hypot(dx,dy)>8){s.mode=(s.it&&dy>Math.abs(dx)*.8&&!s.it.classList.contains('off'))?'grab':'spin';s.moved=true;if(s.mode==='grab')startDrag(s.it,e);else stage.setPointerCapture&&stage.setPointerCapture(e.pointerId)}
-  if(s.mode==='spin'){const nb=s.b-dx/R;vel=(nb-base)/Math.max(8,performance.now()-s.t);s.t=performance.now();base=nb;place()}
+  if(!s.mode&&Math.hypot(dx,dy)>8){s.mode=(s.it&&Math.abs(dy)>Math.abs(dx)*.8&&!s.it.classList.contains('off'))?'grab':'spin';s.moved=true;if(s.mode==='grab')startDrag(s.it,e)}
+  if(s.mode==='spin'){const nb=s.b+dx/R;vel=(nb-base)/Math.max(8,performance.now()-s.t);s.t=performance.now();base=nb;target=base;place()}
   if(s.mode==='grab')moveDrag(e)});
- const up=e=>{const s=spinning;if(!s||e.pointerId!==s.id)return;spinning=null;document.body.classList.remove('nosel');setTimeout(()=>idle=true,2500);
+ const up=e=>{const s=spinning;if(!s||e.pointerId!==s.id)return;spinning=null;document.body.classList.remove('nosel');setTimeout(()=>{idle=true;lastAuto=performance.now()},3000);
+  if(s.mode==='spin'&&Math.abs(vel)<.00004)target=Math.round(base/step)*step;
   if(s.mode==='grab'){endDrag(e);return}
   if(!s.moved&&s.it){const m=MENU[+s.it.dataset.i];if(!inSeason(m)){toast(m.n+' are back in '+m.season);return}fly(s.it,m)}};
  addEventListener('pointerup',up);addEventListener('pointercancel',up);
- stage.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){vel=0;base+=step/2}if(e.key==='ArrowRight'){vel=0;base-=step/2}});
  W.addEventListener('click',e=>{if(e.detail!==0)return;const it=e.target.closest('.tr-item');if(it){const m=MENU[+it.dataset.i];if(inSeason(m))fly(it,m);else toast(m.n+' are back in '+m.season)}});
  let ghost=null;
  function startDrag(it,e){const img=it.querySelector('img'),r=img.getBoundingClientRect();ghost=img.cloneNode();ghost.className='ghost';Object.assign(ghost.style,{width:r.width+'px',height:r.height+'px',left:r.left+'px',top:r.top+'px'});document.body.appendChild(ghost);
   ghost.dataset.ox=e.clientX-r.left;ghost.dataset.oy=e.clientY-r.top;ghost.dataset.i=it.dataset.i;it.classList.add('lifted');bag.classList.add('ready')}
- function overBag(e){const b=bag.getBoundingClientRect();return e.clientX>b.left-20&&e.clientX<b.right+20&&e.clientY>b.top-40&&e.clientY<b.bottom}
+ function overBag(e){const b=bag.getBoundingClientRect();return e.clientX>b.left-30&&e.clientX<b.right+30&&e.clientY>b.top-50&&e.clientY<b.bottom+10}
  function moveDrag(e){if(!ghost)return;ghost.style.left=(e.clientX-ghost.dataset.ox)+'px';ghost.style.top=(e.clientY-ghost.dataset.oy)+'px';bag.classList.toggle('hot',overBag(e))}
  function endDrag(e){const g=ghost,i=+g.dataset.i,it=els[i];ghost=null;bag.classList.remove('ready','hot');
-  if(overBag(e)){const b=bag.getBoundingClientRect();g.animate([{transform:'none'},{transform:`translate(${b.left+b.width/2-e.clientX}px,${b.top+b.height*.3-e.clientY}px) scale(.3)`,opacity:.2}],{duration:260,easing:'ease-in'}).onfinish=()=>{g.remove();it.classList.remove('lifted');drop(MENU[i])}}
+  if(overBag(e)){const b=bag.getBoundingClientRect();g.animate([{transform:'none'},{transform:`translate(${b.left+b.width/2-e.clientX}px,${b.top+b.height*.3-e.clientY}px) scale(.3)`,opacity:.2}],{duration:260,easing:'ease-in'}).onfinish=()=>{g.remove();it.classList.remove('lifted');drop(MENU[i],it)}}
   else{const r=it.querySelector('img').getBoundingClientRect(),gr=g.getBoundingClientRect();g.animate([{transform:'none'},{transform:`translate(${r.left-gr.left}px,${r.top-gr.top}px)`}],{duration:300,easing:'cubic-bezier(.2,.9,.3,1.2)'}).onfinish=()=>{g.remove();it.classList.remove('lifted')}}}
- function fly(it,m){const img=it.querySelector('img'),r=img.getBoundingClientRect(),b=bag.getBoundingClientRect();const g=img.cloneNode();g.className='ghost';Object.assign(g.style,{width:r.width+'px',height:r.height+'px',left:r.left+'px',top:r.top+'px'});document.body.appendChild(g);
+ function fly(it,m){const img=it.querySelector('img'),r=img.getBoundingClientRect(),b=bag.getBoundingClientRect();if(reduce){drop(m,it);return}
+  const g=img.cloneNode();g.className='ghost';Object.assign(g.style,{width:r.width+'px',height:r.height+'px',left:r.left+'px',top:r.top+'px'});document.body.appendChild(g);
   const dx=b.left+b.width/2-(r.left+r.width/2),dy=b.top+b.height*.28-(r.top+r.height/2);
-  if(reduce){g.remove();drop(m);return}
-  g.animate([{transform:'translate(0,0) scale(1) rotate(0)'},{transform:`translate(${dx*.5}px,${dy*.5-90}px) scale(.8) rotate(-12deg)`,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(.32) rotate(8deg)`,opacity:.3}],{duration:620,easing:'cubic-bezier(.45,0,.4,1)'}).onfinish=()=>{g.remove();drop(m)}}
- function drop(m){addToBox(m.id,0,null,true);bag.classList.remove('bump');void bag.offsetWidth;bag.classList.add('bump');const r=bag.getBoundingClientRect();bowBurst(r.left+r.width/2,r.top+r.height*.25,10);openSide(true)}
- geom();new ResizeObserver(()=>{geom();place()}).observe(stage);requestAnimationFrame(loop);
+  it.classList.add('hop');setTimeout(()=>it.classList.remove('hop'),500);
+  g.animate([{transform:'translate(0,0) scale(1) rotate(0)'},{transform:`translate(${dx*.45}px,${Math.min(dy*.45,0)-110}px) scale(.85) rotate(-160deg)`,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(.3) rotate(-320deg)`,opacity:.4}],{duration:700,easing:'cubic-bezier(.45,0,.4,1)'}).onfinish=()=>{g.remove();drop(m,it)}}
+ function drop(m,it){addToBox(m.id,0,null,true);bag.classList.remove('bump');void bag.offsetWidth;bag.classList.add('bump');const r=bag.getBoundingClientRect();crumbs(r.left+r.width/2,r.top+r.height*.2);openSide();
+  if(it){it.classList.remove('crumb');void it.offsetWidth;it.classList.add('crumb')}$('#ctHint').classList.add('gone')}
+ function crumbs(x,y){if(reduce)return;for(let k=0;k<12;k++){const c=document.createElement('i');c.className='crumb-p';c.style.left=x+'px';c.style.top=y+'px';c.style.background=['#C98A4B','#4A2A1E','#F7CFD8','#EFD3A2'][k%4];document.body.appendChild(c);
+  const a=-Math.PI/2+(Math.random()-.5)*2.2,d=40+Math.random()*60;c.animate([{transform:'translate(-50%,-50%)'},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+60}px) rotate(${Math.random()*360}deg)`,opacity:0}],{duration:700+Math.random()*300,easing:'cubic-bezier(.2,.6,.4,1)'}).onfinish=()=>c.remove()}}
+ geom();place();new ResizeObserver(()=>{geom();place()}).observe(stage);requestAnimationFrame(loop);
 })();
 function openSide(){/* desktop sidebar is always there; on phones the bar pulses */const b=$('#sideBar');b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse')}
 $('#sideBar').onclick=()=>{const s=$('#side'),o=!s.classList.contains('open');s.classList.toggle('open',o);$('#sideBar').setAttribute('aria-expanded',o);document.body.classList.toggle('sheet',o)};
@@ -1106,6 +1197,7 @@ $('#editBox').onclick=()=>{stage2=false;$('#checkout').hidden=true;$('#packBtn')
 $('#sendBtn').onclick=async()=>{const btn=$('#sendBtn'),E=$('#err4');E.textContent='';
  if(!pick){E.textContent='Pick a pickup day.';return}const name=$('#fName').value.trim(),email=$('#fEmail').value.trim();
  if(!name){E.textContent='Please add your name.';return}if(!email||!$('#fEmail').checkValidity()){E.textContent='Please add a valid email so you get your confirmation.';return}
+ if(!$('#fAgree').checked){E.textContent='Please agree to the order policies.';return}
  if(!LIVE){E.innerHTML=`This is a preview, so orders don't send yet. Until the new site is live, please order with <a href="${ORDER_FORM}" target="_blank" rel="noopener">the order form</a>.`;return}
  btn.disabled=true;btn.textContent='Sending...';const notes=$('#fNotes').value.trim(),items=lines().join('\n'),total=money(boxTotal());
  try{const r=await fetch('https://formsubmit.co/ajax/'+encodeURIComponent(ORDER_EMAIL),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({

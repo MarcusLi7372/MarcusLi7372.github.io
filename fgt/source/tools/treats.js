@@ -57,46 +57,65 @@ $('#copyIg').onclick=async()=>{try{await navigator.clipboard.writeText('@fokingg
  let raf=0;const upd=()=>{raf=0;const max=document.documentElement.scrollHeight-innerHeight;const k=max>40?Math.min(1,scrollY/max):0;P.style.height=(reduce?0:Math.round(k*innerHeight*.92))+'px';P.classList.toggle('on',k>0.01)};
  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);addEventListener('hashchange',()=>setTimeout(upd,600));upd()})();
 
-/* ---------- the counter: a wheel of treats, a bag, and a sidebar box ---------- */
-(()=>{const stage=$('#ctStage'),W=$('#wheel'),bag=$('#bag'),N=MENU.length;let base=0,vel=0,R=600,cx=0,cy=0,iw=120,dragging=null,spinning=null,last=performance.now(),idle=true,shown=false;
+/* ---------- the counter: a turning treat stand (top half of a cake stand), a bag, and a sidebar box ---------- */
+(()=>{const stage=$('#ctStage'),W=$('#wheel'),bag=$('#bag'),N=MENU.length,step=Math.PI*2/N;
+ let base=0,target=0,vel=0,R=300,cx=0,cy=0,iw=110,spinning=null,last=performance.now(),idle=true,lastAuto=performance.now(),feat=-1;
  const els=MENU.map((m,i)=>{const d=document.createElement('div');d.className='tr-item'+(inSeason(m)?'':' off');d.setAttribute('role','listitem');d.dataset.i=i;
-  d.innerHTML=`<button type="button" class="tr-plate" aria-label="Add ${m.n} to the bag"><img alt="" draggable="false"></button><span class="tr-n">${m.n.replace(' cookies','')}</span>${inSeason(m)?'':`<span class="tr-s">back in ${m.season}</span>`}`;
+  d.innerHTML=`<div class="tr-bob" style="animation-delay:${(-i*.37).toFixed(2)}s"><span class="tr-shadow"></span><button type="button" class="tr-plate" aria-label="Add ${m.n} to the bag"><img alt="${m.n}" draggable="false"></button><span class="tr-crumbs" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div><span class="tr-n">${m.n.replace(' cookies','')}</span>${inSeason(m)?'<span class="tr-cta">tap or drag to the bag</span>':`<span class="tr-s">back in ${m.season}</span>`}`;
   d.querySelector('img').src=photo(m);W.appendChild(d);return d});
- const step=Math.PI*2/N;
- function geom(){const w=stage.clientWidth,h=stage.clientHeight,ph=w<560;iw=ph?78:118;cx=w/2;cy=ph?168:200;R=Math.max(120,Math.min(ph?w*.38:w*.34,h-cy-(ph?250:330)+iw/2,240));$('#beltC').style.strokeWidth=(iw+34)+'px';
-  const C=$('#beltC'),D=$('#beltD');[C,D].forEach(c=>{c.setAttribute('cx',cx);c.setAttribute('cy',cy);c.setAttribute('r',R)});$('#belt').setAttribute('viewBox',`0 0 ${w} ${stage.clientHeight}`)}
- function place(){const visible=Math.PI*(stage.clientWidth<560?.5:.56);
-  els.forEach((el,i)=>{let a=((base+i*step)%(Math.PI*2)+Math.PI*3)%(Math.PI*2)-Math.PI;const x=cx+R*Math.sin(a),y=cy+R*Math.cos(a),on=Math.abs(a)<visible;
-   el.style.transform=`translate(${x-iw/2}px,${y-iw/2}px)`;el.style.opacity=on?String(1-Math.min(.7,Math.pow(Math.abs(a)/visible,2)*.7)):'0';el.style.zIndex=String(10+Math.round((1-Math.abs(a)/Math.PI)*50));el.style.pointerEvents=on?'':'none';el.style.width=iw+'px';el.classList.toggle('front',Math.abs(a)<step/2)});
-  $('#beltD').style.strokeDashoffset=String(-base*R)}
- function loop(t){const dt=Math.min(50,t-last);last=t;if(view==='home'){if(!spinning){if(Math.abs(vel)>.00001){base+=vel*dt;vel*=Math.pow(.94,dt/16)}else if(idle&&!reduce)base+=0.00022*dt}place()}requestAnimationFrame(loop)}
- /* spin by swiping the stage; grab a treat by pulling it down or sideways off the wheel */
- stage.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('.bag'))return;const it=e.target.closest('.tr-item');idle=false;
-  document.body.classList.add('nosel');spinning={x:e.clientX,y:e.clientY,b:base,t:performance.now(),it,moved:false,mode:null,id:e.pointerId}});
+ /* the stand itself: plate, scalloped rim, sprinkles that turn with it, and the pedestal */
+ const SV=$('#belt'),NS='http://www.w3.org/2000/svg',mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+ function drawStand(){const w=stage.clientWidth,h=stage.clientHeight;SV.setAttribute('viewBox',`0 0 ${w} ${h}`);SV.innerHTML='';const P=R+iw*.62;
+  SV.appendChild(mk('ellipse',{cx,cy:cy+18,rx:P*1.02,ry:30,fill:'rgba(62,36,25,.12)'}));
+  SV.appendChild(mk('rect',{x:cx-16,y:cy,width:32,height:h-cy,fill:'#E7C37A'}));
+  SV.appendChild(mk('circle',{cx,cy,r:P+12,fill:'#F7CFD8'}));
+  const sc=mk('g',{});const n=Math.round(P*2*Math.PI/34);for(let k=0;k<n;k++){const a=k/n*Math.PI*2;sc.appendChild(mk('circle',{cx:cx+(P+12)*Math.cos(a),cy:cy+(P+12)*Math.sin(a),r:11,fill:'#F7CFD8'}))}SV.appendChild(sc);
+  SV.appendChild(mk('circle',{cx,cy,r:P,fill:'#FFFDF9',stroke:'#D9708F','stroke-width':3}));
+  SV.appendChild(mk('circle',{cx,cy,r:P*.74,fill:'none',stroke:'#F2E4CF','stroke-width':2,'stroke-dasharray':'2 9'}));
+  const sp=mk('g',{id:'sprk'});const cols=['#D9708F','#F4D35E','#9DBA6A','#C98A4B','#F7CFD8'];for(let k=0;k<46;k++){const a=Math.random()*Math.PI*2,r=P*(.2+Math.random()*.5);sp.appendChild(mk('rect',{x:cx+r*Math.cos(a)-4,y:cy+r*Math.sin(a)-1.5,width:8,height:3,rx:1.5,fill:cols[k%5],transform:`rotate(${Math.random()*180} ${cx+r*Math.cos(a)} ${cy+r*Math.sin(a)})`}))}SV.appendChild(sp);
+  SV.appendChild(mk('circle',{cx,cy,r:22,fill:'#E7C37A'}));}
+ function geom(){const w=stage.clientWidth,h=stage.clientHeight,ph=w<560;iw=ph?72:112;cx=w/2;cy=h-(ph?70:30);R=Math.max(110,Math.min(ph?w*.42:w*.34,h-(ph?260:280),300));drawStand()}
+ function place(){const half=Math.PI/2+.25;let best=-1,bd=9;
+  els.forEach((el,i)=>{const a=((base+i*step)%(Math.PI*2)+Math.PI*3)%(Math.PI*2)-Math.PI,aa=Math.abs(a),on=aa<half,x=cx+R*Math.sin(a),y=cy-R*Math.cos(a),k=Math.max(0,1-aa/(Math.PI/2)),sc=.72+(stage.clientWidth<560?.36:.5)*k*k;
+   if(aa<bd){bd=aa;best=i}
+   el.style.transform=`translate(${x-iw/2}px,${y-iw}px) scale(${sc.toFixed(3)})`;el.style.opacity=on?String(Math.min(1,.25+k*1.1)):'0';el.style.pointerEvents=on&&aa<Math.PI/2?'':'none';el.style.width=iw+'px';el.style.zIndex=String(10+Math.round(k*50))});
+  if(best!==feat){feat=best;els.forEach((el,i)=>el.classList.toggle('front',i===best&&bd<step*.35))}
+  const sp=$('#sprk');if(sp)sp.setAttribute('transform',`rotate(${(base*180/Math.PI).toFixed(2)} ${cx} ${cy})`)}
+ function loop(t){const dt=Math.min(50,t-last);last=t;if(view==='home'){if(!spinning){
+   if(Math.abs(vel)>.00004){base+=vel*dt;vel*=Math.pow(.92,dt/16);if(Math.abs(vel)<=.00004)target=Math.round(base/step)*step}
+   else{if(idle&&!reduce&&t-lastAuto>3400){lastAuto=t;target=Math.round(base/step)*step-step}base+=(target-base)*Math.min(1,dt*.008)}}place()}requestAnimationFrame(loop)}
+ const turn=d=>{vel=0;idle=false;target=Math.round(base/step)*step+d*step;setTimeout(()=>idle=true,4000)};
+ $('#standL').onclick=()=>turn(1);$('#standR').onclick=()=>turn(-1);
+ stage.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('.bag,.stand-b'))return;const it=e.target.closest('.tr-item');idle=false;document.body.classList.add('nosel');
+  spinning={x:e.clientX,y:e.clientY,b:base,t:performance.now(),it,moved:false,mode:null,id:e.pointerId}});
  addEventListener('pointermove',e=>{const s=spinning;if(!s||e.pointerId!==s.id)return;const dx=e.clientX-s.x,dy=e.clientY-s.y;
-  if(!s.mode&&Math.hypot(dx,dy)>8){s.mode=(s.it&&dy>Math.abs(dx)*.8&&!s.it.classList.contains('off'))?'grab':'spin';s.moved=true;if(s.mode==='grab')startDrag(s.it,e);else stage.setPointerCapture&&stage.setPointerCapture(e.pointerId)}
-  if(s.mode==='spin'){const nb=s.b-dx/R;vel=(nb-base)/Math.max(8,performance.now()-s.t);s.t=performance.now();base=nb;place()}
+  if(!s.mode&&Math.hypot(dx,dy)>8){s.mode=(s.it&&Math.abs(dy)>Math.abs(dx)*.8&&!s.it.classList.contains('off'))?'grab':'spin';s.moved=true;if(s.mode==='grab')startDrag(s.it,e)}
+  if(s.mode==='spin'){const nb=s.b+dx/R;vel=(nb-base)/Math.max(8,performance.now()-s.t);s.t=performance.now();base=nb;target=base;place()}
   if(s.mode==='grab')moveDrag(e)});
- const up=e=>{const s=spinning;if(!s||e.pointerId!==s.id)return;spinning=null;document.body.classList.remove('nosel');setTimeout(()=>idle=true,2500);
+ const up=e=>{const s=spinning;if(!s||e.pointerId!==s.id)return;spinning=null;document.body.classList.remove('nosel');setTimeout(()=>{idle=true;lastAuto=performance.now()},3000);
+  if(s.mode==='spin'&&Math.abs(vel)<.00004)target=Math.round(base/step)*step;
   if(s.mode==='grab'){endDrag(e);return}
   if(!s.moved&&s.it){const m=MENU[+s.it.dataset.i];if(!inSeason(m)){toast(m.n+' are back in '+m.season);return}fly(s.it,m)}};
  addEventListener('pointerup',up);addEventListener('pointercancel',up);
- stage.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){vel=0;base+=step/2}if(e.key==='ArrowRight'){vel=0;base-=step/2}});
  W.addEventListener('click',e=>{if(e.detail!==0)return;const it=e.target.closest('.tr-item');if(it){const m=MENU[+it.dataset.i];if(inSeason(m))fly(it,m);else toast(m.n+' are back in '+m.season)}});
  let ghost=null;
  function startDrag(it,e){const img=it.querySelector('img'),r=img.getBoundingClientRect();ghost=img.cloneNode();ghost.className='ghost';Object.assign(ghost.style,{width:r.width+'px',height:r.height+'px',left:r.left+'px',top:r.top+'px'});document.body.appendChild(ghost);
   ghost.dataset.ox=e.clientX-r.left;ghost.dataset.oy=e.clientY-r.top;ghost.dataset.i=it.dataset.i;it.classList.add('lifted');bag.classList.add('ready')}
- function overBag(e){const b=bag.getBoundingClientRect();return e.clientX>b.left-20&&e.clientX<b.right+20&&e.clientY>b.top-40&&e.clientY<b.bottom}
+ function overBag(e){const b=bag.getBoundingClientRect();return e.clientX>b.left-30&&e.clientX<b.right+30&&e.clientY>b.top-50&&e.clientY<b.bottom+10}
  function moveDrag(e){if(!ghost)return;ghost.style.left=(e.clientX-ghost.dataset.ox)+'px';ghost.style.top=(e.clientY-ghost.dataset.oy)+'px';bag.classList.toggle('hot',overBag(e))}
  function endDrag(e){const g=ghost,i=+g.dataset.i,it=els[i];ghost=null;bag.classList.remove('ready','hot');
-  if(overBag(e)){const b=bag.getBoundingClientRect();g.animate([{transform:'none'},{transform:`translate(${b.left+b.width/2-e.clientX}px,${b.top+b.height*.3-e.clientY}px) scale(.3)`,opacity:.2}],{duration:260,easing:'ease-in'}).onfinish=()=>{g.remove();it.classList.remove('lifted');drop(MENU[i])}}
+  if(overBag(e)){const b=bag.getBoundingClientRect();g.animate([{transform:'none'},{transform:`translate(${b.left+b.width/2-e.clientX}px,${b.top+b.height*.3-e.clientY}px) scale(.3)`,opacity:.2}],{duration:260,easing:'ease-in'}).onfinish=()=>{g.remove();it.classList.remove('lifted');drop(MENU[i],it)}}
   else{const r=it.querySelector('img').getBoundingClientRect(),gr=g.getBoundingClientRect();g.animate([{transform:'none'},{transform:`translate(${r.left-gr.left}px,${r.top-gr.top}px)`}],{duration:300,easing:'cubic-bezier(.2,.9,.3,1.2)'}).onfinish=()=>{g.remove();it.classList.remove('lifted')}}}
- function fly(it,m){const img=it.querySelector('img'),r=img.getBoundingClientRect(),b=bag.getBoundingClientRect();const g=img.cloneNode();g.className='ghost';Object.assign(g.style,{width:r.width+'px',height:r.height+'px',left:r.left+'px',top:r.top+'px'});document.body.appendChild(g);
+ function fly(it,m){const img=it.querySelector('img'),r=img.getBoundingClientRect(),b=bag.getBoundingClientRect();if(reduce){drop(m,it);return}
+  const g=img.cloneNode();g.className='ghost';Object.assign(g.style,{width:r.width+'px',height:r.height+'px',left:r.left+'px',top:r.top+'px'});document.body.appendChild(g);
   const dx=b.left+b.width/2-(r.left+r.width/2),dy=b.top+b.height*.28-(r.top+r.height/2);
-  if(reduce){g.remove();drop(m);return}
-  g.animate([{transform:'translate(0,0) scale(1) rotate(0)'},{transform:`translate(${dx*.5}px,${dy*.5-90}px) scale(.8) rotate(-12deg)`,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(.32) rotate(8deg)`,opacity:.3}],{duration:620,easing:'cubic-bezier(.45,0,.4,1)'}).onfinish=()=>{g.remove();drop(m)}}
- function drop(m){addToBox(m.id,0,null,true);bag.classList.remove('bump');void bag.offsetWidth;bag.classList.add('bump');const r=bag.getBoundingClientRect();bowBurst(r.left+r.width/2,r.top+r.height*.25,10);openSide(true)}
- geom();new ResizeObserver(()=>{geom();place()}).observe(stage);requestAnimationFrame(loop);
+  it.classList.add('hop');setTimeout(()=>it.classList.remove('hop'),500);
+  g.animate([{transform:'translate(0,0) scale(1) rotate(0)'},{transform:`translate(${dx*.45}px,${Math.min(dy*.45,0)-110}px) scale(.85) rotate(-160deg)`,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(.3) rotate(-320deg)`,opacity:.4}],{duration:700,easing:'cubic-bezier(.45,0,.4,1)'}).onfinish=()=>{g.remove();drop(m,it)}}
+ function drop(m,it){addToBox(m.id,0,null,true);bag.classList.remove('bump');void bag.offsetWidth;bag.classList.add('bump');const r=bag.getBoundingClientRect();crumbs(r.left+r.width/2,r.top+r.height*.2);openSide();
+  if(it){it.classList.remove('crumb');void it.offsetWidth;it.classList.add('crumb')}$('#ctHint').classList.add('gone')}
+ function crumbs(x,y){if(reduce)return;for(let k=0;k<12;k++){const c=document.createElement('i');c.className='crumb-p';c.style.left=x+'px';c.style.top=y+'px';c.style.background=['#C98A4B','#4A2A1E','#F7CFD8','#EFD3A2'][k%4];document.body.appendChild(c);
+  const a=-Math.PI/2+(Math.random()-.5)*2.2,d=40+Math.random()*60;c.animate([{transform:'translate(-50%,-50%)'},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+60}px) rotate(${Math.random()*360}deg)`,opacity:0}],{duration:700+Math.random()*300,easing:'cubic-bezier(.2,.6,.4,1)'}).onfinish=()=>c.remove()}}
+ geom();place();new ResizeObserver(()=>{geom();place()}).observe(stage);requestAnimationFrame(loop);
 })();
 function openSide(){/* desktop sidebar is always there; on phones the bar pulses */const b=$('#sideBar');b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse')}
 $('#sideBar').onclick=()=>{const s=$('#side'),o=!s.classList.contains('open');s.classList.toggle('open',o);$('#sideBar').setAttribute('aria-expanded',o);document.body.classList.toggle('sheet',o)};
@@ -128,6 +147,7 @@ $('#editBox').onclick=()=>{stage2=false;$('#checkout').hidden=true;$('#packBtn')
 $('#sendBtn').onclick=async()=>{const btn=$('#sendBtn'),E=$('#err4');E.textContent='';
  if(!pick){E.textContent='Pick a pickup day.';return}const name=$('#fName').value.trim(),email=$('#fEmail').value.trim();
  if(!name){E.textContent='Please add your name.';return}if(!email||!$('#fEmail').checkValidity()){E.textContent='Please add a valid email so you get your confirmation.';return}
+ if(!$('#fAgree').checked){E.textContent='Please agree to the order policies.';return}
  if(!LIVE){E.innerHTML=`This is a preview, so orders don't send yet. Until the new site is live, please order with <a href="${ORDER_FORM}" target="_blank" rel="noopener">the order form</a>.`;return}
  btn.disabled=true;btn.textContent='Sending...';const notes=$('#fNotes').value.trim(),items=lines().join('\n'),total=money(boxTotal());
  try{const r=await fetch('https://formsubmit.co/ajax/'+encodeURIComponent(ORDER_EMAIL),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({
