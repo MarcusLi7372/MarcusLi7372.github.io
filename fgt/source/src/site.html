@@ -950,6 +950,11 @@ body.modal .side{z-index:30}
 .ic-p.in b,.ic-p.in small{opacity:1;transform:none}
 .ic-n{position:absolute;top:-12px;left:-10px;background:var(--fx-accent,#d33);color:#fff;font-weight:800;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:14px}
 @media(max-width:640px){.ic{grid-template-columns:minmax(0,1fr);gap:18px}}
+.bp{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/10;background:radial-gradient(circle at 50% 60%,#fff,#e9e9ee);border:1px solid var(--line,#ddd)}
+.bp-real{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain;filter:blur(1.5px)}
+.bp-c{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:crosshair}
+.bp-hint{position:absolute;right:12px;bottom:12px;font:600 12px/1 system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.5);padding:6px 10px;border-radius:999px;pointer-events:none;transition:opacity .3s}
+.bp-on .bp-hint{opacity:0}
 :root{--fx-ink:var(--ink);--fx-accent:var(--rasp);--fx-muted:var(--muted)}.ic-h{font-family:var(--brush);font-weight:400;color:var(--rasp);font-size:30px;margin:22px 0 0}.ic-p{background:var(--white)}.ic-p b{font-family:var(--brush);font-weight:400;font-size:24px}
 </style>
 
@@ -1740,6 +1745,39 @@ window.InkComic=function(el){if(!el||el.__ic)return;el.__ic=1;var paths=[].slice
  var q=false;addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(function(){q=false;upd()})}},{passive:true});
  [].slice.call(document.querySelectorAll('[data-view]')).forEach(function(v){new MutationObserver(upd).observe(v,{attributes:true,attributeFilter:['hidden']})});upd();
 };
+/* ---------- jelly scroll: cards squash and lag when you scroll fast, then settle ---------- */
+window.JellyScroll=function(sel,o){o=o||{};if(RM||window.__jelly)return;window.__jelly=1;var ly=scrollY,v=0,sv=0,raf=0,cards=[];
+ function pick(){cards=[].slice.call(document.querySelectorAll(sel)).filter(function(c){return !c.closest('.cw')&&c.offsetParent})}
+ function frame(){var y=scrollY;v=y-ly;ly=y;sv+=(v-sv)*.25;var a=Math.abs(sv),vh=innerHeight;
+  if(a<.15){cards.forEach(function(c){c.style.translate='';c.style.scale=''});sv=0;raf=0;return}
+  var s=Math.min(.09,a*.0035);
+  cards.forEach(function(c){var r=c.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)return;var k=((r.top+r.height/2)-vh/2)/vh;
+   var lag=Math.max(-26,Math.min(26,-sv*k*.9));c.style.translate='0 '+lag.toFixed(1)+'px';c.style.scale=(1-s*.35).toFixed(3)+' '+(1+s).toFixed(3)});
+  raf=requestAnimationFrame(frame)}
+ addEventListener('scroll',function(){if(!raf){pick();ly=scrollY-1e-3;raf=requestAnimationFrame(frame)}},{passive:true});
+};
+
+/* ---------- blueprint reveal: cursor wipes the drawing off and shows the real thing ---------- */
+window.BlueprintReveal=function(box,cad,photo,o){o=o||{};if(!box||box.__bp)return;box.__bp=1;box.classList.add('bp');
+ box.innerHTML='<img class="bp-real" alt="'+(o.alt||'')+'" src="'+photo+'"><canvas class="bp-c" aria-hidden="true"></canvas><span class="bp-hint">'+(o.hint||'Wipe the blueprint')+'</span>';
+ var c=box.querySelector('canvas'),x=c.getContext('2d'),img=new Image(),W,H,last=0,fade=0,ready=false,base;
+ function draw(){var r=box.getBoundingClientRect(),D=Math.min(2,devicePixelRatio||1);if(r.width<10||r.height<10)return;W=c.width=Math.round(r.width*D);H=c.height=Math.round(r.height*D);
+  x.fillStyle='#0d3b8c';x.fillRect(0,0,W,H);x.strokeStyle='rgba(160,200,255,.18)';x.lineWidth=1;var g=Math.round(22*D);
+  for(var i=0;i<W;i+=g){x.beginPath();x.moveTo(i+.5,0);x.lineTo(i+.5,H);x.stroke()}for(var j=0;j<H;j+=g){x.beginPath();x.moveTo(0,j+.5);x.lineTo(W,j+.5);x.stroke()}
+  if(img.naturalWidth){var sc=Math.min(W/img.naturalWidth,H/img.naturalHeight)*.88,w=img.naturalWidth*sc,h=img.naturalHeight*sc,ox=(W-w)/2,oy=(H-h)/2;
+   var t=document.createElement('canvas'),q=.45;t.width=Math.max(1,w*q|0);t.height=Math.max(1,h*q|0);var tx=t.getContext('2d');tx.drawImage(img,0,0,t.width,t.height);
+   var d=tx.getImageData(0,0,t.width,t.height),p=d.data,tw=t.width;var L=new Float32Array(tw*t.height);for(var k=0;k<L.length;k++)L[k]=(p[k*4]*.3+p[k*4+1]*.59+p[k*4+2]*.11);
+   for(var k2=0;k2<L.length;k2++){var xx=k2%tw,e=0;if(xx>0&&xx<tw-1&&k2>tw&&k2<L.length-tw)e=Math.abs(L[k2+1]-L[k2-1])+Math.abs(L[k2+tw]-L[k2-tw]);var bright=255-L[k2];var a=Math.min(255,e*2.2+bright*.35);
+    p[k2*4]=225;p[k2*4+1]=238;p[k2*4+2]=255;p[k2*4+3]=a}
+   tx.putImageData(d,0,0);x.imageSmoothingEnabled=true;x.drawImage(t,ox,oy,w,h)}
+  x.font=(12*D)+'px ui-monospace,monospace';x.fillStyle='rgba(225,238,255,.8)';x.fillText(o.label||'',14*D,H-14*D);base=x.getImageData(0,0,W,H);ready=true}
+ function wipe(e){if(!ready)return;var r=c.getBoundingClientRect(),p=e.touches?e.touches[0]:e,D=c.width/r.width,X=(p.clientX-r.left)*D,Y=(p.clientY-r.top)*D,R=Math.max(r.width,r.height)*.09*D;
+  x.globalCompositeOperation='destination-out';var g=x.createRadialGradient(X,Y,0,X,Y,R);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(.7,'rgba(0,0,0,.8)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.beginPath();x.arc(X,Y,R,0,7);x.fill();x.globalCompositeOperation='source-over';
+  box.classList.add('bp-on');last=performance.now();if(!fade)fade=requestAnimationFrame(back)}
+ function back(t){if(t-last>2600){c.style.transition='opacity .8s';c.style.opacity='0';setTimeout(function(){x.putImageData(base,0,0);c.style.opacity='1';box.classList.remove('bp-on');fade=0},850);return}fade=requestAnimationFrame(back)}
+ c.addEventListener('pointermove',wipe);c.addEventListener('touchmove',wipe,{passive:true});c.addEventListener('touchstart',wipe,{passive:true});
+ img.onload=draw;img.src=cad;var lw=0;if('ResizeObserver' in window)new ResizeObserver(function(){var w=box.clientWidth;if(w&&w!==lw&&img.naturalWidth){lw=w;draw()}}).observe(box);
+};
 })();
 </script>
-<script>CurveWall(document.getElementById("iggrid"),{max:190});InkComic(document.getElementById("inkComic"));</script>
+<script>CurveWall(document.getElementById("iggrid"),{max:190});InkComic(document.getElementById("inkComic"));JellyScroll("#grid > *, #mgrid > *, .ic-p");</script>
