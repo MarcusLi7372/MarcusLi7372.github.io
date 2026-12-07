@@ -175,8 +175,14 @@ replace_between('  <!-- CONTACT -->', '<div class="vcount"', '''  <!-- CONTACT -
         <p>Questions, big orders or allergies: send a DM anytime. Proudly supporting <a href="https://www.instagram.com/foking.good.nails/" target="_blank" rel="noopener" style="color:var(--rasp)">@foking.good.nails</a> too.</p>
         <div class="row"><a class="btn btn-fill" href="https://ig.me/m/fokinggoodtreats" target="_blank" rel="noopener">Message us</a><a class="btn btn-line" href="https://www.instagram.com/fokinggoodtreats/" target="_blank" rel="noopener">View Instagram</a></div>
         <button class="copy" id="copyIg" type="button">copy @fokinggoodtreats</button>
+        <div id="lfBox"></div>
         <a class="iggrid" href="https://www.instagram.com/fokinggoodtreats/" target="_blank" rel="noopener" aria-label="Open @fokinggoodtreats on Instagram" id="iggrid"></a>
       </div>
+      <div class="icw"><h3 class="ic-h">how ordering works</h3><div class="ic" id="inkComic">
+        <div class="ic-p"><span class="ic-n">1</span><svg viewBox="0 0 160 120" aria-hidden="true"><rect x="55" y="8" width="50" height="104" rx="9"/><path d="M72 16h16"/><circle class="ac" cx="80" cy="46" r="15"/><circle class="ac" cx="75" cy="42" r="1.6"/><circle class="ac" cx="85" cy="44" r="1.6"/><circle class="ac" cx="79" cy="52" r="1.6"/><polyline points="64,80 70,86 80,74"/><path d="M86 80h12M64 98h32"/><path d="M28 36l10 6M24 56h12M30 76l10-6M132 36l-10 6M136 56h-12M130 76l-10-6"/></svg><b>You order</b><small>Monday to Friday, 9am to 5pm.</small></div>
+        <div class="ic-p"><span class="ic-n">2</span><svg viewBox="0 0 160 120" aria-hidden="true"><rect x="24" y="34" width="112" height="78" rx="7"/><rect x="38" y="58" width="84" height="44" rx="5"/><circle cx="46" cy="45" r="4"/><circle cx="62" cy="45" r="4"/><path d="M96 45h26"/><path d="M46 90h68"/><circle class="ac" cx="60" cy="83" r="6"/><circle class="ac" cx="80" cy="83" r="6"/><circle class="ac" cx="100" cy="83" r="6"/><path d="M62 26c-6-6 6-10 0-18M80 26c-6-6 6-10 0-18M98 26c-6-6 6-10 0-18"/></svg><b>We bake it</b><small>Made for the pickup day you pick.</small></div>
+        <div class="ic-p"><span class="ic-n">3</span><svg viewBox="0 0 160 120" aria-hidden="true"><path d="M52 52h52l7 58H45z"/><path d="M66 52c0-16 24-16 24 0"/><circle class="ac" cx="78" cy="82" r="11"/><circle class="ac" cx="74" cy="79" r="1.6"/><circle class="ac" cx="82" cy="85" r="1.6"/><path d="M152 66c-14 0-26 4-36 12l-6 4M152 84c-12 0-20 0-30 4"/><path d="M20 40l6 6M14 60h10M20 80l6-6"/></svg><b>You pick it up</b><small>Saturday to Monday at Yonge &amp; Steeles. Pay by e-Transfer.</small></div>
+      </div></div>
       <div class="rules" data-stagger>
         <div class="rule"><b>order Mon to Fri</b><p>Orders are open Monday to Friday, 9am to 5pm.</p></div>
         <div class="rule"><b>pickup Sat to Mon</b><p>Pick up at Yonge &amp; Steeles on the day you chose.</p></div>
@@ -274,3 +280,28 @@ left = [w for w in ['PH_', 'place3D', 'nail_cards', "from('orders')", 'FGN_T'] i
 print('leftovers:', left)
 open(OUT, 'w').write(s)
 print(len(s) // 1024, 'KB')
+
+# ---------- LeadFlow: one question at a time, every answer saved ----------
+LF_CSS=open('/home/claude/site-template/leadflow/leadflow.css').read()
+LF_JS=open('/home/claude/site-template/leadflow/leadflow.js').read()
+s=open(OUT).read()
+i=s.index('id="adminBox"');j=s.index('>',i)+1
+s=s[:j]+'<h3 class="lf-ah">messages</h3><div class="lf-admin"><button type="button" class="lf-next" id="lfLoad" style="margin:10px 0">See messages</button><div id="lfLeads"></div></div>'+s[j:]
+k=s.index('</style>');s=s[:k]+LF_CSS+'#lfBox{--lf-accent:var(--rasp);--lf-ink:var(--ink);--lf-muted:var(--muted);--lf-card:var(--white);--lf-line:var(--line)}#lfBox .lf-q{font-family:var(--brush);font-weight:400;font-size:26px;color:var(--rasp)}.lf-ah{font-family:var(--brush);color:var(--rasp);font-weight:400;font-size:26px;margin:14px 0 0}\n'+s[k:]
+init="""LeadFlow(document.getElementById('lfBox'),{site:'fgt',email:'',subject:'New message',sendLabel:'Send',doneText:"Thanks! We'll get back to you soon.",questions:[
+ {id:'need',label:'About',q:'What can we help with?',type:'choice',options:[['Order question','A question about my order'],['Big or custom order','Big or custom order','Parties, events, gifts'],['Allergies','Allergies and ingredients'],['Something else','Something else']]},
+ {id:'reply',label:'Reply to',q:'Where should we reply?',type:'contact',ph:'Email, phone or @instagram'},
+ {id:'details',label:'Details',q:'Anything else we should know?',type:'long',optional:true,ph:'Dates, how many, flavours...'}]});
+(function(){var b=document.getElementById('lfLoad');if(!b)return;b.onclick=function(){if(!window.supabase)return;var c=window.__lfsb||(window.__lfsb=supabase.createClient('https://exeupgnbqonkvcvseqmg.supabase.co','sb_publishable_rluAQ_DgrbSN16phZasCuQ_gTMgxbmR'));LeadList(document.getElementById('lfLeads'),c,'fgt',{need:'About',reply:'Reply to',details:'Details'})}})();"""
+k=s.rindex('</body>') if '</body>' in s else len(s)
+s=s[:k]+'<script>'+LF_JS+'</script>\n<script>'+init+'</script>\n'+s[k:]
+open(OUT,'w').write(s)
+
+# ---------- reelfx: curved gallery + scroll-drawn comic ----------
+FX_CSS=open('/home/claude/site-template/reelfx/reelfx.css').read()
+FX_JS=open('/home/claude/site-template/reelfx/reelfx.js').read()
+s=open(OUT).read()
+k=s.index('</style>');s=s[:k]+FX_CSS+':root{--fx-ink:var(--ink);--fx-accent:var(--rasp);--fx-muted:var(--muted)}.ic-h{font-family:var(--brush);font-weight:400;color:var(--rasp);font-size:30px;margin:22px 0 0}.ic-p{background:var(--white)}.ic-p b{font-family:var(--brush);font-weight:400;font-size:24px}\n'+s[k:]
+k=s.rindex('</body>') if '</body>' in s else len(s)
+s=s[:k]+'<script>/* reelfx */'+FX_JS+'</script>\n<script>CurveWall(document.getElementById("iggrid"),{max:190});InkComic(document.getElementById("inkComic"));</script>\n'+s[k:]
+open(OUT,'w').write(s)
