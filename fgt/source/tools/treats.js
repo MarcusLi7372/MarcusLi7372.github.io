@@ -38,8 +38,8 @@ const saveBox=()=>{try{localStorage.setItem('fgtBox',JSON.stringify(box))}catch(
 const boxTotal=()=>box.reduce((t,l)=>t+byId(l.id).sz[l.s][1]*l.q,0);
 const dozens=()=>box.reduce((t,l)=>{const n=byId(l.id).sz[l.s][0];return t+l.q*(n.startsWith('½')?.5:n.startsWith('1 dozen')?1:n.startsWith('2')?2:0)},0);
 function updCount(){const n=box.reduce((t,l)=>t+l.q,0),c=$('#boxCnt');c.textContent=n;c.hidden=!n;renderSide()}
-function addToBox(id,s,ev,quiet){const m=byId(id);if(!inSeason(m)){toast(m.n+' is '+seasonTxt(m));return}const l=box.find(x=>x.id===id&&x.s===s);if(l)l.q=Math.min(20,l.q+1);else box.push({id,s,q:1});saveBox();if(quiet)return;
- toast('Added '+m.sz[s][0]+' '+m.n.toLowerCase());if(ev&&ev.clientX)bowBurst(ev.clientX,ev.clientY,12);const c=$('#boxCnt');c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}
+function addToBox(id,s,ev,quiet){const m=byId(id);if(!inSeason(m)){toast(m.n+' is '+seasonTxt(m));return}const l=box.find(x=>x.id===id&&x.s===s);if(l)l.q=Math.min(20,l.q+1);else box.push({id,s,q:1});saveBox();if(quiet){if(window.fbagBump)fbagBump();return}
+ toast('Added '+m.sz[s][0]+' '+m.n.toLowerCase());if(ev&&ev.clientX){bowBurst(ev.clientX,ev.clientY,12);if(window.flyToBag)flyToBag(m,ev.clientX,ev.clientY)}const c=$('#boxCnt');c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}
 
 /* ---------- menu grid ---------- */
 const FILT=[['all','All'],['cookies','Cookies'],['seasonal','Seasonal']];let filt='all',lbIdx=0;
@@ -201,3 +201,35 @@ $('#sendBtn').onclick=async()=>{const btn=$('#sendBtn'),E=$('#err4');E.textConte
 $('#again').onclick=()=>{orderCode='';pick='';stage2=false;$$('#pDays .pill').forEach(x=>x.setAttribute('aria-pressed','false'));$('#doneBox').hidden=true;$('#packBtn').hidden=false;renderSide()};
 function go(){}
 updCount();
+
+/* ---------- floating bag (bottom left): tap it, it bursts into cookies and the box slides out; close it and the cookies fly back into a bag ---------- */
+(()=>{const BAG=`<svg viewBox="0 0 80 92" aria-hidden="true"><path class="fb-h" d="M27 30c0-14 5-21 13-21s13 7 13 21" fill="none" stroke-width="4" stroke-linecap="round"/><path class="fb-body" d="M10 28h60l-5 58a4 4 0 0 1-4 4H19a4 4 0 0 1-4-4z"/><path class="fb-fold" d="M10 28h60l-1 9H11z"/><path class="fb-crease" d="M24 40l-3 44M56 40l3 44" fill="none" stroke-width="1.2"/><circle class="fb-stk" cx="40" cy="62" r="13"/><circle class="fb-ck" cx="40" cy="62" r="8"/><circle class="fb-chip" cx="37" cy="59" r="1.6"/><circle class="fb-chip" cx="43" cy="61" r="1.6"/><circle class="fb-chip" cx="39" cy="66" r="1.6"/></svg>`;
+ const b=document.createElement('button');b.type='button';b.className='fbag';b.id='fbag';b.setAttribute('aria-label','Open your box');b.innerHTML=BAG+'<em class="fb-n" id="fbN" hidden>0</em>';document.body.appendChild(b);
+ const d=document.createElement('aside');d.className='bagdraw';d.id='bagDraw';d.setAttribute('aria-label','Your box');d.hidden=true;
+ d.innerHTML='<div class="bd-head"><h3>your box</h3><button type="button" class="bd-x" id="bdX" aria-label="Close your box"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="bd-list" id="bdList"></div><div class="bd-foot"><div class="bd-tot"><span>Total</span><b id="bdTot">$0</b></div><button type="button" class="btn btn-fill bd-go" id="bdGo">Pack my order</button></div>';
+ document.body.appendChild(d);const sh=document.createElement('div');sh.className='bd-shade';sh.hidden=true;document.body.appendChild(sh);
+ const cookie=()=>{const c=document.createElement('i');c.className='fck';c.style.setProperty('--h',(20+Math.random()*16)|0);return c};
+ const ctr=()=>{const r=b.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]};
+ function burst(out,done){const [x,y]=ctr(),n=11;let left=n;if(!n){done&&done();return}
+  for(let k=0;k<n;k++){const c=cookie(),a=-Math.PI*.1-Math.random()*Math.PI*1.1+(k%2?.2:0),dist=70+Math.random()*90,ex=Math.cos(a)*dist,ey=Math.sin(a)*dist,s=.6+Math.random()*.6,rot=(Math.random()-.5)*540;
+   c.style.left=x+'px';c.style.top=y+'px';document.body.appendChild(c);
+   const far=`translate(${ex}px,${ey}px) rotate(${rot}deg) scale(${s})`,near='translate(0,0) rotate(0deg) scale(.3)';
+   const an=c.animate(out?[{transform:near,opacity:1},{transform:far,opacity:1,offset:.7},{transform:far+' translateY(14px)',opacity:0}]:[{transform:far,opacity:0},{transform:far,opacity:1,offset:.25},{transform:near,opacity:1}],{duration:out?650:520,delay:k*(out?14:22),easing:out?'cubic-bezier(.15,.8,.3,1)':'cubic-bezier(.6,0,.8,.4)',fill:'forwards'});
+   an.onfinish=()=>{c.remove();if(--left===0&&done)done()}}}
+ function render(){const n=box.reduce((t,l)=>t+l.q,0);$('#fbN').textContent=n;$('#fbN').hidden=!n;b.setAttribute('aria-label','Open your box'+(n?', '+n+(n===1?' item':' items'):''));
+  $('#bdTot').textContent=money(boxTotal());$('#bdGo').disabled=!n;
+  $('#bdList').innerHTML=n?box.map((l,i)=>{const m=byId(l.id),z=m.sz[l.s];return `<div class="bd-it" data-i="${i}"><img alt="" src="${photo(m)}"><div><b>${m.n}</b><small>${z[0]}</small><div class="bd-row"><span class="qty"><button type="button" data-d="-1" aria-label="One less">−</button><span>${l.q}</span><button type="button" data-d="1" aria-label="One more">+</button></span><strong>${money(z[1]*l.q)}</strong></div></div></div>`}).join(''):'<p class="bd-empty">Your box is empty. Add treats from the menu or the treat stand.</p>'}
+ $('#bdList').addEventListener('click',e=>{const t=e.target.closest('button[data-d]');if(!t)return;const i=+t.closest('.bd-it').dataset.i,l=box[i];l.q+=+t.dataset.d;if(l.q<=0)box.splice(i,1);else if(l.q>20)l.q=20;saveBox()});
+ let open=false;
+ function show(){if(open)return;open=true;render();b.classList.add('gone');burst(true);setTimeout(()=>{d.hidden=false;sh.hidden=false;requestAnimationFrame(()=>{d.classList.add('in');sh.classList.add('in')});$('#bdX').focus({preventScroll:true})},180)}
+ function hide(){if(!open)return;open=false;d.classList.remove('in');sh.classList.remove('in');setTimeout(()=>{d.hidden=true;sh.hidden=true;burst(false,()=>{b.classList.remove('gone');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');b.focus({preventScroll:true})})},320)}
+ b.onclick=show;$('#bdX').onclick=hide;sh.onclick=hide;addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+ $('#bdGo').onclick=()=>{hide();setTimeout(()=>{if(typeof swap==='function')swap('home');setTimeout(()=>{const c=$('#counter');if(c)c.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});const p=$('#packBtn');if(p&&!p.disabled&&!p.hidden)p.click()},450)},350)};
+ /* a treat added from the menu flies into the bag */
+ window.flyToBag=function(m,x,y){if(open)return;const [bx,by]=ctr(),im=document.createElement('img');im.className='fly2bag';im.src=photo(m);im.alt='';im.style.left=x+'px';im.style.top=y+'px';document.body.appendChild(im);
+  const mx=(x+bx)/2,my=Math.min(y,by)-140;
+  im.animate([{transform:'translate(-50%,-50%) scale(1)',left:x+'px',top:y+'px'},{transform:'translate(-50%,-50%) scale(.85) rotate(160deg)',left:mx+'px',top:my+'px',offset:.45},{transform:'translate(-50%,-50%) scale(.25) rotate(340deg)',left:bx+'px',top:by+'px'}],{duration:760,easing:'cubic-bezier(.4,0,.6,1)',fill:'forwards'}).onfinish=()=>{im.remove();bump()}};
+ function bump(){b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}
+ window.fbagBump=bump;
+ const _upd=updCount;updCount=function(){_upd();render()};render();
+})();

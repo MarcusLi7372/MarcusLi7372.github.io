@@ -303,5 +303,5 @@ FX_JS=open('/home/claude/site-template/reelfx/reelfx.js').read()
 s=open(OUT).read()
 k=s.index('</style>');s=s[:k]+FX_CSS+':root{--fx-ink:var(--ink);--fx-accent:var(--rasp);--fx-muted:var(--muted)}.ic-h{font-family:var(--brush);font-weight:400;color:var(--rasp);font-size:30px;margin:22px 0 0}.ic-p{background:var(--white)}.ic-p b{font-family:var(--brush);font-weight:400;font-size:24px}\n'+s[k:]
 k=s.rindex('</body>') if '</body>' in s else len(s)
-s=s[:k]+'<script>/* reelfx */'+FX_JS+'</script>\n<script>CurveWall(document.getElementById("iggrid"),{max:190});InkComic(document.getElementById("inkComic"));JellyScroll("#grid > *, #mgrid > *, .ic-p");</script>\n'+s[k:]
+s=s[:k]+'<script>/* reelfx */'+FX_JS+'</script>\n<script>document.getElementById("iggrid").classList.add("cw-frame");CurveWall(document.getElementById("iggrid"),{max:150,frac:.34,pad:44});InkComic(document.getElementById("inkComic"));JellyScroll("#grid > *, #mgrid > *, .ic-p");</script>\n'+s[k:]
 open(OUT,'w').write(s)

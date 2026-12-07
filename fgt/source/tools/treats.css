@@ -430,3 +430,38 @@ body.modal .side{z-index:30}
 .iggrid img{border-radius:50%!important;aspect-ratio:1;object-fit:cover}
 .lb-card img{border-radius:50%;aspect-ratio:1;width:min(100%,420px);height:auto;min-height:0;margin:20px auto;box-shadow:0 0 0 6px #FFFDF9,0 0 0 10px #F7CFD8;align-self:center}
 @media(max-width:700px){.lb-card img{width:min(64vw,260px);margin:18px auto 0}}
+
+/* floating bag, bottom left on every page */
+.fbag{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:60;width:74px;height:84px;border:0;background:none;padding:0;cursor:pointer;filter:drop-shadow(0 12px 16px rgba(62,36,25,.28));transition:transform .25s cubic-bezier(.3,1.5,.5,1),opacity .2s;-webkit-tap-highlight-color:transparent}
+.fbag svg{width:100%;height:100%;display:block;overflow:visible}
+.fbag .fb-body{fill:#C98A4B}.fbag .fb-fold{fill:#B0743A}.fbag .fb-crease{stroke:rgba(62,36,25,.22)}.fbag .fb-h{stroke:#7A4A26}
+.fbag .fb-stk{fill:#FBF4EA;stroke:#D9708F;stroke-width:2.5}.fbag .fb-ck{fill:#D9A066}.fbag .fb-chip{fill:#4A2A1E}
+.fbag:hover{transform:translateY(-3px) rotate(-3deg)}.fbag:focus-visible{outline:3px solid #D9708F;outline-offset:4px;border-radius:14px}
+.fbag.gone{transform:scale(0) rotate(-20deg);opacity:0;pointer-events:none}
+.fbag.pop{animation:fbpop .5s cubic-bezier(.3,1.6,.5,1)}
+.fbag.bump{animation:fbbump .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes fbpop{0%{transform:scale(.2)}100%{transform:scale(1)}}
+@keyframes fbbump{0%{transform:scale(1)}35%{transform:scale(1.18,.86)}70%{transform:scale(.95,1.06)}100%{transform:scale(1)}}
+.fb-n{position:absolute;top:2px;right:-4px;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:#D9708F;color:#fff;font:700 13px/24px Nunito,system-ui,sans-serif;font-style:normal;box-shadow:0 0 0 3px #FBF4EA}
+.fb-n[hidden]{display:none}
+.fck{position:fixed;z-index:61;width:calc(var(--h)*1px);height:calc(var(--h)*1px);margin:calc(var(--h)*-.5px) 0 0 calc(var(--h)*-.5px);border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle at 30% 35%,#4A2A1E 0 9%,transparent 10%),radial-gradient(circle at 64% 58%,#4A2A1E 0 8%,transparent 9%),radial-gradient(circle at 42% 72%,#4A2A1E 0 7%,transparent 8%),radial-gradient(circle at 40% 35%,#E9B577,#C98A4B 70%);box-shadow:inset -2px -3px 0 rgba(62,36,25,.18)}
+.fly2bag{position:fixed;z-index:62;width:64px;height:64px;border-radius:50%;object-fit:cover;pointer-events:none;box-shadow:0 0 0 3px #FBF4EA,0 8px 18px rgba(62,36,25,.3)}
+/* the box drawer */
+.bd-shade{position:fixed;inset:0;z-index:63;background:rgba(62,36,25,.25);opacity:0;transition:opacity .3s}.bd-shade.in{opacity:1}.bd-shade[hidden]{display:none}
+.bagdraw{position:fixed;top:0;bottom:0;left:0;z-index:64;width:min(380px,88vw);background:#FBF4EA;box-shadow:12px 0 40px rgba(62,36,25,.25);display:flex;flex-direction:column;transform:translateX(-104%);transition:transform .38s cubic-bezier(.2,.9,.25,1);padding:max(16px,env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.bagdraw.in{transform:none}.bagdraw[hidden]{display:none}
+.bd-head{display:flex;align-items:center;justify-content:space-between;border-bottom:2px dashed rgba(217,112,143,.45);padding-bottom:10px}
+.bd-head h3{margin:0;font-family:'Patrick Hand SC','Patrick Hand',cursive;font-weight:400;font-size:30px;color:#D9708F}
+.bd-x{width:40px;height:40px;border-radius:50%;border:0;background:#fff;box-shadow:0 2px 8px rgba(62,36,25,.15);cursor:pointer;display:grid;place-items:center}
+.bd-x svg{width:20px;height:20px;fill:none;stroke:#3E2419;stroke-width:2.4;stroke-linecap:round}
+.bd-list{flex:1;overflow:auto;padding:12px 2px;display:grid;align-content:start;gap:10px}
+.bd-it{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;align-items:center;background:#fff;border-radius:16px;padding:8px}
+.bd-it img{width:56px;height:56px;border-radius:50%;object-fit:cover}
+.bd-it b{display:block;color:#3E2419;font-size:15px}.bd-it small{color:#8A6A58;font-size:13px}
+.bd-row{display:flex;justify-content:space-between;align-items:center;margin-top:4px}.bd-row strong{color:#D9708F}
+.bd-empty{color:#8A6A58;text-align:center;margin:30px 10px}
+.bd-foot{border-top:2px dashed rgba(217,112,143,.45);padding-top:12px;display:grid;gap:10px}
+.bd-tot{display:flex;justify-content:space-between;align-items:baseline;color:#3E2419}.bd-tot b{font-family:'Patrick Hand SC','Patrick Hand',cursive;font-weight:400;font-size:30px;color:#D9708F}
+.bd-go{width:100%;justify-content:center}.bd-go:disabled{opacity:.5}
+@media(max-width:760px){.fbag{width:60px;height:68px;bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
