@@ -1577,7 +1577,7 @@ window.LeadFlow=function(el,cfg){
  id=id||uid();
  function keep(done){try{localStorage.setItem(store,JSON.stringify({id:id,ans:ans,step:step,done:!!done}))}catch(e){}}
  function save(done){keep(done);var filled=Object.keys(ans).filter(function(k){return ans[k]!==''}).length;if(!filled)return Promise.resolve();
-  return fetch(SB+'/rest/v1/rpc/save_lead',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_id:id,p_site:cfg.site,p_answers:ans,p_step:filled,p_done:!!done})}).catch(function(){})}
+  return fetch(SB+'/rest/v1/rpc/save_lead',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_id:id,p_site:cfg.site,p_answers:ans,p_step:filled,p_done:!!done})}).then(function(r){if(done&&!r.ok)throw 0}).catch(function(e){if(done)throw e})}
  el.classList.add('lf');
  el.innerHTML='<div class="lf-top"><div class="lf-k"><b class="lf-n"></b><span class="lf-saved" aria-live="polite"></span></div><div class="lf-bar"><i></i></div></div><div class="lf-body"></div>';
  var body=el.querySelector('.lf-body');
@@ -1598,10 +1598,8 @@ window.LeadFlow=function(el,cfg){
   if(q.type==='contact'&&!(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)||/^@?[A-Za-z0-9._]{2,30}$/.test(v)||/^[+\d][\d\s().-]{6,}$/.test(v)))return err('Add an email, phone number or @instagram.');return true}
  function next(skip){var q=Q[step];if(!skip&&!valid(q))return;save();if(step<Q.length-1){step++;keep();render();return}send()}
  function send(){var b=body.querySelector('.lf-next');if(b){b.disabled=true;b.textContent='Sending...'}
-  var data={_subject:(cfg.subject||'New message')+': '+(ans[Q[0].id]||''),_captcha:'false',_template:'table'};
-  if(cfg.cc)data._cc=cfg.cc;Q.forEach(function(q){data[q.label||q.id]=ans[q.id]||'-'});var reply=Q.map(function(q){return ans[q.id]}).filter(function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v||'')})[0];if(reply)data._replyto=reply;
-  var go=cfg.email?fetch('https://formsubmit.co/ajax/'+encodeURIComponent(cfg.email),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)}).then(function(r){if(!r.ok)throw 0}):Promise.resolve();
-  go.then(function(){return save(true)}).then(function(){el.querySelector('.lf-bar i').style.width='100%';el.querySelector('.lf-n').textContent='Sent';el.querySelector('.lf-saved').textContent='';
+  var go=save(true).then(function(){if(cfg.email)fetch(SB+'/functions/v1/lead-mail',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({id:id})}).catch(function(){})});
+  go.then(function(){el.querySelector('.lf-bar i').style.width='100%';el.querySelector('.lf-n').textContent='Sent';el.querySelector('.lf-saved').textContent='';
    body.innerHTML='<div class="lf-done"><b>'+esc(cfg.doneTitle||'Sent!')+'</b><p>'+esc(cfg.doneText||'Thanks! You\'ll hear back soon.')+'</p><button type="button" class="lf-again">Send another</button></div>';
    body.querySelector('.lf-again').onclick=function(){ans={};step=0;id=uid();keep();render()};id=uid();ans={};step=0;keep();if(cfg.onSent)cfg.onSent()})
   .catch(function(){if(b){b.disabled=false;b.textContent=cfg.sendLabel||'Send'}err(cfg.failText||'That didn\'t send. Your answers are saved, so try again in a moment.')})}
