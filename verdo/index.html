@@ -85,7 +85,8 @@ body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.55 'Public S
 img{max-width:100%;display:block}
 a{color:inherit}
 .h{font-family:'Archivo',sans-serif;font-stretch:112%;letter-spacing:-.01em;line-height:1.02;margin:0;text-wrap:balance}
-.wrap{max-width:1280px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}
+.wrap{max-width:1560px;margin:0 auto;padding-left:max(clamp(20px,4vw,72px),env(safe-area-inset-left));padding-right:max(clamp(20px,4vw,72px),env(safe-area-inset-right))}
+html{overflow-x:clip}
 .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;background:var(--orange);color:#fff;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px;font-family:inherit;transition:background .2s,transform .25s cubic-bezier(.2,.8,.2,1)}
 .btn:hover{background:var(--orange2)}
 .ghost{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 22px;border-radius:999px;border:1.5px solid currentColor;font-weight:700;text-decoration:none;transition:background .2s,color .2s}
@@ -143,13 +144,23 @@ a{color:inherit}
 .hero.winter .meter i b{background:#BFE3FF}
 .rig{position:absolute;left:0;top:0;z-index:2;pointer-events:none;will-change:transform;filter:drop-shadow(0 10px 12px rgba(0,0,0,.35))}
 .donecard{position:absolute;z-index:5;right:max(24px,env(safe-area-inset-right));top:104px;max-width:310px;padding:20px;border-radius:20px;background:#fff;color:var(--ink);box-shadow:0 18px 50px rgba(0,0,0,.25);transform:translateY(-12px);opacity:0;pointer-events:none;transition:.4s}
+.fxdone{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;pointer-events:none;opacity:0;transition:opacity .4s}
+.fxdone.on{opacity:1}
+.hero-in,.hud{transition:opacity .4s}
+.hero.fxon .hero-in,.hero.fxon .hud{opacity:0}
+.fxdone b{font:900 clamp(56px,10vw,150px)/.9 Archivo,sans-serif;font-stretch:112%;color:#fff;text-shadow:0 6px 40px rgba(0,0,0,.35);transform:scale(.6);transition:transform .7s cubic-bezier(.2,1.4,.3,1)}
+.fxdone.on b{transform:none}
+.fxdone span{font-weight:700;font-size:clamp(16px,2vw,22px);color:#EEF4EA}
+.fxdone::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(0,0,0,.35),rgba(0,0,0,0) 65%)}
+.fxdone>*{position:relative}
+.leaf{position:absolute;z-index:6;width:12px;height:6px;border-radius:6px 0;pointer-events:none}
 .donecard.on{transform:none;opacity:1;pointer-events:auto}
 .donecard b{font-family:'Archivo';font-size:22px;display:block}
 .donecard p{margin:4px 0 14px;color:var(--ink2)}
 .cue{position:absolute;z-index:4;left:50%;bottom:22px;transform:translateX(-50%);font-size:13px;font-weight:700;opacity:.85;display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none}
 .cue svg{animation:bob 1.6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(5px)}}
-@media(max-width:700px){.cue{display:none}.hud{left:max(24px,env(safe-area-inset-left));right:auto;align-items:flex-start;bottom:auto;top:96px}}
+@media(max-width:700px){.cue{display:none}.hud{left:16px;right:16px;bottom:16px;flex-direction:row;justify-content:space-between;align-items:center}.seasons button{min-height:40px;padding:0 14px;font-size:14px}.meter{padding:8px 12px;font-size:13px}.meter i{width:50px}.hero-in{padding-bottom:96px;padding-top:110px}.hero h1{margin-top:16px}.donecard{left:16px;right:16px;top:auto;bottom:80px;max-width:none}}
 .stripes{background-color:#E9F0E3;background-image:repeating-linear-gradient(90deg,rgba(47,107,42,.07) 0 96px,rgba(255,255,255,0) 96px 192px)}
 .dark{background:#13241A;color:#fff;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:18px 18px}
 .big2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr));gap:22px;margin-top:40px}
@@ -338,7 +349,7 @@ a{color:inherit}
    <div class="seasons" role="group" aria-label="Season"><button type="button" data-s="summer" aria-pressed="true">Summer</button><button type="button" data-s="winter" aria-pressed="false">Winter</button></div>
    <div class="meter" aria-live="polite"><span id="meterT">Move your cursor to mow</span><i><b id="meterB"></b></i></div>
   </div>
-  <div class="donecard" id="donecard" role="status"><b id="doneT">Nice stripes.</b><p>Now let us do your real one.</p><a href="#contact" class="btn">Get a free quote</a></div>
+  <div class="fxdone" id="fxdone" aria-live="polite"><b id="fxT">Lawn done.</b><span>That is the VERDO standard.</span></div><div class="donecard" id="donecard" role="status"><b id="doneT">Nice stripes.</b><p>Now let us do your real one.</p><a href="#contact" class="btn">Get a free quote</a></div>
   <div class="cue" aria-hidden="true">Scroll<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
  </section>
 
@@ -710,28 +721,46 @@ function stamp(x,y){
  const t=topC.getContext('2d'),nx=-(y-p.y),ny=(x-p.x),L=Math.hypot(nx,ny)||1;
  for(let i=0;i<3;i++){const s=(Math.random()>.5?1:-1)*(w/2+4+Math.random()*16);const px=x+nx/L*s+(Math.random()-.5)*10,py=y+ny/L*s+(Math.random()-.5)*10;
   if(season==='summer'){t.fillStyle=Math.random()>.5?'rgba(150,200,100,.75)':'rgba(120,175,80,.75)';t.fillRect(px,py,2.4,1.4)}else{t.fillStyle='rgba(255,255,255,.95)';t.beginPath();t.arc(px,py,1.5+Math.random()*3.5,0,7);t.fill()}}
- const steps=Math.max(1,Math.ceil(Math.hypot(x-p.x,y-p.y)/15)),R=Math.ceil(w/2/30);
- for(let i=0;i<=steps;i++){const cx=p.x+(x-p.x)*i/steps,cy=p.y+(y-p.y)*i/steps;for(let ox=-R;ox<=R;ox++)for(let oy=-R;oy<=R;oy++){const gx=Math.floor(cx/30)+ox,gy=Math.floor(cy/30)+oy;if(gx>=0&&gy>=0&&gx<W/30&&gy<H/30&&Math.hypot(ox,oy)<=R)cells.add(gx+','+gy)}}
+ const steps=Math.max(1,Math.ceil(Math.hypot(x-p.x,y-p.y)/10)),rr=w/2,R=Math.ceil(rr/30)+1;
+ for(let i=0;i<=steps;i++){const cx=p.x+(x-p.x)*i/steps,cy=p.y+(y-p.y)*i/steps,bx=Math.floor(cx/30),by=Math.floor(cy/30);for(let ox=-R;ox<=R;ox++)for(let oy=-R;oy<=R;oy++){const gx=bx+ox,gy=by+oy;if(gx>=0&&gy>=0&&gx<W/30&&gy<H/30&&Math.hypot(gx*30+15-cx,gy*30+15-cy)<=rr-6)cells.add(gx+','+gy)}}
  lastS={x,y};const np=Math.min(100,Math.round(cells.size/total*100));if(np!==pct)setPct(np);
 }
 function setPct(p){pct=p;const s=season==='summer';$('#meterT').textContent=p?(s?'Lawn mowed ':'Driveway cleared ')+p+'%':(s?(FINE?'Move your cursor to mow':'Drag across to mow'):(FINE?'Move your cursor to plow':'Drag across to plow'));$('#meterB').style.width=p+'%';$('#donecard').classList.toggle('on',p>=40&&userOn)}
 function place(){const sc=W<700?.72:1;rig.style.transform=`translate(${mx-75}px,${my-75}px) rotate(${ang+Math.PI/2}rad) scale(${sc})`}
+let queue=[],autoOn=false,idleT=null,fx=false,visible=true;
+function rows(){const st=deck()*.78,r=[];for(let y=st*.45;y<H+st*.4;y+=st)r.push(y);return r}
 function loop(){
  raf=null;let moving=false;
- if(tx!==null){const dx=tx-mx,dy=ty-my,d=Math.hypot(dx,dy);
-  if(d>3){const max=season==='summer'?2.6:2.2;const sp=Math.min(max,0.4+d*0.035);mx+=dx/d*sp;my+=dy/d*sp;
-   const ta=Math.atan2(dy,dx);let da=((ta-ang+Math.PI*3)%(Math.PI*2))-Math.PI;ang+=da*0.08;moving=true;stamp(mx,my);render();place()}}
- if(moving||auto)raf=requestAnimationFrame(loop);
+ if(autoOn&&!fx&&tx===null&&queue.length){const n=queue.shift();tx=n[0];ty=n[1]}
+ if(tx!==null&&!fx){const dx=tx-mx,dy=ty-my,d=Math.hypot(dx,dy);
+  if(d>3){const max=autoOn?(season==='summer'?3.2:2.8):(season==='summer'?2.8:2.4);const sp=Math.min(max,0.5+d*0.04);mx+=dx/d*sp;my+=dy/d*sp;
+   const ta=Math.atan2(dy,dx);let da=((ta-ang+Math.PI*3)%(Math.PI*2))-Math.PI;ang+=da*(autoOn?0.12:0.09);moving=true;stamp(mx,my);render();place()}
+  else if(autoOn){tx=null;if(!queue.length)planFrom();moving=true}}
+ if(pct>=97&&!fx)finish();
+ if((moving||autoOn)&&visible)raf=requestAnimationFrame(loop);
 }
 const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
+function planFrom(){ // next unfinished pass, lawn-mower style: across, step down, back
+ const R=rows();let i=R.findIndex(y=>y>=my-4);if(i<0)i=0;
+ for(let k=0;k<R.length;k++){const y=R[(i+k)%R.length];const row=Math.min(Math.floor(y/30),Math.floor((H-1)/30));let open=0;for(let gx=0;gx<W/30;gx++)if(!cells.has(gx+','+row))open++;if(open>2){const goRight=mx<W/2;queue=[[mx,y],[goRight?W+70:-70,y]];if(Math.abs(my-y)<4)queue.shift();return}}
+ queue=[[W/2,H/2]];
+}
 const P=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
-function userMove(e){if(e.target.closest('a,button,.donecard'))return;stopAuto();userOn=true;const p=P(e);tx=p.x;ty=p.y;kick()}
-hero.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons)userMove(e)});
+function userMove(e){if(fx||e.target.closest('a,button,.donecard'))return;autoOn=false;queue=[];clearTimeout(idleT);idleT=setTimeout(resumeAuto,2200);userOn=true;const p=P(e);tx=p.x;ty=p.y;kick()}
+hero.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons||e.pointerType==='touch')userMove(e)});
 hero.addEventListener('pointerdown',userMove);
-function startAuto(){if(RM)return;stopAuto();userOn=false;const rowH=deck()*.9,y0=Math.max(110,H*.16);let row=0,dir=1;mx=-80;my=y0;ang=0;lastS=null;tx=W*.92;ty=y0;place();
- auto=setInterval(()=>{const d=Math.hypot(tx-mx,ty-my);if(d<8){row++;if(row>2){stopAuto();return}dir*=-1;ty=y0+row*rowH;tx=dir>0?W*.92:W*.08}},120);kick()}
-function stopAuto(){if(auto){clearInterval(auto);auto=null}}
-$$('.seasons button').forEach(b=>b.onclick=()=>{if(season===b.dataset.s)return;season=b.dataset.s;$$('.seasons button').forEach(x=>x.setAttribute('aria-pressed',x===b));hero.classList.toggle('winter',season==='winter');$('#rigS').style.display=season==='summer'?'':'none';$('#rigW').style.display=season==='winter'?'':'none';cv.setAttribute('aria-label',season==='summer'?'An overgrown lawn you can mow by moving your cursor across it':'A snowy driveway you can plow by moving your cursor across it');$('#doneT').textContent=season==='summer'?'Nice stripes.':'Driveway clear.';build();startAuto()});
+function resumeAuto(){if(RM||fx)return;autoOn=true;tx=null;queue=[];planFrom();kick()}
+function startAuto(){if(RM)return;mx=-80;ang=0;lastS=null;my=rows()[0];place();queue=[];resumeAuto()}
+function stopAuto(){autoOn=false;queue=[];clearTimeout(idleT)}
+function finish(){fx=true;autoOn=false;queue=[];tx=null;$('#donecard').classList.remove('on');
+ $('#fxT').textContent=season==='summer'?'Lawn done.':'Driveway clear.';$('#fxdone').classList.add('on');hero.classList.add('fxon');
+ const cols=season==='summer'?['#9FE070','#6CAE45','#C8F09A','#F3D94E']:['#FFFFFF','#DCEBF7','#BFE3FF'];
+ for(let i=0;i<70;i++){const l=document.createElement('i');l.className='leaf';l.style.background=cols[i%cols.length];l.style.left=W/2+'px';l.style.top=H/2+'px';hero.appendChild(l);
+  const a=Math.random()*Math.PI*2,dist=180+Math.random()*Math.max(W,H)*.45;
+  l.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${Math.cos(a)*dist}px,${Math.sin(a)*dist+120}px) rotate(${Math.random()*720}deg)`,opacity:0}],{duration:1600+Math.random()*900,easing:'cubic-bezier(.2,.8,.3,1)',fill:'forwards'}).onfinish=()=>l.remove()}
+ setTimeout(()=>{$('#fxdone').classList.remove('on');hero.classList.remove('fxon');cv.animate([{opacity:1},{opacity:0},{opacity:1}],{duration:900});setTimeout(()=>{build();fx=false;userOn=false;startAuto()},450)},2600)}
+new IntersectionObserver(es=>es.forEach(e=>{visible=e.isIntersecting;if(visible)kick()}),{threshold:.05}).observe(hero);
+$$('.seasons button').forEach(b=>b.onclick=()=>{if(season===b.dataset.s||fx)return;season=b.dataset.s;$$('.seasons button').forEach(x=>x.setAttribute('aria-pressed',x===b));hero.classList.toggle('winter',season==='winter');$('#rigS').style.display=season==='summer'?'':'none';$('#rigW').style.display=season==='winter'?'':'none';cv.setAttribute('aria-label',season==='summer'?'An overgrown lawn you can mow by moving your cursor across it':'A snowy driveway you can plow by moving your cursor across it');$('#doneT').textContent=season==='summer'?'Nice stripes.':'Driveway clear.';build();startAuto()});
 let rz;new ResizeObserver(()=>{clearTimeout(rz);rz=setTimeout(()=>{if(W&&hero.clientWidth&&(Math.abs(hero.clientWidth-W)>60||Math.abs(hero.clientHeight-H)>160))build()},200)}).observe(hero);
 $('#h1').innerHTML=$('#h1').textContent.split(' ').map((w,i)=>`<span class="w" style="transition-delay:${i*70}ms">${w}</span>`).join(' ');
 
