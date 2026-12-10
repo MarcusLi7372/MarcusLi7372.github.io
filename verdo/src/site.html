@@ -157,7 +157,7 @@ html{overflow-x:clip}
 .crumb{font-weight:600;margin:0 0 14px}.crumb a{color:#CFE6BF}
 .sim{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
 .sim>div{flex:1 1 340px;min-width:0}
-.simbox{flex:1 1 520px!important;position:relative;height:380px;border-radius:28px;overflow:hidden}
+.simbox{flex:1 1 520px!important;position:relative;height:auto;aspect-ratio:1173/660;border-radius:28px;overflow:hidden}
 .sim input[type=range]{width:100%;height:44px;accent-color:var(--orange)}
 .verdict{font-size:24px;font-weight:800;margin:12px 0 0;min-height:2.4em}
 .two{display:flex;flex-wrap:wrap;gap:48px}.two>div{flex:1 1 400px;min-width:0}
@@ -193,7 +193,7 @@ html{overflow-x:clip}
 .rvwrap{display:flex;flex-wrap:wrap;gap:48px;align-items:center}.rvwrap>div{flex:1 1 380px;min-width:0}
 .rscore{display:flex;align-items:center;gap:16px;margin-top:28px;text-decoration:none}
 .feed{position:relative;min-height:470px}
-.note{position:absolute;left:0;right:0;display:flex;gap:14px;padding:18px 20px;border-radius:22px;background:#fff;box-shadow:0 16px 40px rgba(19,36,26,.14);border:1px solid var(--line);transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .6s;will-change:transform}
+.note{position:absolute;left:0;right:0;display:flex;gap:14px;padding:18px 20px;border-radius:22px;background:#fff;box-shadow:0 16px 40px rgba(19,36,26,.14);border:1px solid var(--line);transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s;will-change:transform}
 .note .av{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font:800 20px 'Archivo';color:#fff}
 .note .hd{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted)}
 .note .hd b{color:var(--ink);font-size:15px}
@@ -331,7 +331,7 @@ input.fat::-moz-range-thumb{width:36px;height:36px;border-radius:50%;background:
 .cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px;margin-top:36px}
 .ccard{display:flex;flex-direction:column;gap:6px;padding:28px;border-radius:26px;background:#fff;text-decoration:none;box-shadow:0 10px 30px rgba(19,36,26,.07);transition:transform .25s,box-shadow .25s}
 .ccard:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(19,36,26,.12)}
-.ccard .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:#E3EEDB;color:var(--green);margin-bottom:10px}
+.ccard .ic{width:52px;height:52px;border-radius:16px;display:flex!important;align-items:center;justify-content:center;flex:none;background:#E3EEDB;color:var(--green);margin-bottom:10px}
 .ccard b{font:800 22px Archivo,sans-serif}.ccard span{color:var(--muted)}
 .ctwo{display:flex;flex-wrap:wrap;gap:24px;margin-top:24px}
 .cform{flex:3 1 480px;min-width:0;padding:clamp(24px,3vw,40px);border-radius:28px;background:#fff;box-shadow:0 10px 30px rgba(19,36,26,.07)}
@@ -346,6 +346,7 @@ input.fat::-moz-range-thumb{width:36px;height:36px;border-radius:50%;background:
 .cmap{flex:2 1 340px;min-width:0;border-radius:28px;overflow:hidden;min-height:420px;box-shadow:0 10px 30px rgba(19,36,26,.07)}
 .cmap iframe{width:100%;height:100%;min-height:420px;border:0;display:block}
 .mtag{position:absolute;z-index:2;left:16px;top:16px;padding:10px 16px;border-radius:999px;background:#fff;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.15);pointer-events:none}
+.ccard .ic svg{display:block;margin:0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}.hero h1 .w{opacity:1;transform:none}}
 </style>
 </head>
@@ -679,7 +680,7 @@ const feed=$('#feed');let fi=0,fT=null,fOn=false;
 function pushNote(){const r=RV[fi%RV.length];fi++;const n=document.createElement('article');n.className='note';n.innerHTML=`<span class="av" style="background:${r[3]}">${r[2]}</span><div style="min-width:0"><div class="hd"><b>${r[0]}</b><span>Google · <span class="rstars" style="display:inline;color:#F2B01E">★★★★★</span></span></div><p>${r[4]}</p></div>`;
  n.style.transform='translateY(-40px) scale(.96)';n.style.opacity='0';feed.prepend(n);
  requestAnimationFrame(()=>{let y=0;[...feed.children].forEach((c,i)=>{c.style.top='0px';c.style.transform=`translateY(${y}px) scale(${1-i*.03})`;c.style.opacity=i>2?'0':String(1-i*.18);c.style.zIndex=10-i;y+=c.offsetHeight+16-i*4});[...feed.children].slice(4).forEach(c=>c.remove())})}
-function runFeed(){if(fOn)return;fOn=true;pushNote();fT=setInterval(()=>{if(!document.hidden)pushNote()},3800)}
+function runFeed(){if(fOn)return;fOn=true;pushNote();fT=setInterval(()=>{if(!document.hidden)pushNote()},2000)}
 new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)runFeed();else if(fOn){fOn=false;clearInterval(fT)}}),{threshold:.3}).observe(feed);
 
 /* FAQ: open one at a time, opens on hover */
@@ -720,7 +721,7 @@ const DT={
   lede:'Sharp edges, healthy grass and beds that frame the house, kept up on a schedule you can count on all season.',
   simT:'How tall is your grass?',simP:"Drag to see how fast a lawn gets away from you in July, and when we'd already be back.",max:14,v0:7,
   label:v=>'Days since the last cut: '+v,verdict:v=>v<=7?"Weekly plan: we're back before it looks shaggy.":v<=10?'Getting long. Bi-weekly works in dry spells.':'Too long. Cutting this much at once stresses the grass.',
-  sim:v=>`<div style="position:absolute;inset:0;background:linear-gradient(#CFE4F1,#EAF3F8)"></div><div style="position:absolute;left:0;right:0;bottom:0;height:80px;background:#6B5B3E"></div><div style="position:absolute;left:0;right:0;bottom:80px;height:${16+v*11}px;background:repeating-linear-gradient(90deg,#4E9038 0 5px,#3F7D2C 5px 10px,#5CA243 10px 14px);transition:height .3s;clip-path:polygon(${[...Array(61)].map((_,i)=>`${i*100/60}% ${i%2?0:14}%`).join(',')},100% 100%,0 100%)"></div><div style="position:absolute;left:0;right:0;bottom:${80+16+77}px;border-top:2px dashed #E8731C"></div><span style="position:absolute;right:14px;bottom:${80+16+84}px;font-size:13px;font-weight:800;color:#C95F10">Cut by here</span>`,
+  sim:v=>{const T=58-56*(v/14);return `<div style="position:absolute;inset:0;background:url(img/turf-after.jpg) center/cover"></div><div style="position:absolute;inset:0;background:url(img/turf-before.jpg) center/cover;clip-path:inset(${T}% 0 0 0);opacity:${v?1:0};transition:clip-path .35s,opacity .35s"></div><div style="position:absolute;left:0;right:0;top:30%;border-top:3px dashed #E8731C"></div><span style="position:absolute;right:14px;top:calc(30% - 34px);padding:5px 10px;border-radius:999px;background:#E8731C;color:#fff;font-size:13px;font-weight:800">Weekly cut keeps it here</span>`},
   inc:[['Mowing and trimming','Weekly or bi-weekly cuts at the right height, ride-on or push mowing, every edge string-trimmed.'],['Edging and blowing','Crisp lines along driveways and beds, and hard surfaces blown clear after every visit.'],['Spring and fall clean-up','Leaves, branches and winter damage cleared to open and close the season.'],['Mulch and garden beds','Bed edging, weeding and fresh mulch.'],['Hedges and shrubs','Trimmed and shaped through the season.'],['Backyard maintenance','The back gets the same care as the front.']],
   planT:'How often?',plans:[['Weekly','Most popular in summer','Best for most lawns from May to August. Your grass never gets long.'],['Bi-weekly','Every two weeks','Good for smaller lawns or dry stretches when grass grows slowly.'],['One-time','Single visit','Back from a trip or getting the house ready? We do a single tidy-up.']],
   faq:[['Do I need to be home?','No. Leave the gate unlocked and keep pets inside on your day.'],['What if it rains on my day?','We move you to the next dry day.'],['Do you take the clippings away?','Clippings are removed or mulched back into the lawn, whichever you prefer.'],['How do I get a price?','Fill in the quick quote form or call (647) 530-1144. Quotes are free and there is no obligation.']],
@@ -729,7 +730,7 @@ const DT={
   lede:'Out before sunrise, driveway clear before you leave. Residential clearing for heavy storms and light dustings alike.',
   simT:'How much snow before we come?',simP:'Drag the snowfall up. The orange line is when the VERDO crew is on its way.',max:30,v0:12,
   label:v=>'Snowfall: '+v+' cm',verdict:v=>v<5?'A light dusting. Ask about clearing at any depth.':v<15?'The crew is on its way.':'Big storm: we keep coming back until it is done.',
-  sim:v=>`<div style="position:absolute;inset:0;background:linear-gradient(#8FA9BE,#C5D5E2)"></div>${[...Array(50)].map((_,i)=>`<i style="position:absolute;left:${(i*37)%100}%;top:${(i*53)%62}%;width:${3+i%4}px;height:${3+i%4}px;border-radius:50%;background:#fff;opacity:${Math.min(1,v/18)}"></i>`).join('')}<div style="position:absolute;left:0;right:0;bottom:0;height:80px;background:#363C42"></div><div style="position:absolute;left:0;right:0;bottom:80px;height:${v*6.5}px;background:#F7FAFC;border-radius:14px 14px 0 0;transition:height .3s;box-shadow:inset 0 6px 10px rgba(180,200,220,.5)"></div><div style="position:absolute;left:0;right:0;bottom:${80+32}px;border-top:2px dashed #E8731C"></div><span style="position:absolute;right:14px;bottom:${80+38}px;font-size:13px;font-weight:800;color:#C95F10">Crew heads out</span>`,
+  sim:v=>{const T=77-67*(v/30);return `<div style="position:absolute;inset:0;background:url(img/drive-after.jpg) center/cover"></div><div style="position:absolute;inset:0;background:url(img/drive-before.jpg) center/cover;clip-path:inset(${T}% 0 0 0);opacity:${v?1:0};transition:clip-path .35s,opacity .35s"></div><div style="position:absolute;left:0;right:0;top:65.8%;border-top:3px dashed #E8731C"></div><span style="position:absolute;right:14px;top:calc(65.8% - 34px);padding:5px 10px;border-radius:999px;background:#E8731C;color:#fff;font-size:13px;font-weight:800">Crew heads out at 5 cm</span>`},
   inc:[['Driveway clearing','Plowed or snow-blown, including the windrow at the end of the driveway.'],['Walkways and steps','Shovelled clear so nobody slips on the way in or out.'],['Snow blowing','For tight spaces and deep, heavy snow.'],['Shovelling','Careful hand work around cars, steps and landscaping.'],['Deck and patio clearing','Decks and patios cleared to protect the surface.'],['Seasonal contracts','One contract, every snowfall covered all winter.']],
   planT:'What do you need?',plans:[['Driveway','Clearing after snowfalls','The driveway and the end-of-driveway windrow.'],['Driveway and walk','Most popular','The driveway plus walkways and front steps.'],['Full property','Everything','Driveway, walks, steps, deck and patio.']],
   faq:[['When will you show up?','Early. The goal is a clear driveway before you leave in the morning.'],['What if it snows all day?','We come back after it stops, and during it for big storms.'],['Is it a contract or per visit?','Seasonal contracts are available. Call or use the quote form and we will set up what fits.'],['Which areas do you cover?','Richmond Hill, Oak Ridges, Aurora, Thornhill and select Markham neighbourhoods.']],
