@@ -46,6 +46,14 @@
 .bp-hint{position:absolute;right:12px;bottom:12px;font:600 12px/1 system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.5);padding:6px 10px;border-radius:999px;pointer-events:none;transition:opacity .3s}
 .bp-on .bp-hint{opacity:0}
 .lt-w{display:inline-block;white-space:nowrap}.lt-c,.lt-w:not(.lt-L){display:inline-block;transition:transform .35s cubic-bezier(.2,.8,.3,1);will-change:transform}.lt-c{white-space:pre}
+
+/* cursor effects: pond ripple (service tops), photo trail (recent work), liquid CTA */
+.rip{position:absolute;z-index:1;width:200px;height:200px;margin:-100px 0 0 -100px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);box-shadow:inset 0 0 18px rgba(255,255,255,.18),0 0 14px rgba(255,255,255,.12);-webkit-backdrop-filter:blur(1.5px) brightness(1.1);backdrop-filter:blur(1.5px) brightness(1.1);pointer-events:none;animation:ripA 1.2s cubic-bezier(.2,.7,.3,1) forwards}
+.rip.big{width:420px;height:420px;margin:-210px 0 0 -210px;animation-duration:1.6s}
+@keyframes ripA{from{transform:scale(.08);opacity:1}to{transform:scale(1);opacity:0}}
+#work{position:relative;overflow:hidden}
+.trail{position:absolute;z-index:3;width:190px;aspect-ratio:4/3;object-fit:cover;border-radius:16px;margin:-71px 0 0 -95px;pointer-events:none;box-shadow:0 14px 30px rgba(0,0,0,.35);animation:trA 1.1s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes trA{0%{transform:scale(.4) rotate(var(--r));opacity:0}15%{transform:scale(1) rotate(var(--r));opacity:1}70%{opacity:1}100%{transform:translateY(60px) scale(.85) rotate(var(--r));opacity:0}}
 </style>
 <style>/* LeadFlow: set --lf-accent, --lf-ink, --lf-muted, --lf-card, --lf-line, --lf-field per site */
 .lf{--lf-a:var(--lf-accent,#D9708F);--lf-i:var(--lf-ink,#3E2419);--lf-m:var(--lf-muted,#8A6A58);--lf-c:var(--lf-card,#FFFDF9);--lf-l:var(--lf-line,rgba(62,36,25,.14));--lf-f:var(--lf-field,#fff);background:var(--lf-c);border:1px solid var(--lf-l);border-radius:22px;padding:18px;color:var(--lf-i);text-align:left;margin-top:16px}
@@ -1051,6 +1059,16 @@ function startLF(){if(lf||!window.LeadFlow)return;lf=LeadFlow($('#lfBox'),{site:
  {id:'name',q:"What's your name?",type:'text',ph:'Your name'},
  {id:'contact',q:'How should VERDO reach you?',type:'contact',ph:'Phone number or email'},
  {id:'notes',q:'Anything else VERDO should know?',type:'long',optional:true,ph:'Gate codes, dogs, how often you want service...'}]})}
+
+
+/* cursor effects */
+(function(){if(RM)return;let lx=-1e3,ly=-1e3,lt=0;
+ document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const h=e.target.closest&&e.target.closest('.svhero');if(!h)return;const n=performance.now();if(Math.hypot(e.clientX-lx,e.clientY-ly)<55||n-lt<70)return;lx=e.clientX;ly=e.clientY;lt=n;ripple(h,e)});
+ document.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.closest('.svhero');if(h&&!e.target.closest('a,button'))ripple(h,e,1)});
+ function ripple(h,e,big){const r=h.getBoundingClientRect(),d=document.createElement('i');d.className='rip'+(big?' big':'');d.style.left=(e.clientX-r.left)+'px';d.style.top=(e.clientY-r.top)+'px';h.appendChild(d);d.addEventListener('animationend',()=>d.remove())}
+ const w=$('#work');if(w&&FINE){const P=[1,2,3,4,5].map(i=>{const im=new Image();im.src=IMG+'job-'+i+'.jpg';return im.src});let k=0,tx=-1e3,ty=-1e3;
+  w.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;if(Math.hypot(e.clientX-tx,e.clientY-ty)<110)return;tx=e.clientX;ty=e.clientY;const r=w.getBoundingClientRect(),im=document.createElement('img');im.className='trail';im.alt='';im.src=P[k++%P.length];im.style.left=(e.clientX-r.left)+'px';im.style.top=(e.clientY-r.top)+'px';im.style.setProperty('--r',(Math.random()*16-8).toFixed(1)+'deg');w.appendChild(im);im.addEventListener('animationend',()=>im.remove())})}
+ const c=$('.ctacard');if(c&&window.Liquid)Liquid(c,['rgba(168,211,140,.55)','rgba(10,24,14,.45)','rgba(255,255,255,.2)','rgba(232,115,28,.22)'])})();
 
 /* router */
 let currentView='';
