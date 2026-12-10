@@ -302,7 +302,7 @@ html{overflow-x:clip}
 .ctaroll{display:block;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .45s;min-height:2.1em}
 .ctaroll.out{transform:translateY(-30px);opacity:0}
 .ctaroll.pre{transform:translateY(30px);opacity:0;transition:none}
-.ba2{position:relative;margin-top:28px;height:clamp(360px,52vw,620px);border-radius:30px;overflow:hidden;user-select:none;touch-action:pan-y;cursor:ew-resize}
+.ba2{position:relative;margin-top:28px;aspect-ratio:1173/660;max-height:80vh;margin-left:auto;margin-right:auto;border-radius:30px;overflow:hidden;user-select:none;touch-action:pan-y;cursor:ew-resize}
 .ba2 .ph{position:absolute;inset:0;background-size:cover;background-position:center}
 .ba2 .bf{clip-path:inset(0 50% 0 0)}
 .ba2 .blawn{filter:saturate(.55) sepia(.35) brightness(.9) contrast(.95)}
@@ -343,6 +343,7 @@ input.fat::-moz-range-thumb{width:36px;height:36px;border-radius:50%;background:
 .cmsg{margin:14px 0 0;font-weight:700}
 .cmap{flex:2 1 340px;min-width:0;border-radius:28px;overflow:hidden;min-height:420px;box-shadow:0 10px 30px rgba(19,36,26,.07)}
 .cmap iframe{width:100%;height:100%;min-height:420px;border:0;display:block}
+.mtag{position:absolute;z-index:2;left:16px;top:16px;padding:10px 16px;border-radius:999px;background:#fff;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.15);pointer-events:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}.hero h1 .w{opacity:1;transform:none}}
 </style>
 </head>
@@ -437,7 +438,7 @@ input.fat::-moz-range-thumb{width:36px;height:36px;border-radius:50%;background:
     <h2 class="h h2 rv">Neighbours who stopped worrying about their yard</h2>
     <a class="rv rscore" href="https://www.google.com/maps/place/VERDO+LANDSCAPING+INC./@43.8525923,-79.4321605,17z" target="_blank" rel="noopener"><span class="rbig"><span class="rstars big" aria-hidden="true">★★★★★</span><span class="bignum">5.0</span></span><span><b style="display:block;font-size:20px">19 Google reviews</b><span class="rlink">Read them all on Google</span></span></a>
    </div>
-   <div class="rgrid" id="feed"></div>
+   <div class="feed" id="feed" aria-live="polite"></div>
   </div>
  </section>
 
@@ -451,7 +452,7 @@ input.fat::-moz-range-thumb{width:36px;height:36px;border-radius:50%;background:
     <p class="anote" id="anote"></p>
     <p style="margin-top:14px;font-weight:700">Not sure if you're in range? <a href="#quote">Ask us</a></p>
    </div>
-   <div class="mapbox rv"><iframe id="gmap" title="Map of VERDO's service area" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=9201+Yonge+St,+Richmond+Hill,+ON&z=12&output=embed"></iframe></div>
+   <div class="mapbox rv"><span class="mtag" id="mtag">Richmond Hill</span><iframe id="gmap" title="Map of VERDO's service area" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=9201+Yonge+St,+Richmond+Hill,+ON&z=12&output=embed"></iframe></div>
   </div>
  </section>
 </div>
@@ -663,15 +664,21 @@ function ctaRoll(k){if(k)ctaK=k,ctaI=0;const el=$('#ctaT'),L=CTAS[ctaK]||CTAS.ho
 
 
 /* service area: real map */
-const AREAS=[['Richmond Hill','Home base at 9201 Yonge St. Full lawn care and snow removal.','9201 Yonge St, Richmond Hill, ON',13],['Oak Ridges','Weekly lawn maintenance and early-morning snow clearing.','Oak Ridges, Richmond Hill, ON',13],['Aurora','Seasonal contracts for driveways, walkways and decks.','Aurora, ON',13],['Thornhill','Lawn care and winter service.','Thornhill, ON',13],['Markham','Select neighbourhoods. Ask us about yours.','Markham, ON',12]];
+const AREAS=[['Richmond Hill','Home base at 9201 Yonge St. Full lawn care and snow removal.',43.8526,-79.4322,13],['Oak Ridges','Weekly lawn maintenance and early-morning snow clearing.',43.9473,-79.4597,13],['Aurora','Seasonal contracts for driveways, walkways and decks.',44.0065,-79.4504,13],['Thornhill','Lawn care and winter service.',43.8150,-79.4244,13],['Markham','Select neighbourhoods. Ask us about yours.',43.8561,-79.3370,12]];
 let areaOn=0;
-function drawArea(){$('#alist').innerHTML=AREAS.map((a,i)=>`<button type="button" data-a="${i}" aria-pressed="${i===areaOn}">${a[0]}</button>`).join('');$('#anote').textContent=AREAS[areaOn][1]}
-$('#alist').onclick=e=>{const b=e.target.closest('button');if(!b)return;areaOn=+b.dataset.a;drawArea();const a=AREAS[areaOn];$('#gmap').src='https://www.google.com/maps?q='+encodeURIComponent(a[2])+'&z='+a[3]+'&output=embed'};
+function mapUrl(a){return 'https://maps.google.com/maps?ll='+a[2]+','+a[3]+'&z='+a[4]+'&t=m&output=embed'}
+function drawArea(){$('#alist').innerHTML=AREAS.map((a,i)=>`<button type="button" data-a="${i}" aria-pressed="${i===areaOn}">${a[0]}</button>`).join('');$('#anote').textContent=AREAS[areaOn][1];$('#gmap').src=mapUrl(AREAS[areaOn]);$('#mtag').textContent=AREAS[areaOn][0]}
+$('#alist').onclick=e=>{const b=e.target.closest('button');if(!b)return;areaOn=+b.dataset.a;drawArea()};
 drawArea();
 
-/* reviews: real Google reviews, static */
+/* reviews: real Google reviews that pop in like notifications */
 const RV=[['Vala Khani','Local Guide','V','#2F6B2A','Great services done by these guys. I have had them come for my lawn and backyard care during summer season and snow removal during the winter time. They showed up on the time promised and delivered with their quality.'],['Mehrad Esmi','Google review','M','#24425A','Excellent snow removal service! They arrived on time and did a great job clearing my driveway quickly and thoroughly. Very professional and reliable. Highly recommended!'],['Thesocialaura','Google review','T','#E8731C','Had a great experience with VERDO Landscaping, they were easy to deal with and had reasonable pricing!']];
-$('#feed').innerHTML=RV.map(r=>`<article class="note rv"><span class="av" style="background:${r[3]}">${r[2]}</span><div style="min-width:0"><div class="hd"><b>${r[0]}</b><span class="rstars" style="display:inline;color:#F2B01E">★★★★★</span></div><p>${r[4]}</p></div></article>`).join('');
+const feed=$('#feed');let fi=0,fT=null,fOn=false;
+function pushNote(){const r=RV[fi%RV.length];fi++;const n=document.createElement('article');n.className='note';n.innerHTML=`<span class="av" style="background:${r[3]}">${r[2]}</span><div style="min-width:0"><div class="hd"><b>${r[0]}</b><span>Google · <span class="rstars" style="display:inline;color:#F2B01E">★★★★★</span></span></div><p>${r[4]}</p></div>`;
+ n.style.transform='translateY(-40px) scale(.96)';n.style.opacity='0';feed.prepend(n);
+ requestAnimationFrame(()=>{let y=0;[...feed.children].forEach((c,i)=>{c.style.top='0px';c.style.transform=`translateY(${y}px) scale(${1-i*.03})`;c.style.opacity=i>2?'0':String(1-i*.18);c.style.zIndex=10-i;y+=c.offsetHeight+16-i*4});[...feed.children].slice(4).forEach(c=>c.remove())})}
+function runFeed(){if(fOn)return;fOn=true;pushNote();fT=setInterval(()=>{if(!document.hidden)pushNote()},3800)}
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)runFeed();else if(fOn){fOn=false;clearInterval(fT)}}),{threshold:.3}).observe(feed);
 
 /* FAQ: open one at a time, opens on hover */
 function faqWire(root){const qs=[...root.querySelectorAll('.q')];const open=q=>qs.forEach(x=>{const o=x===q;x.classList.toggle('open',o);x.querySelector('button').setAttribute('aria-expanded',o)});
@@ -707,7 +714,7 @@ $$('.chips button').forEach(b=>b.onclick=()=>{filt=b.dataset.f;$$('.chips button
 /* detail pages */
 const tick=c=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>`;
 const DT={
- lawn:{name:'Lawn and yard care',kick:'Spring and summer · April to November',img:'job-3.jpg',bimg:'job-3.jpg',hero0:'https://images.unsplash.com/photo-1782594700873-bbeefef37e11?auto=format&fit=crop&w=2000&q=75',before:'https://images.unsplash.com/photo-1696108018335-ba3c1cce5c9d?auto=format&fit=crop&w=2000&q=75',after:'https://images.unsplash.com/photo-1764969370921-7c8df49171cd?auto=format&fit=crop&w=2000&q=75',sn:false,
+ lawn:{name:'Lawn and yard care',kick:'Spring and summer · April to November',img:'job-3.jpg',ba:['img/turf-before.jpg','img/turf-after.jpg'],hero0:'https://images.unsplash.com/photo-1782594700873-bbeefef37e11?auto=format&fit=crop&w=2000&q=75',before:'https://images.unsplash.com/photo-1696108018335-ba3c1cce5c9d?auto=format&fit=crop&w=2000&q=75',after:'https://images.unsplash.com/photo-1764969370921-7c8df49171cd?auto=format&fit=crop&w=2000&q=75',sn:false,
   lede:'Sharp edges, healthy grass and beds that frame the house, kept up on a schedule you can count on all season.',
   simT:'How tall is your grass?',simP:"Drag to see how fast a lawn gets away from you in July, and when we'd already be back.",max:14,v0:7,
   label:v=>'Days since the last cut: '+v,verdict:v=>v<=7?"Weekly plan: we're back before it looks shaggy.":v<=10?'Getting long. Bi-weekly works in dry spells.':'Too long. Cutting this much at once stresses the grass.',
@@ -716,7 +723,7 @@ const DT={
   planT:'How often?',plans:[['Weekly','Most popular in summer','Best for most lawns from May to August. Your grass never gets long.'],['Bi-weekly','Every two weeks','Good for smaller lawns or dry stretches when grass grows slowly.'],['One-time','Single visit','Back from a trip or getting the house ready? We do a single tidy-up.']],
   faq:[['Do I need to be home?','No. Leave the gate unlocked and keep pets inside on your day.'],['What if it rains on my day?','We move you to the next dry day.'],['Do you take the clippings away?','Clippings are removed or mulched back into the lawn, whichever you prefer.'],['How do I get a price?','Fill in the quick quote form or call (647) 530-1144. Quotes are free and there is no obligation.']],
   cta:'Stop spending Saturdays on the lawn.'},
- snow:{name:'Snow removal',kick:'Fall and winter · November to March',img:'job-1.jpg',bimg:'job-4.jpg',hero0:'https://images.unsplash.com/photo-1674049406206-83d38bd15c8a?auto=format&fit=crop&w=2000&q=75',before:'https://images.unsplash.com/photo-1759281944287-9173dc7018e7?auto=format&fit=crop&w=2000&q=75',after:'https://images.unsplash.com/photo-1581037417787-dda6c19e06ad?auto=format&fit=crop&w=2000&q=75',sn:true,
+ snow:{name:'Snow removal',kick:'Fall and winter · November to March',img:'job-1.jpg',ba:['img/drive-before.jpg','img/drive-after.jpg'],hero0:'https://images.unsplash.com/photo-1674049406206-83d38bd15c8a?auto=format&fit=crop&w=2000&q=75',before:'https://images.unsplash.com/photo-1759281944287-9173dc7018e7?auto=format&fit=crop&w=2000&q=75',after:'https://images.unsplash.com/photo-1581037417787-dda6c19e06ad?auto=format&fit=crop&w=2000&q=75',sn:true,
   lede:'Out before sunrise, driveway clear before you leave. Residential clearing for heavy storms and light dustings alike.',
   simT:'How much snow before we come?',simP:'Drag the snowfall up. The orange line is when the VERDO crew is on its way.',max:30,v0:12,
   label:v=>'Snowfall: '+v+' cm',verdict:v=>v<5?'A light dusting. Ask about clearing at any depth.':v<15?'The crew is on its way.':'Big storm: we keep coming back until it is done.',
@@ -727,29 +734,36 @@ const DT={
   cta:'Book before the first big storm.'}};
 function renderDetail(id){const d=DT[id],c=d.sn?'#24425A':'#2F6B2A';
  $('#detail').innerHTML=`<section class="svhero${d.sn?' sn':''}"><div class="ph" id="svph" style="background-image:url(${IMG+d.img})"></div><div class="wrap"><p class="crumb"><a href="#services">Services</a> / ${d.name}</p><p class="kick" style="color:${d.sn?'#CFE3F2':'#CFE6BF'}">${d.kick}</p><h1 class="h" style="font-size:clamp(48px,7vw,96px);font-weight:900;max-width:12ch">${d.name}</h1><p class="lede" style="color:#EEF4EA">${d.lede}</p><div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px"><a href="#quote" class="btn mag">Get a free quote</a><a href="tel:+16475301144" class="ghost" style="color:#fff">(647) 530-1144</a></div></div></section>
- <section class="sec ${d.sn?'tex-snow':'tex-lawn'}"><div class="wrap"><div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between"><div><p class="kick" style="color:${c}">Before and after</p><h2 class="h" style="font-size:clamp(32px,3.8vw,50px);font-weight:900">${d.sn?'From buried to clear':'From overgrown to sharp'}</h2></div><p style="margin:0;color:var(--muted)">Drag the handle across the photo.</p></div><div class="ba2" id="ba2"><div class="ph af" style="background-image:url(${IMG+d.bimg})"></div><canvas class="ph bf" id="bfc"></canvas><span class="tg" style="left:16px">Before</span><span class="tg" style="right:16px">After</span><div class="ln"></div><div class="kb" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div><input type="range" min="0" max="100" value="50" aria-label="Before and after slider"></div></div></section><section class="sec dark" style="${d.sn?'background-color:#1C3446':''}"><div class="wrap sim"><div><h2 class="h" style="font-size:clamp(32px,3.8vw,48px);font-weight:900">${d.simT}</h2><p class="lede" style="color:#C9D6CC">${d.simP}</p><label for="simIn" style="display:block;font-weight:700;margin-top:24px" id="simL"></label><div class="bigrange"><button type="button" id="simM" aria-label="Less">−</button><input id="simIn" class="fat" type="range" min="0" max="${d.max}" value="${d.v0}"><button type="button" id="simP" aria-label="More">+</button></div><p class="h verdict" id="simV"></p></div><div class="simbox" id="simBox" aria-hidden="true"></div></div></section>
+ <section class="sec ${d.sn?'tex-snow':'tex-lawn'}"><div class="wrap"><div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between"><div><p class="kick" style="color:${c}">Before and after</p><h2 class="h" style="font-size:clamp(32px,3.8vw,50px);font-weight:900">${d.sn?'Buried driveway, then cleared':'Overgrown lawn, then cut'}</h2></div><p style="margin:0;color:var(--muted)">Drag the handle across the photo.</p></div><div class="ba2" id="ba2"><div class="ph af" style="background-image:url(${d.ba[1]})"></div><div class="ph bf" style="background-image:url(${d.ba[0]})"></div><span class="tg" style="left:16px">Before</span><span class="tg" style="right:16px">After</span><div class="ln"></div><div class="kb" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div><input type="range" min="0" max="100" value="50" aria-label="Before and after slider"></div></div></section><section class="sec dark" style="${d.sn?'background-color:#1C3446':''}"><div class="wrap sim"><div><h2 class="h" style="font-size:clamp(32px,3.8vw,48px);font-weight:900">${d.simT}</h2><p class="lede" style="color:#C9D6CC">${d.simP}</p><label for="simIn" style="display:block;font-weight:700;margin-top:24px" id="simL"></label><div class="bigrange"><button type="button" id="simM" aria-label="Less">−</button><input id="simIn" class="fat" type="range" min="0" max="${d.max}" value="${d.v0}"><button type="button" id="simP" aria-label="More">+</button></div><p class="h verdict" id="simV"></p></div><div class="simbox" id="simBox" aria-hidden="true"></div></div></section>
  <div class="${d.sn?'tex-snow':'tex-lawn'}"><section class="sec"><div class="wrap two"><div><h2 class="h" style="font-size:40px;font-weight:900">What's included</h2><p style="color:var(--muted);margin:8px 0 0">Tap any item for details.</p><ul class="inc" id="inc">${d.inc.map((x,i)=>`<li class="${i?'':'open'}"><b>${tick(c)}${x[0]}</b><p>${x[1]}</p></li>`).join('')}</ul></div><div><h2 class="h" style="font-size:40px;font-weight:900">${d.planT}</h2><div class="plans" id="plans" role="group" aria-label="${d.planT}">${d.plans.map((p,i)=>`<button type="button" aria-pressed="${i===0}" data-i="${i}"><b>${p[0]}</b><span>${p[1]}</span></button>`).join('')}</div><p id="planN" style="margin-top:18px;color:var(--ink2);font-size:17px">${d.plans[0][2]}</p><p style="margin-top:18px"><a href="#quote" class="btn">Get a price for this</a></p></div></div></section>
  <section class="wrap faq" style="padding-bottom:104px"><h2 class="h" style="font-size:40px;font-weight:900;margin-bottom:16px">Questions</h2>${d.faq.map((f,i)=>`<div class="q${i?'':' open'}"><button type="button" aria-expanded="${!i}">${f[0]}<i aria-hidden="true">+</i></button><div class="ans"><div><p>${f[1]}</p></div></div></div>`).join('')}</section></div>`;faqWire($('#detail .faq'));
  $('#ctaT').textContent=d.cta;
  const si=$('#simIn'),up=()=>{const v=+si.value;$('#simL').textContent=d.label(v);$('#simV').textContent=d.verdict(v);$('#simBox').innerHTML=d.sim(v)};si.oninput=up;up();$('#simM').onclick=()=>{si.value=+si.value-1;up()};$('#simP').onclick=()=>{si.value=+si.value+1;up()};
- const ba=$('#ba2'),bi=ba.querySelector('input'),setB=v=>{ba.querySelector('.bf').style.clipPath=`inset(0 ${100-v}% 0 0)`;ba.querySelector('.ln').style.left=v+'%';ba.querySelector('.kb').style.left=v+'%'};bi.oninput=()=>setB(+bi.value);setB(50);paintBefore($('#bfc'),IMG+d.bimg,d.sn);
+ const ba=$('#ba2'),bi=ba.querySelector('input'),setB=v=>{ba.querySelector('.bf').style.clipPath=`inset(0 ${100-v}% 0 0)`;ba.querySelector('.ln').style.left=v+'%';ba.querySelector('.kb').style.left=v+'%'};bi.oninput=()=>setB(+bi.value);setB(50);
  $('#plans').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#plans button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#planN').textContent=d.plans[+b.dataset.i][2]};
  $('#inc').onclick=e=>{const li=e.target.closest('li');if(li)li.classList.toggle('open')};
 }
 addEventListener('scroll',()=>{const p=$('#svph');if(p&&currentView==='detail'&&!RM)p.style.transform=`translateY(${scrollY*.25}px) scale(1.06)`},{passive:true});
 
-/* before side: the same photo, painted over with long grass or snow */
+/* before side: the same photo, with long grass or fresh snow painted over it */
 function paintBefore(c,src,snow){if(!c)return;const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{const W=c.clientWidth,H=c.clientHeight,D=Math.min(2,devicePixelRatio||1);c.width=W*D;c.height=H*D;const g=c.getContext('2d');g.setTransform(D,0,0,D,0,0);
  const s=Math.max(W/im.width,H/im.height),dw=im.width*s,dh=im.height*s;g.drawImage(im,(W-dw)/2,(H-dh)/2,dw,dh);let sd=11;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
- if(!snow){const top=H*.42;g.fillStyle='rgba(120,110,40,.12)';g.fillRect(0,top,W,H-top);
-  const cols=['#3E5B1E','#4D6B24','#5F7A2C','#6E8A34','#7F9640','#8FA048','#566F27'];
-  for(let i=0;i<W*(H-top)/7;i++){const y=top+Math.pow(r(),.7)*(H-top+30),k=(y-top)/(H-top),len=(28+r()*46)*(.55+k*.9),x=r()*W,lean=(r()-.45)*len*.35,w=1.2+k*2.2;g.fillStyle=cols[(i*7)%cols.length];g.beginPath();g.moveTo(x-w,y);g.quadraticCurveTo(x+lean*.4,y-len*.6,x+lean,y-len);g.quadraticCurveTo(x+lean*.4+w*.3,y-len*.6,x+w,y);g.fill()}
-  for(let i=0;i<W*(H-top)/2600;i++){const x=r()*W,y=top+20+r()*(H-top);g.fillStyle=r()>.4?'#F2D34A':'#FFFFFF';g.beginPath();g.arc(x,y,2.5+r()*2.5,0,7);g.fill()}
-  const fg=g.createLinearGradient(0,top-30,0,top+40);fg.addColorStop(0,'rgba(0,0,0,0)');fg.addColorStop(1,'rgba(0,0,0,0)');}
- else{g.fillStyle='rgba(225,235,245,.35)';g.fillRect(0,0,W,H);const top=H*.38;
-  const sg=g.createLinearGradient(0,top-40,0,H);sg.addColorStop(0,'rgba(245,249,252,0)');sg.addColorStop(.12,'rgba(245,249,252,.96)');sg.addColorStop(1,'#EAF1F7');g.fillStyle=sg;g.beginPath();g.moveTo(0,top);for(let x=0;x<=W;x+=40)g.lineTo(x,top+Math.sin(x/90)*10+r()*8);g.lineTo(W,H);g.lineTo(0,H);g.fill();
-  for(let i=0;i<60;i++){const x=r()*W,y=top+r()*(H-top),rad=60+r()*140,rg=g.createRadialGradient(x,y,0,x,y,rad);rg.addColorStop(0,r()>.5?'rgba(255,255,255,.6)':'rgba(190,208,224,.3)');rg.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=rg;g.fillRect(x-rad,y-rad,rad*2,rad*2)}
-  for(let i=0;i<W*H/900;i++){g.fillStyle='rgba(255,255,255,.85)';g.beginPath();g.arc(r()*W,r()*H,.8+r()*2.2,0,7);g.fill()}}
+ if(!snow){const top=H*.47;
+  // rows from back to front so nearer blades are taller and cover the ones behind
+  const rows=70;for(let ri=0;ri<=rows;ri++){const k=ri/rows,y=top+k*(H-top)+6,len=18+k*k*95,n=Math.round(W/(3.2-k*1.6));
+   for(let i=0;i<n;i++){const x=r()*W,l=len*(.6+r()*.7),lean=(r()-.4)*l*.45,w=.7+k*2.4,hue=70+r()*28,sat=38+r()*25,lit=24+r()*20+k*6;
+    g.fillStyle=`hsl(${hue},${sat}%,${lit}%)`;g.beginPath();g.moveTo(x-w,y);g.quadraticCurveTo(x+lean*.35,y-l*.55,x+lean,y-l);g.quadraticCurveTo(x+lean*.35+w*.4,y-l*.55,x+w,y);g.fill();
+    if(r()<.12){g.strokeStyle=`hsla(${hue+8},55%,${lit+22}%,.6)`;g.lineWidth=.7;g.beginPath();g.moveTo(x,y-l*.4);g.quadraticCurveTo(x+lean*.35,y-l*.7,x+lean,y-l);g.stroke()}}
+   if(ri%9===4)for(let i=0;i<W/260;i++){const x=r()*W,yy=y-len*.8;g.fillStyle=r()>.5?'#EFD24C':'#F4F1E6';g.beginPath();g.arc(x,yy,1.6+k*3,0,7);g.fill()}}
+  const sh=g.createLinearGradient(0,top-40,0,top+60);sh.addColorStop(0,'rgba(0,0,0,0)');sh.addColorStop(1,'rgba(20,30,10,.18)');g.fillStyle=sh;g.fillRect(0,top-40,W,100);}
+ else{g.fillStyle='rgba(205,220,235,.28)';g.fillRect(0,0,W,H);const top=H*.36;
+  g.save();g.beginPath();g.moveTo(0,top);for(let x=0;x<=W;x+=24)g.lineTo(x,top+Math.sin(x/110)*14+Math.sin(x/37)*5);g.lineTo(W,H);g.lineTo(0,H);g.closePath();g.clip();
+  const sg=g.createLinearGradient(0,top,0,H);sg.addColorStop(0,'#F4F8FB');sg.addColorStop(1,'#E3ECF4');g.fillStyle=sg;g.fillRect(0,0,W,H);
+  for(let i=0;i<26;i++){const x=r()*W,y=top+r()*(H-top),rx=120+r()*260,ry=24+r()*40;const rg=g.createRadialGradient(x,y,0,x,y,rx);rg.addColorStop(0,'rgba(170,192,214,.35)');rg.addColorStop(1,'rgba(170,192,214,0)');g.save();g.translate(x,y);g.scale(1,ry/rx);g.translate(-x,-y);g.fillStyle=rg;g.fillRect(x-rx,y-rx,rx*2,rx*2);g.restore()}
+  for(let i=0;i<W*(H-top)/40;i++){const v=r();g.fillStyle=v>.7?'rgba(160,182,204,.35)':'rgba(255,255,255,.9)';g.fillRect(r()*W,top+r()*(H-top),1.4,1.4)}
+  g.restore();
+  const eg=g.createLinearGradient(0,top-30,0,top+20);eg.addColorStop(0,'rgba(255,255,255,0)');eg.addColorStop(1,'rgba(255,255,255,.55)');g.fillStyle=eg;g.fillRect(0,top-30,W,50);
+  for(let i=0;i<W*H/1400;i++){g.fillStyle='rgba(255,255,255,'+(.5+r()*.5)+')';g.beginPath();g.arc(r()*W,r()*H,.6+r()*2,0,7);g.fill()}}
  };im.src=src}
 /* contact form */
 (function(){const f=$('#cform');if(!f)return;let topic='General question';$('#ctop').onclick=e=>{const b=e.target.closest('button');if(!b)return;topic=b.textContent;$$('#ctop button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
