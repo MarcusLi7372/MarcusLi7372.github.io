@@ -479,6 +479,14 @@ input.fat::-moz-range-thumb{width:36px;height:36px;border-radius:50%;background:
  .cform h2{font-size:24px!important}
  .cmap{min-height:260px;border-radius:22px}
 }
+
+/* ===== mobile pass 3: less text ===== */
+@media(max-width:760px){
+ .foot .vcount b{margin:0!important;display:inline-block;font:800 15px/1 'Public Sans',sans-serif;letter-spacing:0;color:#9FE070}
+ .hero p.sub,.chips3,.pc ul,.scard ul,.fbrand p,.credit{display:none!important}
+ .lede,.pd,.svhero p,.scard p:not(:first-child){display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .note p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+}
 </style>
 </head>
 <body>
