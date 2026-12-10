@@ -441,6 +441,44 @@ input.fat::-moz-range-thumb{width:36px;height:36px;border-radius:50%;background:
  .cmap iframe,.mapbox iframe{min-height:280px}
  input,textarea,select{font-size:16px!important}
 }
+
+/* ===== mobile pass 2 ===== */
+.dock{display:none}
+@media(max-width:760px){
+ body{font-size:15px}
+ .burger,.nav{display:none!important}
+ .dock{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:60;align-items:center;justify-content:space-between;gap:2px;padding:6px;border-radius:22px;background:rgba(14,30,18,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 14px 34px rgba(0,0,0,.3)}
+ .dock a{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;border-radius:16px;color:#CFDCD2;text-decoration:none;font:600 10.5px/1.1 'Public Sans',sans-serif;white-space:nowrap}
+ .dock a svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+ .dock a.on{background:rgba(255,255,255,.12);color:#fff}
+ .dock a.q{background:var(--orange);color:#fff}
+ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+ .toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
+ .hero h1{font-size:30px!important;line-height:1.08}
+ .hero p.sub{font-size:14px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ .hero-in{padding-bottom:168px}
+ .hud{bottom:calc(96px + env(safe-area-inset-bottom,0px))!important;left:16px;right:16px;flex-direction:row!important;justify-content:space-between;align-items:center!important}
+ .svhero h1{font-size:34px!important}
+ .svhero p{font-size:14.5px}
+ .h2{font-size:28px!important;line-height:1.1}
+ .phead h1{font-size:34px!important}
+ .pc h3{font-size:28px!important}
+ .lede{font-size:15.5px;line-height:1.55}
+ .kick{font-size:13.5px;margin-bottom:8px}
+ .vcount{align-items:center}.vcount b{font:800 15px/1 'Public Sans',sans-serif;display:inline-block;vertical-align:middle}
+ .feed{min-height:0!important;overflow:hidden;transition:height .5s cubic-bezier(.2,.8,.2,1)}
+ .note{padding:14px 16px;gap:12px}.note p{font-size:14px;line-height:1.5}
+ .cgrid{grid-template-columns:1fr 1fr!important;gap:10px;margin-top:22px}
+ .ccard{padding:14px;border-radius:18px;gap:2px}
+ .ccard .ic{width:38px;height:38px;border-radius:12px;margin-bottom:6px}
+ .ccard .ic svg{width:19px;height:19px}
+ .ccard b{font-size:15.5px}
+ .ccard span{font-size:12.5px;line-height:1.35}
+ .ctwo{gap:16px;margin-top:16px}
+ .cform{padding:20px!important;border-radius:22px}
+ .cform h2{font-size:24px!important}
+ .cmap{min-height:260px;border-radius:22px}
+}
 </style>
 </head>
 <body>
@@ -607,6 +645,7 @@ input.fat::-moz-range-thumb{width:36px;height:36px;border-radius:50%;background:
  <div><b>Company</b><a href="#home/reviews">Reviews</a><a href="#home/area">Service area</a><a href="#contact">Contact us</a><a href="#quote">Free quote</a></div>
  <div><b>Visit</b><span>9201 Yonge St</span><span>Richmond Hill, ON L4C 1H9</span><span>Open from 9 a.m.</span></div>
 </div><div class="wrap fbottom"><span>© VERDO Landscaping Inc. <span class="credit">· Some stock photos from Unsplash</span></span><span class="vcount" id="viewCount" hidden aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><b id="viewNum">0</b> visits to this site</span></div></footer>
+<nav class="dock" id="dock" aria-label="Quick menu"><a href="#home" data-k="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Home</a><a href="#services" data-k="services"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Services</a><a href="#lawn" data-k="lawn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c1-5 1-9 0-13M9 20c0-6 1-10 3-14M15 20c0-5 1-8 4-11M20 20c-1-3-1-6 0-8"/></svg>Lawn</a><a href="#snow" data-k="snow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M4.9 6l14.2 12M19.1 6L4.9 18"/></svg>Snow</a><a href="#contact" data-k="contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Contact</a><a href="#quote" data-k="quote" class="q"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Quote</a></nav>
 <div class="toast" id="toast" role="status"></div>
 
 
@@ -975,7 +1014,7 @@ const RV=[['Vala Khani','Local Guide','V','#2F6B2A','Great services done by thes
 const feed=$('#feed');let fi=0,fT=null,fOn=false;
 function pushNote(){const r=RV[fi%RV.length];fi++;const n=document.createElement('article');n.className='note';n.innerHTML=`<span class="av" style="background:${r[3]}">${r[2]}</span><div style="min-width:0"><div class="hd"><b>${r[0]}</b><span>Google · <span class="rstars" style="display:inline;color:#F2B01E">★★★★★</span></span></div><p>${r[4]}</p></div>`;
  n.style.transform='translateY(-40px) scale(.96)';n.style.opacity='0';feed.prepend(n);
- requestAnimationFrame(()=>{let y=0;[...feed.children].forEach((c,i)=>{c.style.top='0px';c.style.transform=`translateY(${y}px) scale(${1-i*.03})`;c.style.opacity=i>2?'0':String(1-i*.18);c.style.zIndex=10-i;y+=c.offsetHeight+16-i*4});[...feed.children].slice(4).forEach(c=>c.remove())})}
+ requestAnimationFrame(()=>{let y=0;[...feed.children].forEach((c,i)=>{c.style.top='0px';c.style.transform=`translateY(${y}px) scale(${1-i*.03})`;c.style.opacity=(innerWidth<761?i>0:i>2)?'0':String(1-i*.18);c.style.zIndex=10-i;y+=c.offsetHeight+16-i*4});if(innerWidth<761&&feed.firstElementChild)feed.style.height=feed.firstElementChild.offsetHeight+'px';[...feed.children].slice(4).forEach(c=>c.remove())})}
 function runFeed(){if(fOn)return;fOn=true;pushNote();fT=setInterval(()=>{if(!document.hidden)pushNote()},2000)}
 new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)runFeed();else if(fOn){fOn=false;clearInterval(fT)}}),{threshold:.3}).observe(feed);
 
@@ -1112,6 +1151,7 @@ let currentView='';
 function route(){const h=(location.hash||'#home').slice(1),[v,sub]=h.split('/');
  const view=v==='services'?'services':v==='lawn'||v==='snow'?'detail':v==='quote'?'quote':v==='contact'?'contactus':'home';
  const prev=currentView;currentView=view;
+ $$('#dock a').forEach(a=>a.classList.toggle('on',a.dataset.k===v||(!v&&a.dataset.k==='home')||(a.dataset.k==='home'&&v==='home')));
  $$('.view').forEach(x=>x.hidden=x.dataset.view!==view);
  if(view!=='detail')$('#ctaT').textContent="Ready for a yard you don't have to think about?";
  if(view==='services')renderServices();
