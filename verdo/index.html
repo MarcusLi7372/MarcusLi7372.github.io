@@ -487,6 +487,21 @@ input.fat::-moz-range-thumb{width:36px;height:36px;border-radius:50%;background:
  .lede,.pd,.svhero p,.scard p:not(:first-child){display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
  .note p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 }
+
+/* ===== mobile pass 4: panels like desktop ===== */
+@media(max-width:760px){
+ .pan{flex-direction:row!important;gap:10px;height:clamp(440px,62vh,540px)!important;margin-top:24px}
+ .pn{flex:1!important;min-height:0!important;border-radius:24px}
+ .pn.on{flex:3.4!important}
+ .pv{display:flex!important;padding:4px;font-size:12px;line-height:1.2}
+ .pv span{font-weight:800;font-size:12.5px!important;line-height:1.25}
+ .pn.on .pv{opacity:0;pointer-events:none}
+ .pn:not(.on) .pc{opacity:0!important;pointer-events:none}
+ .pn.on .pc{opacity:1!important;transform:none!important}
+ .pc{padding:22px 18px!important;justify-content:flex-end!important}
+ .pc .h{font-size:24px!important}
+ .pn::after{background:linear-gradient(0deg,rgba(8,18,10,.9),rgba(8,18,10,.15) 70%)!important}
+}
 </style>
 </head>
 <body>
@@ -1002,7 +1017,7 @@ strip.addEventListener('pointerdown',e=>{tDrag={x:e.clientX,s:tX};strip.classLis
 addEventListener('pointermove',e=>{if(tDrag)tX=tDrag.s+(e.clientX-tDrag.x)});
 addEventListener('pointerup',()=>{tDrag=null;strip.classList.remove('drag')});
 /* expanding service panels */
-$$('#pan .pn').forEach(p=>{const on=()=>$$('#pan .pn').forEach(x=>x.classList.toggle('on',x===p));p.addEventListener('pointerenter',()=>{if(FINE)on()});p.addEventListener('focus',on)});
+$$('#pan .pn').forEach(p=>{const on=()=>$$('#pan .pn').forEach(x=>x.classList.toggle('on',x===p));p.addEventListener('pointerenter',()=>{if(FINE)on()});p.addEventListener('focus',on);let was=1;p.addEventListener('pointerdown',()=>{was=p.classList.contains('on')});p.addEventListener('click',e=>{if(!was){e.preventDefault();on();was=1}})});
 /* CTA lines that roll over time */
 const CTAS={home:["Ready for a yard you don't have to think about?","One crew for your lawn and your driveway.","Book now, and we handle every season."],lawn:['Stop spending Saturdays on the lawn.','Sharp edges, every single week.','Let us cut it while you enjoy it.'],snow:['Book before the first big storm.','Wake up to a clear driveway.','Never shovel at 6 a.m. again.'],services:['Pick a service. We will handle the rest.','Lawn in summer, driveway in winter.','One call covers the whole year.']};
 let ctaK='home',ctaI=0,ctaTm=null;
