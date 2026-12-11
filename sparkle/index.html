@@ -359,6 +359,32 @@ button{font:inherit;color:inherit;cursor:pointer}
  .hc h3{font-size:22px}.hc p{font-size:13.5px}
  .sizes{grid-template-columns:1fr 1fr}
 }
+
+/* ===== v3: wash-the-car hero, cursor, reveals, marquee ===== */
+.grime,.suds{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.grime{touch-action:pan-y;cursor:none}
+.suds{pointer-events:none;z-index:3}
+.hero-in{pointer-events:none}.hero-in a,.hero-in .rating{pointer-events:auto}
+.glare{z-index:3}
+.wipe-ui{position:absolute;z-index:4;right:max(20px,4vw);bottom:70px;width:min(320px,70vw);color:#fff;font-size:14px;pointer-events:none}
+.wipe-ui b{display:block;margin-top:8px;font-weight:700;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.wbar{height:6px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden}.wbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8FD3FF,#fff);transition:width .3s}
+.marq{background:var(--blue);color:#fff;overflow:hidden;padding:18px 0;border-block:1px solid rgba(255,255,255,.15)}
+.marq-t{display:flex;gap:46px;width:max-content;font-family:Archivo;font-stretch:112%;font-weight:900;font-size:clamp(22px,3vw,38px);letter-spacing:-.01em;text-transform:none;will-change:transform}
+.marq-t span{display:inline-flex;align-items:center;gap:46px;white-space:nowrap}
+.marq-t span::after{content:"";width:14px;height:14px;background:var(--gold);transform:rotate(45deg);border-radius:2px}
+.cur{position:fixed;left:0;top:0;z-index:200;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;border:1.5px solid rgba(255,255,255,.9);mix-blend-mode:difference;pointer-events:none;transition:width .25s,height .25s,margin .25s,background .25s;display:grid;place-items:center;font-size:11px;font-weight:800;color:#000}
+.cur.big{width:84px;height:84px;margin:-42px 0 0 -42px;background:#fff}
+.cur.dot{width:10px;height:10px;margin:-5px 0 0 -5px;background:#fff}
+.cur.sponge{width:70px;height:46px;margin:-23px 0 0 -35px;border-radius:14px;border:0;background:linear-gradient(160deg,#FFE27A,#FFB21E);mix-blend-mode:normal;box-shadow:0 10px 22px rgba(0,0,0,.4)}
+.hc img,.gal figure{clip-path:inset(12% 12% 12% 12% round 26px);transition:clip-path 1.1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+.hc.in img,.gal.in figure{clip-path:inset(0 0 0 0 round 0)}
+.h2 .w{display:inline-block;opacity:0;transform:translateY(60%) rotate(4deg);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.h2.in .w{opacity:1;transform:none}
+@media(max-width:760px){.wipe-ui{left:20px;right:20px;width:auto;bottom:64px}.grime{cursor:auto}}
+@media(hover:none){.cur{display:none}}
+.hero.shine .glare{animation:shineSweep 1.4s ease-out}
+@keyframes shineSweep{0%{opacity:0}30%{opacity:1}100%{opacity:1}}
 /* dock */
 .dock{display:none}
 @media(max-width:980px){
@@ -410,7 +436,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 <main id="home">
 <section class="hero" id="hero">
  <div class="hero-ph"><img src="https://images.unsplash.com/photo-1753030148276-75f09f40e6d9?auto=format&fit=crop&w=2400&q=80" alt="Freshly detailed black SUV under studio lights" fetchpriority="high"></div>
+ <canvas class="grime" id="grime" aria-label="Wipe the winter grime off this car"></canvas>
+ <canvas class="suds" id="suds" aria-hidden="true"></canvas>
  <div class="glare" id="glare" aria-hidden="true"></div>
+ <div class="wipe-ui"><div class="wbar"><i id="wBar"></i></div><b id="wTxt">Drag across the car to wash it</b></div>
  <div class="wrap hero-in">
   <a class="rating" href="https://g.page/r/CQPAcdv5ivH7EAE/review" target="_blank" rel="noopener"><span class="g"><svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.7-2 5-4.4 6.6v5.5h7.1c4.1-3.8 6.5-9.4 6.5-16.1z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.4l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.2c-.4-1.3-.7-2.7-.7-4.2s.3-2.9.7-4.2v-5.7H4.5C3 17.1 2 20.4 2 24s1 6.9 2.5 9.9z"/><path fill="#EA4335" d="M24 10.8c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.5 2 8.1 7 4.5 14.1l7.3 5.7c1.7-5.2 6.5-9 12.2-9z"/></svg></span><span class="stars">★★★★★</span> 4.9 from 248 Google reviews</a>
   <h1 class="h" id="heroH">Obsessive care for exceptional cars.</h1>
@@ -420,6 +449,7 @@ button{font:inherit;color:inherit;cursor:pointer}
  <div class="hero-foot wrap"><span>346 Newkirk Rd, Richmond Hill</span><span>Mon to Fri 9 to 7, Sat 9 to 5</span><a href="tel:+16479969216">(647) 996-9216</a></div>
 </section>
 
+<div class="marq" aria-hidden="true"><div class="marq-t" id="marq"><span>Hand wash</span><span>Interior steam</span><span>Ceramic coating</span><span>Paint polish</span><span>Window tint</span><span>Tire change</span><span>Salt removal</span><span>Pet hair removal</span></div></div>
 <div class="promo"><div class="wrap"><span class="shim">Christmas offer for current members:</span><span>free window ceramic coating with any full in-and-out detail.</span><a class="more" href="#quote" style="color:#1B1400">Claim it <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
 
 <section class="hs" id="services">
@@ -795,6 +825,49 @@ hero.addEventListener('pointerleave',()=>hov=false);
 addEventListener('scroll',()=>{const y=Math.min(scrollY,innerHeight);$('.hero-ph img').style.transform=`translateY(${y*.25}px) scale(${1.06+y/innerHeight*.06})`},{passive:true});
 const h1=$('#heroH');if(!RM)h1.innerHTML=h1.textContent.split(' ').map((w,i)=>`<span class="w" style="animation-delay:${200+i*110}ms">${w}</span>`).join(' ');
 
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}}),{threshold:.25});
+
+/* ---------- hero: wash the grime off a real photo ---------- */
+const gc=$('#grime'),gx2=gc.getContext('2d'),sc=$('#suds'),sx=sc.getContext('2d'),hp=$('.hero-ph img');
+let GW=0,GH=0,GD=Math.min(2,devicePixelRatio||1),gTot=1,gDone=false,gLast=null,gIdle=performance.now(),gAuto=null,bub=[],gVis=true,gReady=false;
+const himg=new Image();himg.crossOrigin='anonymous';himg.src=hp.currentSrc||hp.src;
+function cover(iw,ih){const s=Math.max(GW/iw,GH/ih),w=iw*s,h=ih*s;return[(GW-w)*.6,(GH-h)*.55,w,h]}
+function grime(){const r=hero.getBoundingClientRect();GW=r.width;GH=r.height;[gc,sc].forEach(c=>{c.width=GW*GD;c.height=GH*GD});gx2.setTransform(GD,0,0,GD,0,0);sx.setTransform(GD,0,0,GD,0,0);
+ gx2.clearRect(0,0,GW,GH);const[x,y,w,h]=cover(himg.naturalWidth||1600,himg.naturalHeight||1000);
+ if(himg.naturalWidth){gx2.filter='sepia(.55) saturate(.6) brightness(.62) contrast(.78) blur(1.2px)';try{gx2.drawImage(himg,x,y,w,h)}catch(e){}gx2.filter='none'}else{gx2.fillStyle='rgba(90,80,64,.55)';gx2.fillRect(0,0,GW,GH)}
+ const fx=innerWidth<761?0:GW*.36;gx2.globalCompositeOperation='destination-out';const fg=gx2.createLinearGradient(fx,0,fx+GW*.12,0);fg.addColorStop(0,'rgba(0,0,0,1)');fg.addColorStop(1,'rgba(0,0,0,0)');gx2.fillStyle=fg;gx2.fillRect(0,0,fx+GW*.12,GH);gx2.globalCompositeOperation='source-over';gx2.fillStyle='rgba(120,104,80,.22)';gx2.fillRect(fx,0,GW-fx,GH);
+ for(let i=0;i<2200;i++){const px=fx+Math.random()*(GW-fx),py=GH*.25+Math.random()*GH*.75,rr=.5+Math.random()*2.2;gx2.fillStyle=Math.random()<.6?`rgba(240,236,226,${.25+Math.random()*.45})`:`rgba(55,46,34,${.2+Math.random()*.35})`;gx2.beginPath();gx2.arc(px,py,rr,0,7);gx2.fill()}
+ for(let i=0;i<22;i++){const px=fx+Math.random()*(GW-fx-100),py=GH*(.5+Math.random()*.4),w=40+Math.random()*120;const g2=gx2.createLinearGradient(px,py,px,py+22);g2.addColorStop(0,'rgba(235,230,218,0)');g2.addColorStop(.5,'rgba(235,230,218,.2)');g2.addColorStop(1,'rgba(235,230,218,0)');gx2.fillStyle=g2;gx2.fillRect(px,py,w,22)}
+ gTot=gCount()||1;gDone=false;wMeter(0);gReady=true}
+function gCount(){const d=gx2.getImageData(0,0,gc.width,gc.height).data;let n=0;for(let i=3;i<d.length;i+=4*13)if(d[i]>60)n++;return n}
+function wMeter(p){$('#wBar').style.width=p+'%';$('#wTxt').textContent=p>=100?'Showroom clean. That\'s the Sparkle Armor finish.':p?'Washed '+p+'%':'Drag across the car to wash it'}
+function gWipe(x,y){if(!gReady||gDone)return;gx2.globalCompositeOperation='destination-out';const r=Math.max(40,GW*.045);
+ const pts=gLast?Math.ceil(Math.hypot(x-gLast[0],y-gLast[1])/8):0;for(let i=0;i<=pts;i++){const px=gLast?gLast[0]+(x-gLast[0])*i/pts:x,py=gLast?gLast[1]+(y-gLast[1])*i/pts:y;const g2=gx2.createRadialGradient(px,py,0,px,py,r);g2.addColorStop(0,'rgba(0,0,0,1)');g2.addColorStop(.65,'rgba(0,0,0,.95)');g2.addColorStop(1,'rgba(0,0,0,0)');gx2.fillStyle=g2;gx2.beginPath();gx2.arc(px,py,r,0,7);gx2.fill()}
+ gx2.globalCompositeOperation='source-over';gLast=[x,y];
+ if(!RM&&Math.random()<.6)for(let i=0;i<2;i++)bub.push({x:x+(Math.random()-.5)*r,y:y+(Math.random()-.5)*r*.6,r:2+Math.random()*7,vy:-.2-Math.random()*.6,vx:(Math.random()-.5)*.6,l:1});
+ if(!sRaf)sRaf=requestAnimationFrame(suds);
+ if(Math.random()<.1){const p=Math.min(100,Math.round((1-gCount()/gTot)*100/.85));wMeter(p);if(p>=100)gFinish()}}
+let sRaf=0;function suds(){sRaf=0;sx.clearRect(0,0,GW,GH);bub.forEach(b=>{b.x+=b.vx;b.y+=b.vy;b.l-=.012;sx.globalAlpha=Math.max(0,b.l);sx.strokeStyle='rgba(255,255,255,.85)';sx.lineWidth=1.2;sx.beginPath();sx.arc(b.x,b.y,b.r,0,7);sx.stroke();sx.fillStyle='rgba(255,255,255,.18)';sx.fill();sx.fillStyle='rgba(255,255,255,.9)';sx.beginPath();sx.arc(b.x-b.r*.35,b.y-b.r*.35,b.r*.22,0,7);sx.fill()});sx.globalAlpha=1;bub=bub.filter(b=>b.l>0);if(bub.length)sRaf=requestAnimationFrame(suds)}
+function gFinish(){gDone=true;wMeter(100);gc.style.transition='opacity .8s';gc.style.opacity=0;hero.classList.add('shine');setTimeout(()=>{gc.style.transition='none';gc.style.opacity=1;hero.classList.remove('shine');grime()},5200)}
+function gPos(e){const r=hero.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+gc.addEventListener('pointerdown',e=>{gLast=null;gWipe(...gPos(e));gIdle=performance.now();gAuto=null});
+gc.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'&&!e.buttons)return;gWipe(...gPos(e));gIdle=performance.now();gAuto=null});
+gc.addEventListener('pointerleave',()=>gLast=null);
+new IntersectionObserver(e=>gVis=e[0].isIntersecting).observe(hero);
+(function gLoop(t){if(!RM&&gReady&&!gDone&&gVis&&t-gIdle>4000){if(!gAuto){gAuto={row:0,dir:1,x:GW*.42};gLast=null}const y=GH*(.42+gAuto.row*.07);gAuto.x+=gAuto.dir*GW*.01;if(gAuto.x>GW*.95||gAuto.x<GW*.4){gAuto.dir*=-1;gAuto.row=(gAuto.row+1)%7}gWipe(gAuto.x,y);if(cur)cur.style.transform=`translate(${gAuto.x}px,${y+hero.getBoundingClientRect().top}px)`}requestAnimationFrame(gLoop)})(0);
+himg.onload=grime;himg.onerror=grime;if(himg.complete&&himg.naturalWidth)grime();
+addEventListener('resize',()=>{clearTimeout(window.__gz);window.__gz=setTimeout(grime,250)});
+
+/* ---------- cursor, magnetic buttons, marquee, heading reveals ---------- */
+let cur=null;
+if(FINE&&!RM){cur=document.createElement('div');cur.className='cur';document.body.appendChild(cur);let cx=0,cy=0,mx=0,my=0;
+ addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;const t=e.target;cur.classList.toggle('sponge',t===gc);cur.classList.toggle('big',!!(t.closest&&t.closest('.hc,.gal')));cur.textContent=t.closest&&t.closest('.gal')?'Drag':t.closest&&t.closest('.hc')?'View':'';cur.classList.toggle('dot',!!(t.closest&&t.closest('a,button'))&&!(t.closest('.hc')))});
+ (function cl(){cx+=(mx-cx)*.22;cy+=(my-cy)*.22;if(!gAuto||performance.now()-gIdle<4000)cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(cl)})();
+ $$('.btn,.ghost').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')})}
+const mq=$('#marq');mq.innerHTML+=mq.innerHTML;let mX=0,mV=0,lastY=scrollY;
+(function mLoop(){const dy=scrollY-lastY;lastY=scrollY;mV+=(dy*.4-mV)*.1;mX-=1+Math.abs(mV);const half=mq.scrollWidth/2;if(-mX>half)mX+=half;mq.style.transform=`translateX(${mX}px) skewX(${Math.max(-12,Math.min(12,-mV))}deg)`;if(!RM)requestAnimationFrame(mLoop)})();
+$$('.h2').forEach(h=>{if(h.closest('.hero'))return;h.classList.remove('rv');h.innerHTML=h.textContent.split(' ').map((w,i)=>`<span class="w" style="transition-delay:${i*60}ms">${w}</span>`).join(' ');io2.observe(h)});
+
 /* ---------- services: horizontal scroll (pinned on desktop, swipe on phone) ---------- */
 const hs=$('#services'),trk=$('#hsTrack');
 function hsLay(){if(innerWidth<900){hs.style.height='';trk.style.transform='';return}const ex=trk.scrollWidth-innerWidth+80;hs.style.height=(innerHeight+ex)+'px';hsMove()}
@@ -882,7 +955,7 @@ const HRS=[['Sunday','Closed'],['Monday','9 AM – 7 PM'],['Tuesday','9 AM – 7
 $('#hours').innerHTML=[1,2,3,4,5,6,0].map(i=>`<div class="${i===td?'today':''}"><span>${HRS[i][0]}${i===td?' (today)':''}</span><span>${HRS[i][1]}</span></div>`).join('');
 
 /* ---------- reel effects ---------- */
-if(window.CurveWall)CurveWall($('#gal'));
+if(window.CurveWall)CurveWall($('#gal'));io2.observe($('#gal'));$$('.hc').forEach(h=>io2.observe(h));
 $$('.gal img').forEach(i=>{const d=()=>{i.classList.add('ld');if(i.parentNode)i.parentNode.style.animation='none'};i.complete&&i.naturalWidth?d():i.addEventListener('load',d);i.addEventListener('error',()=>{if(i.parentNode)i.parentNode.remove()})});
 if(window.Liquid)Liquid($('#cta'),['rgba(143,211,255,.55)','rgba(14,17,22,.45)','rgba(255,194,51,.35)','rgba(255,255,255,.2)']);
 if(FINE&&!RM)document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.hc');$$('.scard.tl').forEach(x=>{if(x!==c){x.classList.remove('tl');x.style.transform=''}});if(!c)return;const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;c.classList.add('tl');c.style.transform=`perspective(1000px) rotateY(${px*7}deg) rotateX(${-py*7}deg) translateY(-4px)`});
