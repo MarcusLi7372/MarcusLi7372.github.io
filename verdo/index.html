@@ -520,6 +520,26 @@ input.fat::-moz-range-thumb{width:36px;height:36px;border-radius:50%;background:
 .lword small{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-top:4px}
 .flogo{color:#fff;margin-bottom:16px}.flogo .lmark{width:46px;height:46px}
 @media(max-width:760px){.lmark{width:36px;height:36px}.lword b{font-size:19px}.lword small{font-size:9.5px}}
+
+/* ===== high-craft transitions (reels: 20 transitions, Apple design rules, 3-colour trend) ===== */
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .14 0 0 0 0 .1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.btn:active,.dock a:active,.lf-o:active,.lf-next:active{transform:scale(.97);transition:transform .1s ease-out}
+.pop span{display:inline-block;animation:popD .5s cubic-bezier(.2,.9,.3,1.25) both}
+@keyframes popD{from{opacity:0;transform:translateY(.55em) scale(.6);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+.toast{transition:opacity .18s ease-in,transform .18s ease-in}
+.toast.on{transition:opacity .35s cubic-bezier(.2,.8,.2,1),transform .35s cubic-bezier(.2,.8,.2,1)}
+.track figure{background:linear-gradient(100deg,#1d3324 30%,#2a4733 50%,#1d3324 70%) 0 0/300% 100%;animation:skel 1.4s linear infinite}
+@keyframes skel{to{background-position:-300% 0}}
+.track img{opacity:0;transition:opacity .5s,transform .6s}.track img.ld{opacity:1}
+.svhero h1 .w{display:inline-block;animation:wUp .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes wUp{from{opacity:0;transform:translateY(40%);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.lf-shake{animation:shk .42s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shk{15%{transform:translateX(-9px)}35%{transform:translateX(7px)}55%{transform:translateX(-4px)}75%{transform:translateX(2px)}100%{transform:none}}
+.lf-tick{display:block;width:64px;height:64px;margin:0 0 14px}
+.lf-tick circle{stroke-dasharray:176;stroke-dashoffset:176;animation:drw .55s cubic-bezier(.6,0,.3,1) forwards}
+.lf-tick path{stroke-dasharray:40;stroke-dashoffset:40;animation:drw .35s .45s cubic-bezier(.6,0,.3,1) forwards}
+@keyframes drw{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.pop span,.svhero h1 .w,.lf-shake,.track figure{animation:none!important}.lf-tick circle,.lf-tick path{animation:none;stroke-dashoffset:0}}
 </style>
 </head>
 <body>
@@ -894,7 +914,7 @@ window.LeadFlow=function(el,cfg){
   if(inp){inp.addEventListener('input',function(){ans[q.id]=inp.value.trim();clearTimeout(saveT);saveT=setTimeout(function(){save();savedTxt()},600)});inp.addEventListener('keydown',function(e){if(e.key==='Enter'&&q.type!=='long'){e.preventDefault();next()}});if(cfg.focus!==false&&step)setTimeout(function(){inp.focus({preventScroll:true})},60)}
   var nb=body.querySelector('.lf-next');if(nb)nb.onclick=function(){next()};var bb=body.querySelector('.lf-back');if(bb)bb.onclick=function(){step--;keep();render()};
   var sk=body.querySelector('.lf-skip');if(sk)sk.onclick=function(){ans[q.id]='';next(true)}}
- function err(m){var e=body.querySelector('.lf-err');if(e)e.textContent=m;return false}
+ function err(m){var e=body.querySelector('.lf-err');if(e)e.textContent=m;var f=body.querySelector('input,textarea,.lf-opts');if(f){f.classList.remove('lf-shake');void f.offsetWidth;f.classList.add('lf-shake')}return false}
  function valid(q){var v=(ans[q.id]||'').trim();if(!v&&q.optional)return true;if(!v)return err(q.type==='choice'?'Pick one to keep going.':'Please fill this in.');
   if(q.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))return err('That email doesn\'t look right.');
   if(q.type==='contact'&&!(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)||/^@?[A-Za-z0-9._]{2,30}$/.test(v)||/^[+\d][\d\s().-]{6,}$/.test(v)))return err('Add an email, phone number or @instagram.');return true}
@@ -902,7 +922,7 @@ window.LeadFlow=function(el,cfg){
  function send(){var b=body.querySelector('.lf-next');if(b){b.disabled=true;b.textContent='Sending...'}
   var go=save(true).then(function(){if(cfg.email)fetch(SB+'/functions/v1/lead-mail',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({id:id})}).catch(function(){})});
   go.then(function(){el.querySelector('.lf-bar i').style.width='100%';el.querySelector('.lf-n').textContent='Sent';el.querySelector('.lf-saved').textContent='';
-   body.innerHTML='<div class="lf-done"><b>'+esc(cfg.doneTitle||'Sent!')+'</b><p>'+esc(cfg.doneText||'Thanks! You\'ll hear back soon.')+'</p><button type="button" class="lf-again">Send another</button></div>';
+   body.innerHTML='<div class="lf-done"><svg class="lf-tick" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="4"/><path d="M20 33l8 8 16-17" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>'+esc(cfg.doneTitle||'Sent!')+'</b><p>'+esc(cfg.doneText||'Thanks! You\'ll hear back soon.')+'</p><button type="button" class="lf-again">Send another</button></div>';
    body.querySelector('.lf-again').onclick=function(){ans={};step=0;id=uid();keep();render()};id=uid();ans={};step=0;keep();if(cfg.onSent)cfg.onSent()})
   .catch(function(){if(b){b.disabled=false;b.textContent=cfg.sendLabel||'Send'}err(cfg.failText||'That didn\'t send. Your answers are saved, so try again in a moment.')})}
  render();return {reset:function(){ans={};step=0;render()},pick:function(v){ans[Q[0].id]=v;save();step=Math.max(step,1);keep();render()}};
@@ -1043,7 +1063,7 @@ function watch(){$$('.rv:not(.in)').forEach(el=>io.observe(el))}
 /* magnetic buttons + tilt cards */
 if(FINE&&!RM){
  document.addEventListener('pointermove',e=>{const b=e.target.closest('.mag');$$('.mag.pull').forEach(x=>{if(x!==b){x.classList.remove('pull');x.style.transform=''}});if(!b)return;const r=b.getBoundingClientRect();b.classList.add('pull');b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28}px)`});
- document.addEventListener('pointermove',e=>{const c=e.target.closest('.tilt');$$('.tilt.tl').forEach(x=>{if(x!==c){x.classList.remove('tl');x.style.transform='';x.querySelector('.ph').style.transform=''}});if(!c)return;const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;c.classList.add('tl');c.style.transform=`perspective(1200px) rotateY(${px*6}deg) rotateX(${-py*6}deg)`;c.querySelector('.ph').style.transform=`translate(${-px*22}px,${-py*22}px) scale(1.04)`});
+ document.addEventListener('pointermove',e=>{const c=e.target.closest('.tilt');$$('.tilt.tl').forEach(x=>{if(x!==c){x.classList.remove('tl');x.style.transform='';x.querySelector('.ph').style.transform=''}});if(!c)return;const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;c.classList.add('tl');c.style.transform=`perspective(1200px) rotateY(${px*6}deg) rotateX(${-py*6}deg)`;const ph_=c.querySelector('.ph');if(ph_)ph_.style.transform=`translate(${-px*22}px,${-py*22}px) scale(1.04)`});
 }
 
 
@@ -1051,11 +1071,11 @@ if(FINE&&!RM){
 /* linear photo strip: drifts on its own, drag to move */
 const PH=[['job-3.jpg','Backyard lawn, freshly cut'],['job-1.jpg','Driveway cleared before sunrise'],['job-2.jpg','Front lawn, mowed and edged'],['job-4.jpg','Driveway and walkway after a storm'],['job-5.jpg','The VERDO truck on the job']];
 const track=$('#track'),strip=$('#strip');track.innerHTML=PH.concat(PH,PH).map(p=>`<figure><img src="${IMG+p[0]}" alt="${p[1]}" loading="lazy" draggable="false"><figcaption>${p[1]}</figcaption></figure>`).join('');
-let tX=0,tDrag=null,tLast=performance.now();
-(function drift(n){const dt=Math.min(50,n-tLast);tLast=n;const third=track.scrollWidth/3;if(!tDrag&&!RM)tX-=dt*0.045;if(third){if(tX<=-third)tX+=third;if(tX>0)tX-=third}track.style.transform=`translateX(${tX}px)`;requestAnimationFrame(drift)})(tLast);
-strip.addEventListener('pointerdown',e=>{tDrag={x:e.clientX,s:tX};strip.classList.add('drag')});
-addEventListener('pointermove',e=>{if(tDrag)tX=tDrag.s+(e.clientX-tDrag.x)});
-addEventListener('pointerup',()=>{tDrag=null;strip.classList.remove('drag')});
+let tX=0,tDrag=null,tLast=performance.now(),tV=0,tHist=[];
+(function drift(n){const dt=Math.min(50,n-tLast);tLast=n;const third=track.scrollWidth/3;if(!tDrag&&!RM){tX-=dt*0.045;if(Math.abs(tV)>.05){tX+=tV*dt/16;tV*=Math.pow(.95,dt/16)}}if(third){if(tX<=-third)tX+=third;if(tX>0)tX-=third}track.style.transform=`translateX(${tX}px)`;requestAnimationFrame(drift)})(tLast);
+strip.addEventListener('pointerdown',e=>{tDrag={x:e.clientX,s:tX,g:tX};tV=0;tHist=[[e.clientX,performance.now()]];strip.classList.add('drag')});
+addEventListener('pointermove',e=>{if(tDrag){tX=tDrag.s+(e.clientX-tDrag.x);tHist.push([e.clientX,performance.now()]);if(tHist.length>6)tHist.shift()}});
+addEventListener('pointerup',()=>{if(tDrag&&tHist.length>1){const a=tHist[0],b=tHist[tHist.length-1],dt=Math.max(16,b[1]-a[1]);tV=(b[0]-a[0])/dt*16}tDrag=null;strip.classList.remove('drag')});
 /* expanding service panels */
 $$('#pan .pn').forEach(p=>{const on=()=>$$('#pan .pn').forEach(x=>x.classList.toggle('on',x===p));p.addEventListener('pointerenter',()=>{if(FINE)on()});p.addEventListener('focus',on);let was=1;p.addEventListener('pointerdown',()=>{was=p.classList.contains('on')});p.addEventListener('click',e=>{if(!was){e.preventDefault();on();was=1}})});
 /* CTA lines that roll over time */
@@ -1184,6 +1204,14 @@ function startLF(){if(lf||!window.LeadFlow)return;lf=LeadFlow($('#lfBox'),{site:
  {id:'notes',q:'Anything else VERDO should know?',type:'long',optional:true,ph:'Gate codes, dogs, how often you want service...'}]})}
 
 
+
+/* high-craft transitions */
+function popNum(el){if(RM)return;const t=el.textContent;el.classList.add('pop');el.innerHTML=[...t].map((c,i)=>`<span style="animation-delay:${i*70}ms">${c==' '?'&nbsp;':c}</span>`).join('')}
+(function(){const bn=$('.bignum');if(bn){const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){popNum(bn);io.disconnect()}},{threshold:.6});io.observe(bn)}
+ $$('.track img').forEach(i=>{const d=()=>{i.classList.add('ld');if(i.parentNode)i.parentNode.style.animation='none'};i.complete&&i.naturalWidth?d():i.addEventListener('load',d)});
+ new MutationObserver(()=>{const h=$('.svhero h1');if(h&&!h.dataset.sp&&!RM){h.dataset.sp=1;h.innerHTML=h.textContent.split(' ').map((w,i)=>`<span class="w" style="animation-delay:${120+i*110}ms">${w}</span>`).join(' ')}}).observe(document.body,{childList:true,subtree:true});
+})();
+
 /* cursor effects */
 (function(){const c=$('.ctacard');if(c&&window.Liquid)Liquid(c,['rgba(168,211,140,.55)','rgba(10,24,14,.45)','rgba(255,255,255,.2)','rgba(232,115,28,.22)'])})();
 /* grass that bends (lawn top) and snow that blows away (snow top) */
@@ -1230,7 +1258,7 @@ route();
 </script>
 <script>(function(){var S="verdo",U="https://exeupgnbqonkvcvseqmg.supabase.co/rest/v1/",H={apikey:"sb_publishable_rluAQ_DgrbSN16phZasCuQ_gTMgxbmR","Content-Type":"application/json"},seen=false;try{seen=sessionStorage.getItem("vc_"+S)}catch(e){}
 var p=seen?fetch(U+"site_views?select=views&site=eq."+S,{headers:H}).then(function(r){return r.json()}).then(function(j){return j&&j[0]&&j[0].views}):fetch(U+"rpc/bump_view",{method:"POST",headers:H,body:JSON.stringify({p_site:S})}).then(function(r){return r.json()}).then(function(v){try{sessionStorage.setItem("vc_"+S,"1")}catch(e){}return v});
-p.then(function(v){v=Number(v);if(!v)return;var box=document.getElementById("viewCount"),el=document.getElementById("viewNum");box.hidden=false;el.textContent=v.toLocaleString()}).catch(function(){})})();</script>
+p.then(function(v){v=Number(v);if(!v)return;var box=document.getElementById("viewCount"),el=document.getElementById("viewNum");box.hidden=false;el.textContent=v.toLocaleString();if(window.popNum)popNum(el)}).catch(function(){})})();</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
