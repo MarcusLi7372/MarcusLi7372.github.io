@@ -512,12 +512,20 @@ input.fat::-moz-range-thumb{width:36px;height:36px;border-radius:50%;background:
  .pc .h{font-size:24px!important}
  .pn::after{background:linear-gradient(0deg,rgba(8,18,10,.9),rgba(8,18,10,.15) 70%)!important}
 }
+
+.logo{gap:10px;color:inherit}
+.lmark{width:40px;height:40px;flex:none;border-radius:11px;box-shadow:0 0 0 1px rgba(255,255,255,.16)}
+.lword{display:flex;flex-direction:column;line-height:1}
+.lword b{font-family:'Archivo',sans-serif;font-weight:900;font-size:21px;letter-spacing:.06em}
+.lword small{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-top:4px}
+.flogo{color:#fff;margin-bottom:16px}.flogo .lmark{width:46px;height:46px}
+@media(max-width:760px){.lmark{width:36px;height:36px}.lword b{font-size:19px}.lword small{font-size:9.5px}}
 </style>
 </head>
 <body>
 <header class="top" id="top">
  <div class="wrap">
-  <a href="#home" class="logo" aria-label="VERDO Landscaping home"><img src="https://exeupgnbqonkvcvseqmg.supabase.co/storage/v1/object/public/verdo/logo.png" alt="VERDO Landscaping Inc." width="150" height="42"></a>
+  <a href="#home" class="logo" aria-label="VERDO Landscaping home"><svg class="lmark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#13241A"/><path d="M13 14 L29.5 51" stroke="#fff" stroke-width="8.5" stroke-linecap="round"/><path d="M29.5 51 C31 36 38 20 52 11 C53 26 45 42 29.5 51 Z" fill="#7BC043"/><path d="M31.5 47 C36 36 41 26 49 16" stroke="#13241A" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".55"/></svg><span class="lword"><b>VERDO</b><small>Landscaping Inc.</small></span></a>
   <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <nav class="nav" id="nav" aria-label="Main">
    <span class="pill" id="pill"><i class="slide" id="slide"></i><a href="#home" data-nav="home">Home</a><a href="#services" data-nav="services">Services</a><a href="#lawn" data-nav="lawn">Lawn care</a><a href="#snow" data-nav="snow">Snow removal</a><a href="#home/area" data-nav="area">Service area</a><a href="#contact" data-nav="contact">Contact</a></span>
@@ -683,7 +691,7 @@ input.fat::-moz-range-thumb{width:36px;height:36px;border-radius:50%;background:
 
 <section class="cta" id="cta"><div class="wrap"><div class="ctacard"><div class="ctatext"><p class="kick" style="color:#CFE6BF;margin:0">Free, no-obligation quote</p><h2 class="h ctaroll" id="ctaT">Ready for a yard you don't have to think about?</h2><div class="acts"><a href="#quote" class="btn mag" style="min-height:58px;font-size:18px">Get a free quote</a><a href="tel:+16475301144" class="ghost" style="min-height:58px">(647) 530-1144</a></div></div><div class="ctaph" id="ctaph"></div></div></div></section>
 <footer class="foot"><div class="wrap">
- <div class="fbrand"><img src="https://exeupgnbqonkvcvseqmg.supabase.co/storage/v1/object/public/verdo/logo.png" alt="VERDO Landscaping Inc." style="height:46px;width:auto;margin-bottom:14px"><p>Lawn care and snow removal for Richmond Hill and York Region.</p><a href="tel:+16475301144" class="fphone tel">(647) 530-1144</a></div>
+ <div class="fbrand"><div class="logo flogo" aria-label="VERDO Landscaping Inc."><svg class="lmark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#13241A"/><path d="M13 14 L29.5 51" stroke="#fff" stroke-width="8.5" stroke-linecap="round"/><path d="M29.5 51 C31 36 38 20 52 11 C53 26 45 42 29.5 51 Z" fill="#7BC043"/><path d="M31.5 47 C36 36 41 26 49 16" stroke="#13241A" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".55"/></svg><span class="lword"><b>VERDO</b><small>Landscaping Inc.</small></span></div><p>Lawn care and snow removal for Richmond Hill and York Region.</p><a href="tel:+16475301144" class="fphone tel">(647) 530-1144</a></div>
  <div><b>Services</b><a href="#lawn">Lawn and yard care</a><a href="#snow">Snow removal</a><a href="#services">All services</a></div>
  <div><b>Company</b><a href="#home/reviews">Reviews</a><a href="#home/area">Service area</a><a href="#contact">Contact us</a><a href="#quote">Free quote</a></div>
  <div><b>Visit</b><span>9201 Yonge St</span><span>Richmond Hill, ON L4C 1H9</span><span>Open from 9 a.m.</span></div>
