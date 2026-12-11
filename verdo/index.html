@@ -148,6 +148,16 @@ html{overflow-x:clip}
 .meter i{display:block;width:90px;height:6px;border-radius:9px;background:rgba(255,255,255,.25);overflow:hidden}
 .meter i b{display:block;height:100%;width:0;background:#9FE070;transition:width .3s}
 .hero.winter .meter i b{background:#BFE3FF}
+
+.rig{overflow:visible}
+.rig .ft ellipse{transition:transform .2s}
+.rig.walk .f1{animation:stepA .46s ease-in-out infinite alternate}
+.rig.walk .f2{animation:stepA .46s ease-in-out infinite alternate-reverse}
+.rig.walk .bod{animation:sway .92s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes stepA{from{transform:translateY(-7px)}to{transform:translateY(7px)}}
+@keyframes sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+.hero canvas.spray{pointer-events:none;z-index:2}
+@media(prefers-reduced-motion:reduce){.rig.walk .f1,.rig.walk .f2,.rig.walk .bod{animation:none}}
 .rig{position:absolute;left:0;top:0;z-index:2;pointer-events:none;will-change:transform;filter:drop-shadow(0 10px 12px rgba(0,0,0,.35))}
 .donecard{position:absolute;z-index:5;right:max(24px,env(safe-area-inset-right));top:104px;max-width:310px;padding:20px;border-radius:20px;background:#fff;color:var(--ink);box-shadow:0 18px 50px rgba(0,0,0,.25);transform:translateY(-12px);opacity:0;pointer-events:none;transition:.4s}
 .fxdone{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;pointer-events:none;opacity:0;transition:opacity .4s}
@@ -522,8 +532,15 @@ input.fat::-moz-range-thumb{width:36px;height:36px;border-radius:50%;background:
  <section class="hero" id="hero" aria-label="VERDO Landscaping">
   <canvas id="yard" role="img" aria-label="An overgrown lawn you can mow by moving your cursor across it"></canvas>
   <div class="scrim"></div>
+  <canvas class="spray" id="spray" aria-hidden="true"></canvas>
   <svg class="rig" id="rig" width="150" height="150" viewBox="0 0 150 150" aria-hidden="true">
    <g id="rigS" transform="rotate(180 75 75)">
+    <g class="wk"><g class="ft"><ellipse class="f1" cx="66" cy="-31" rx="5.5" ry="8.5" fill="#3B2F25"/><ellipse class="f2" cx="84" cy="-31" rx="5.5" ry="8.5" fill="#3B2F25"/></g>
+     <g class="bod"><path d="M60 -14 L60 8 M90 -14 L90 8" stroke="#D9A97C" stroke-width="6" stroke-linecap="round"/><path d="M60 -14 L60 -4 M90 -14 L90 -4" stroke="#2F6B3A" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="60" cy="10" r="4.2" fill="#34383A"/><circle cx="90" cy="10" r="4.2" fill="#34383A"/>
+      <ellipse cx="75" cy="-18" rx="21" ry="12" fill="#C9E23C"/><path d="M57 -21 H93 M57 -14 H93" stroke="#E9EEF0" stroke-width="2.4" opacity=".9"/>
+      <circle cx="75" cy="-19" r="9.5" fill="#1F4D2B"/><ellipse cx="75" cy="-9.5" rx="7.5" ry="4" fill="#163A20"/>
+      <rect x="62.5" y="-23" width="5" height="8" rx="2.5" fill="#E8731C"/><rect x="82.5" y="-23" width="5" height="8" rx="2.5" fill="#E8731C"/><path d="M65 -23 Q75 -31 85 -23" stroke="#E8731C" stroke-width="2" fill="none"/></g></g>
     <rect x="34" y="40" width="82" height="70" rx="16" fill="#E8731C"/>
     <rect x="40" y="46" width="70" height="58" rx="12" fill="#F28B35"/>
     <rect x="22" y="34" width="18" height="26" rx="6" fill="#1A1F1C"/><rect x="110" y="34" width="18" height="26" rx="6" fill="#1A1F1C"/>
@@ -534,14 +551,17 @@ input.fat::-moz-range-thumb{width:36px;height:36px;border-radius:50%;background:
     <path d="M56 10 H94" stroke="#2A2F2C" stroke-width="8" stroke-linecap="round"/>
    </g>
    <g id="rigW" style="display:none">
-    <path d="M8 22 H142 L134 40 H16 Z" fill="#E8731C"/><path d="M16 40 H134" stroke="#B4560F" stroke-width="3"/>
-    <rect x="66" y="40" width="18" height="12" fill="#3A3F44"/>
-    <rect x="34" y="50" width="82" height="88" rx="14" fill="#2B3A47"/>
-    <rect x="42" y="58" width="66" height="28" rx="8" fill="#9FC3DD"/>
-    <rect x="44" y="94" width="62" height="38" rx="6" fill="#22303B"/>
-    <rect x="26" y="56" width="10" height="24" rx="4" fill="#111"/><rect x="114" y="56" width="10" height="24" rx="4" fill="#111"/>
-    <rect x="26" y="108" width="10" height="24" rx="4" fill="#111"/><rect x="114" y="108" width="10" height="24" rx="4" fill="#111"/>
-    <rect x="60" y="52" width="30" height="4" rx="2" fill="#F2B01E"/>
+    <rect x="20" y="16" width="110" height="32" rx="7" fill="#C8352A"/><rect x="26" y="21" width="98" height="13" rx="4" fill="#2A2C2E"/>
+    <path d="M32 21l8 13M46 21l8 13M60 21l8 13M74 21l8 13M88 21l8 13M102 21l8 13" stroke="#5A5F63" stroke-width="2.4"/>
+    <rect x="34" y="66" width="13" height="28" rx="5" fill="#141618"/><rect x="103" y="66" width="13" height="28" rx="5" fill="#141618"/>
+    <rect x="44" y="44" width="62" height="46" rx="10" fill="#B92E24"/><rect x="54" y="52" width="42" height="27" rx="6" fill="#2B2E31"/><circle cx="64" cy="65" r="4" fill="#5A5F63"/>
+    <path d="M100 46 Q118 40 134 30" stroke="#A6271E" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M130 31 l8 -5" stroke="#2A2C2E" stroke-width="10" stroke-linecap="round"/>
+    <path d="M56 88 V126 M94 88 V126 M53 126 H97" stroke="#232628" stroke-width="5.5" stroke-linecap="round"/>
+    <g class="wk"><g class="ft"><ellipse class="f1" cx="66" cy="170" rx="6" ry="9" fill="#2A211A"/><ellipse class="f2" cx="84" cy="170" rx="6" ry="9" fill="#2A211A"/></g>
+     <g class="bod"><path d="M60 150 L58 128 M90 150 L92 128" stroke="#24476B" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="58" cy="127" r="4.8" fill="#1E1F21"/><circle cx="92" cy="127" r="4.8" fill="#1E1F21"/>
+      <ellipse cx="75" cy="153" rx="23" ry="14" fill="#24476B"/><path d="M53 149 H97 M53 157 H97" stroke="#C9E23C" stroke-width="2.6"/>
+      <circle cx="75" cy="153" r="10" fill="#C0392B"/><path d="M66 151 H84" stroke="#F2F2F2" stroke-width="3"/><circle cx="75" cy="155" r="3.6" fill="#F2F2F2"/></g></g>
    </g>
   </svg>
   <div class="hero-in"><div class="wrap">
@@ -894,7 +914,19 @@ const IMG='https://exeupgnbqonkvcvseqmg.supabase.co/storage/v1/object/public/ver
 const GMAP='https://www.google.com/maps/place/VERDO+LANDSCAPING+INC./@43.8525923,-79.4321605,17z';
 
 /* HERO: uncover a mowed lawn / cleared driveway */
-const hero=$('#hero'),cv=$('#yard'),g=cv.getContext('2d'),rig=$('#rig');
+const hero=$('#hero'),cv=$('#yard'),g=cv.getContext('2d'),rig=$('#rig'),spc=$('#spray'),sg=spc.getContext('2d');
+let parts=[],sraf=null,walkT=null;
+function emit(){if(RM)return;const sc=W<700?.72:1,fx_=Math.cos(ang),fy=Math.sin(ang),rx=-fy,ry=fx_,sum=season==='summer';
+ const off=sum?42*sc:(62*sc),bx=mx+rx*off+fx_*(sum?-6:10)*sc,by=my+ry*off+fy*(sum?-6:10)*sc;
+ for(let i=0;i<(sum?5:4);i++){const sp=(sum?1.6:2.4)+Math.random()*2,j=(Math.random()-.5)*1.1;
+  parts.push({x:bx,y:by,vx:rx*sp+fx_*j*sp*.6+(Math.random()-.5)*.6,vy:ry*sp+fy*j*sp*.6+(Math.random()-.5)*.6,z:0,vz:(sum?1.2:2.2)+Math.random()*1.6,life:1,dec:.016+Math.random()*.02,r:sum?1.8+Math.random()*1.8:1.8+Math.random()*3,c:sum?['#D6F28A','#B5E06A','#EAF7B0','#9CCB55'][Math.random()*4|0]:(Math.random()>.3?'#FFFFFF':'#DCEBF7'),rot:Math.random()*6}) }
+ if(parts.length>500)parts.splice(0,parts.length-500);if(!sraf)sraf=requestAnimationFrame(spray)}
+function spray(){sraf=null;sg.setTransform(D,0,0,D,0,0);sg.clearRect(0,0,W,H);
+ for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vx*=.96;p.vy*=.96;p.z+=p.vz;p.vz-=.12;if(p.z<0){p.z=0;p.vz=0;p.vx*=.6;p.vy*=.6}p.life-=p.dec;
+  sg.globalAlpha=Math.max(0,p.life)*(p.z>0?1:.7);sg.fillStyle=p.c;const yy=p.y-p.z*.9;
+  if(season==='summer'){sg.save();sg.translate(p.x,yy);sg.rotate(p.rot+=.2);sg.fillRect(-p.r*1.6,-p.r*.45,p.r*3.2,p.r*.9);sg.restore()}else{sg.beginPath();sg.arc(p.x,yy,p.r,0,6.283);sg.fill()}}
+ sg.globalAlpha=1;parts=parts.filter(p=>p.life>0);if(parts.length)sraf=requestAnimationFrame(spray);else sg.clearRect(0,0,W,H)}
+function walking(){rig.classList.add('walk');clearTimeout(walkT);walkT=setTimeout(()=>rig.classList.remove('walk'),180)}
 let season='summer',W=0,H=0,D=1,topC,underC,maskC,revC,mg,cells,total=1,pct=0;
 let mx=-200,my=-200,ang=0,tx=null,ty=null,lastS=null,raf=null,userOn=false,auto=null;
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
@@ -928,7 +960,7 @@ function buildWinter(){
 function build(){
  if(!hero.clientWidth||!hero.clientHeight)return;
  D=Math.min(2,devicePixelRatio||1);W=hero.clientWidth;H=hero.clientHeight;
- cv.width=W*D;cv.height=H*D;
+ cv.width=W*D;cv.height=H*D;spc.width=W*D;spc.height=H*D;parts=[];
  topC=mk(W*D,H*D);underC=mk(W*D,H*D);maskC=mk(W*D,H*D);revC=mk(W*D,H*D);mg=maskC.getContext('2d');mg.setTransform(D,0,0,D,0,0);
  season==='summer'?buildSummer():buildWinter();
  cells=new Set();total=Math.ceil(W/30)*Math.ceil(H/30);lastS=null;setPct(0);render();
@@ -959,7 +991,7 @@ function loop(){
  if(autoOn&&!fx&&tx===null&&queue.length){const n=queue.shift();tx=n[0];ty=n[1]}
  if(tx!==null&&!fx){const dx=tx-mx,dy=ty-my,d=Math.hypot(dx,dy);
   if(d>3){const max=autoOn?(season==='summer'?3.2:2.8):(season==='summer'?2.8:2.4);const sp=Math.min(max,0.5+d*0.04);mx+=dx/d*sp;my+=dy/d*sp;
-   const ta=Math.atan2(dy,dx);let da=((ta-ang+Math.PI*3)%(Math.PI*2))-Math.PI;ang+=da*(autoOn?0.12:0.09);moving=true;stamp(mx,my);render();place()}
+   const ta=Math.atan2(dy,dx);let da=((ta-ang+Math.PI*3)%(Math.PI*2))-Math.PI;ang+=da*(autoOn?0.12:0.09);moving=true;stamp(mx,my);render();place();emit();walking()}
   else if(autoOn){tx=null;if(!queue.length)planFrom();moving=true}}
  if(pct>=97&&!fx)finish();
  if((moving||autoOn)&&visible)raf=requestAnimationFrame(loop);
