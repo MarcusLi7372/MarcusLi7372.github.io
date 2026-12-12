@@ -529,6 +529,13 @@ html.lock,html.lock body{overflow:hidden}
 .wash-end .hero-foot{position:relative;padding-bottom:max(18px,env(safe-area-inset-bottom,0px))}
 @media(max-width:899px){.wash-hint{bottom:calc(150px + env(safe-area-inset-bottom,0px))}.wash-end .hero-in{padding-bottom:110px}.wash-end .hero-foot{display:none}}
 
+/* contact: icon tiles + hoverable quote answers */
+.cc .ic{grid-template-columns:1fr!important;grid-template-rows:1fr!important}
+#lfQ .lf-o{position:relative;padding-right:44px;transition:border-color .2s,background-color .2s,transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
+#lfQ .lf-o::after{content:"";position:absolute;right:16px;top:50%;width:9px;height:9px;border-right:2.5px solid var(--blue);border-top:2.5px solid var(--blue);transform:translate(-6px,-50%) rotate(45deg);opacity:0;transition:opacity .2s,transform .2s}
+@media(hover:hover){#lfQ .lf-o:hover{background:#EAF1FF;border-color:var(--blue);transform:translateX(4px);box-shadow:0 8px 22px rgba(47,123,255,.16)}#lfQ .lf-o:hover::after{opacity:1;transform:translate(0,-50%) rotate(45deg)}}
+#lfQ .lf-o:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
 </style>
 </head>
 <body>
@@ -684,7 +691,7 @@ html.lock,html.lock body{overflow:hidden}
 <section class="sec" id="quote" style="padding-top:20px">
  <div class="wrap">
   <p class="kick rv"><i></i>Book your detail</p>
-  <h2 class="h h2 rv">Get your quote in four taps.</h2>
+  <h2 class="h h2 rv">Get your quote in a few taps.</h2>
   <div class="qgrid" id="visit">
    <div id="lfQ"></div>
    <div>
