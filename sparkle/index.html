@@ -417,7 +417,7 @@ html.lock,html.lock body{overflow:hidden}
 .baw.sw{opacity:.3}
 .baw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .ba-b{position:absolute;inset:0}
-.ba-tag{position:absolute;top:16px;z-index:2;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font-weight:800;font-size:13px}
+.ba-tag{position:absolute;top:16px;z-index:2;transition:opacity .2s;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font-weight:800;font-size:13px}
 .ba-tag.l{left:16px}.ba-tag.r{right:16px;background:var(--blue)}
 .ba-h{position:absolute;top:0;bottom:0;z-index:3;width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 14px rgba(0,0,0,.35)}
 .ba-h span{position:absolute;top:50%;left:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:#fff;color:#0E1116;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.35)}
@@ -985,7 +985,8 @@ const gc=null,gAuto=null,gIdle=0;
 /* ---------- before / after (real jobs) ---------- */
 (function(){const w=$('#baw'),b=$('#baB'),h=$('#baH');let v=.5,t=.5,user=false,drag=false;
  const BA={ext:['img/car-dirty.webp','img/car-clean.webp'],seat:['img/sa-seat-before.webp','img/sa-seat-after.webp'],floor:['img/sa-floor-before.webp','img/sa-floor-after.webp']};
- function set(x){v=x;b.style.clipPath=`inset(0 ${100-x*100}% 0 0)`;h.style.left=x*100+'%';h.setAttribute('aria-valuenow',Math.round(x*100))}
+ const tl=w.querySelector('.ba-tag.l'),tr=w.querySelector('.ba-tag.r');
+ function set(x){v=x;b.style.clipPath=`inset(0 ${100-x*100}% 0 0)`;h.style.left=x*100+'%';h.setAttribute('aria-valuenow',Math.round(x*100));tl.style.opacity=x<.12?0:1;tr.style.opacity=x>.88?0:1}
  const mv=e=>{const r=w.getBoundingClientRect();t=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));user=true};
  w.addEventListener('pointerdown',e=>{drag=true;w.setPointerCapture(e.pointerId);mv(e)});w.addEventListener('pointermove',e=>{if(drag||e.pointerType==='mouse')mv(e)});w.addEventListener('pointerup',()=>drag=false);
  h.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')t=Math.max(0,t-.05),user=true;if(e.key==='ArrowRight')t=Math.min(1,t+.05),user=true});
