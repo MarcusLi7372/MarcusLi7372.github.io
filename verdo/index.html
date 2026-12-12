@@ -561,7 +561,7 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
   <canvas id="yard" role="img" aria-label="An overgrown lawn you can mow by moving your cursor across it"></canvas>
   <div class="scrim"></div>
   <canvas class="spray" id="spray" aria-hidden="true"></canvas>
-  <svg class="rig" id="rig" width="150" height="150" viewBox="0 0 150 150" aria-hidden="true">
+  <svg class="rig" id="rig" width="250" height="250" viewBox="-50 -50 250 250" aria-hidden="true">
    <g id="rigS" transform="rotate(180 75 75)">
     <g class="wk" transform="translate(75 10) scale(1.3) translate(-75 -10)"><g class="ft"><ellipse class="f1" cx="66" cy="-31" rx="5.5" ry="8.5" fill="#3B2F25"/><ellipse class="f2" cx="84" cy="-31" rx="5.5" ry="8.5" fill="#3B2F25"/></g>
      <g class="bod"><path d="M60 -14 L60 8 M90 -14 L90 8" stroke="#D9A97C" stroke-width="6" stroke-linecap="round"/><path d="M60 -14 L60 -4 M90 -14 L90 -4" stroke="#2F6B3A" stroke-width="8" stroke-linecap="round"/>
@@ -1010,7 +1010,7 @@ function stamp(x,y){
  lastS={x,y};const np=Math.min(100,Math.round(cells.size/total*100));if(np!==pct)setPct(np);
 }
 function setPct(p){pct=p;const s=season==='summer';$('#meterT').textContent=p?(s?'Lawn mowed ':'Driveway cleared ')+p+'%':(s?(FINE?'Move your cursor to mow':'Drag across to mow'):(FINE?'Move your cursor to plow':'Drag across to plow'));$('#meterB').style.width=p+'%';$('#donecard').classList.toggle('on',p>=40&&userOn)}
-function place(){const sc=W<700?.72:1;rig.style.transform=`translate(${mx-75}px,${my-75}px) rotate(${ang+Math.PI/2}rad) scale(${sc})`}
+function place(){const sc=W<700?.72:1;rig.style.transform=`translate(${mx-125}px,${my-125}px) rotate(${ang+Math.PI/2}rad) scale(${sc})`}
 let angV=0,queue=[],autoOn=false,idleT=null,fx=false,visible=true;
 function rows(){const st=deck()*.78,r=[];for(let y=st*.45;y<H+st*.4;y+=st)r.push(y);return r}
 function firstRow(){const R=rows();return R.find(y=>y>100)||R[0]}
