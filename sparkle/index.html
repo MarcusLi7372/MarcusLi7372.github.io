@@ -392,7 +392,37 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ba-line span{position:absolute;top:58%;left:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:#fff;color:#0E1116;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 .ba-line em{position:absolute;top:calc(58% + 40px);font-style:normal;font-weight:800;font-size:13px;white-space:nowrap;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff}
 .ba-line .tl{right:14px}.ba-line .tr{left:14px;background:var(--blue)}
-.hero::after{z-index:3;pointer-events:none}
+.hero::after{z-index:1;pointer-events:none}
+
+/* ===== v4: rinse intro, real before/after ===== */
+html.lock,html.lock body{overflow:hidden}
+.intro{position:fixed;inset:0;z-index:300;background:#07090C;color:#fff;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.intro-ph{position:absolute;inset:0;transform:scale(1.08)}.intro-ph img{width:100%;height:100%;object-fit:cover}
+.intro::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,9,12,.85),rgba(7,9,12,.25) 55%,rgba(7,9,12,.5))}
+#introDrops{position:fixed;inset:0;z-index:302;pointer-events:none}
+.intro-in{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 24px calc(60px + env(safe-area-inset-bottom,0px));text-align:center}
+.intro-logo{width:108px;height:108px;border-radius:50%;box-shadow:0 10px 40px rgba(0,0,0,.5);animation:popIn .9s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes popIn{from{opacity:0;transform:scale(.6)}}
+.intro-t{font-family:Archivo;font-stretch:112%;font-weight:900;font-size:clamp(28px,5vw,54px);line-height:1.02;letter-spacing:-.02em;margin:22px 0 26px;max-width:14ch}
+.intro-hint{display:flex;flex-direction:column;align-items:center;gap:10px;font-weight:800}
+.intro-hint .arr{width:52px;height:52px;border-radius:50%;border:2px solid rgba(255,255,255,.6);display:grid;place-items:center;animation:bob 1.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.intro-skip{position:absolute;top:calc(18px + env(safe-area-inset-top,0px));right:18px;padding:9px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.3);color:#fff;font-weight:700}
+.squeegee{position:absolute;left:0;right:0;bottom:-6px;z-index:3;height:12px;background:linear-gradient(#fff,#BFD8FF);box-shadow:0 0 24px rgba(160,200,255,.9),0 -10px 30px rgba(255,255,255,.4);border-radius:6px}
+.lgimg{width:44px;height:44px;border-radius:50%;flex:none}
+.ba-wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:44px;align-items:center}
+.baw{position:relative;aspect-ratio:1/1;border-radius:28px;overflow:hidden;background:#1d2430;touch-action:pan-y;cursor:ew-resize;box-shadow:0 30px 60px rgba(14,17,22,.18);transition:opacity .25s}
+.baw.sw{opacity:.3}
+.baw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba-b{position:absolute;inset:0}
+.ba-tag{position:absolute;top:16px;z-index:2;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font-weight:800;font-size:13px}
+.ba-tag.l{left:16px}.ba-tag.r{right:16px;background:var(--blue)}
+.ba-h{position:absolute;top:0;bottom:0;z-index:3;width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 14px rgba(0,0,0,.35)}
+.ba-h span{position:absolute;top:50%;left:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:#fff;color:#0E1116;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.ba-tabs{background:#E6ECF5;border-color:var(--line)}.ba-tabs button{color:var(--mut)}.ba-tabs button.on{color:#fff}.ba-tabs i{background:var(--ink)}
+.sizes button img{width:100%;max-width:120px;height:46px;object-fit:contain;transition:transform .35s cubic-bezier(.2,.9,.3,1.3)}
+.sizes button.on img{transform:scale(1.1)}
+@media(max-width:899px){.ba-wrap{grid-template-columns:1fr;gap:24px}}
 /* dock */
 .dock{display:none}
 @media(max-width:980px){
@@ -433,9 +463,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 </head>
 <body>
+<div class="intro" id="intro" aria-label="Welcome">
+ <div class="intro-ph"><img src="img/foam-bmw.webp" alt="" fetchpriority="high"></div>
+ <canvas id="introDrops" aria-hidden="true"></canvas>
+ <div class="intro-in"><img src="img/logo.png" alt="Sparkle Armor Auto Detailing" class="intro-logo"><p class="intro-t">Your car, foamed up and waiting.</p><div class="intro-hint"><span class="arr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span>Swipe up to rinse</div><button type="button" class="intro-skip" id="introSkip">Skip</button></div>
+ <div class="squeegee" id="sq"></div>
+</div>
 <header class="top" id="top">
  <div class="wrap">
-  <a class="logo" href="#home" aria-label="Sparkle Armor Auto Detailing home"><svg viewBox="0 0 40 44" aria-hidden="true"><path d="M20 2 37 8v13c0 10.5-7 18.5-17 21C10 39.5 3 31.5 3 21V8Z" fill="#2F7BFF"/><path d="M20 2 37 8v13c0 10.5-7 18.5-17 21Z" fill="#1B5FE0"/><path d="M20 12l2.6 6.4L29 21l-6.4 2.6L20 30l-2.6-6.4L11 21l6.4-2.6Z" fill="#FFC233"/></svg><span><b>SPARKLE ARMOR</b><small>Auto Detailing</small></span></a>
+  <a class="logo" href="#home" aria-label="Sparkle Armor Auto Detailing home"><img src="img/logo.png" alt="" width="44" height="44" class="lgimg"><span><b>SPARKLE ARMOR</b><small>Auto Detailing</small></span></a>
   <nav class="nav" aria-label="Main"><a href="#services">Services</a><a href="#ceramic">Ceramic</a><a href="#pricing">Pricing</a><a href="#reviews">Reviews</a><a href="#visit">Visit</a></nav>
   <a class="btn" href="#quote">Get a quote</a>
  </div>
@@ -443,12 +479,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <main id="home">
 <section class="hero" id="hero">
- <div class="hero-ph"><img src="https://images.unsplash.com/photo-1753030148276-75f09f40e6d9?auto=format&fit=crop&w=2400&q=80" alt="Freshly detailed black SUV under studio lights" fetchpriority="high"></div>
- <div class="ba-dirty" id="baDirty" aria-hidden="true"></div>
- <div class="ba-line" id="baLine" role="slider" aria-label="Drag to detail the car" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></span><em class="tl">Before</em><em class="tr">After Sparkle Armor</em></div>
- <canvas class="suds" id="suds" aria-hidden="true"></canvas>
+ <div class="hero-ph"><img src="img/hero.webp" alt="Freshly detailed black SUV under studio lights" fetchpriority="high"></div>
  <div class="glare" id="glare" aria-hidden="true"></div>
- <div class="wipe-ui"><b>Drag the line across the car</b></div>
  <div class="wrap hero-in">
   <a class="rating" href="https://www.google.com/maps/search/?api=1&query=Sparkle%20Armor%20Auto%20Detailing&query_place_id=ChIJ3wNtRxPW1IkRA8Bx2_mK8fs" target="_blank" rel="noopener"><span class="g"><svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.7-2 5-4.4 6.6v5.5h7.1c4.1-3.8 6.5-9.4 6.5-16.1z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.4l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.2c-.4-1.3-.7-2.7-.7-4.2s.3-2.9.7-4.2v-5.7H4.5C3 17.1 2 20.4 2 24s1 6.9 2.5 9.9z"/><path fill="#EA4335" d="M24 10.8c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.5 2 8.1 7 4.5 14.1l7.3 5.7c1.7-5.2 6.5-9 12.2-9z"/></svg></span><span class="stars">★★★★★</span> 4.9 from 248 Google reviews</a>
   <h1 class="h" id="heroH">Obsessive care for exceptional cars.</h1>
@@ -465,19 +497,37 @@ button{font:inherit;color:inherit;cursor:pointer}
  <div class="hs-pin">
   <div class="wrap hs-head"><div><p class="kick"><i></i>What we do</p><h2 class="h h2">Everything, done indoors.</h2></div><p class="lede">No mobile vans. Our steamers, extractors and polishers stay in the shop, so every car gets the full treatment out of the salt and wind.</p></div>
   <div class="hs-track" id="hsTrack">
-   <a class="hc" href="#pricing" data-pk="exterior"><img src="https://images.unsplash.com/photo-1633014041037-f5446fb4ce99?auto=format&fit=crop&w=1000&q=80" alt="" loading="lazy"><div class="hc-t"><span class="hc-n">01</span><h3>Exterior hand wash</h3><p>3-step pre-rinse, hand wash, wheels and tires, air dried. About 40 minutes.</p><span class="hc-p" data-from="exterior"></span></div></a>
-   <a class="hc" href="#pricing" data-pk="interior"><img src="https://images.unsplash.com/photo-1771491237218-cbd4a707497e?auto=format&fit=crop&w=1000&q=80" alt="" loading="lazy"><div class="hc-t"><span class="hc-n">02</span><h3>Interior detailing</h3><p>Vacuum, steam-cleaned wheel, vents and switches, stains out, mats cleaned. About 3 hours.</p><span class="hc-p" data-from="interior"></span></div></a>
-   <a class="hc" href="#pricing"><img src="https://images.unsplash.com/photo-1780558852670-3f49298ecc1f?auto=format&fit=crop&w=1000&q=80" alt="" loading="lazy"><div class="hc-t"><span class="hc-n">03</span><h3>Paint polish and wax</h3><p>Single-stage machine polish and cleaner wax as part of the all-in-one package.</p><span class="hc-p">All-in-one $400 to $560</span></div></a>
-   <a class="hc" href="#pricing" data-pk="ceramic"><img src="https://images.unsplash.com/photo-1665434009255-92af2b6b44f9?auto=format&fit=crop&w=1000&q=80" alt="" loading="lazy"><div class="hc-t"><span class="hc-n">04</span><h3>Ceramic coating</h3><p>FEYNLAB coating that beads water and keeps salt off for roughly 3 to 5 years.</p><span class="hc-p">1 year from $720</span></div></a>
-   <a class="hc" href="#pricing"><img src="https://images.unsplash.com/photo-1708805282683-50a060eba80f?auto=format&fit=crop&w=1000&q=80" alt="" loading="lazy"><div class="hc-t"><span class="hc-n">05</span><h3>Wheels and tires</h3><p>Rims cleaned and dressed, tire changes with no-scratch equipment, balancing and storage.</p><span class="hc-p">Quote on request</span></div></a>
-   <a class="hc" href="#pricing"><img src="https://images.unsplash.com/photo-1694678505383-676d78ea3b96?auto=format&fit=crop&w=1000&q=80" alt="" loading="lazy"><div class="hc-t"><span class="hc-n">06</span><h3>Steam cleaning</h3><p>Carpets, mats and seats steamed and extracted. Salt stains and pet hair come out.</p><span class="hc-p">From $40</span></div></a>
+   <a class="hc" href="#pricing" data-pk="exterior"><img src="img/foam-merc.webp" alt="" loading="lazy"><div class="hc-t"><span class="hc-n">01</span><h3>Exterior hand wash</h3><p>3-step pre-rinse, hand wash, wheels and tires, air dried. About 40 minutes.</p><span class="hc-p" data-from="exterior"></span></div></a>
+   <a class="hc" href="#pricing" data-pk="interior"><img src="img/sa-steam-seat.webp" alt="" loading="lazy"><div class="hc-t"><span class="hc-n">02</span><h3>Interior detailing</h3><p>Vacuum, steam-cleaned wheel, vents and switches, stains out, mats cleaned. About 3 hours.</p><span class="hc-p" data-from="interior"></span></div></a>
+   <a class="hc" href="#pricing"><img src="img/sa-headlight-polish.webp" alt="" loading="lazy"><div class="hc-t"><span class="hc-n">03</span><h3>Paint polish and wax</h3><p>Single-stage machine polish and cleaner wax as part of the all-in-one package.</p><span class="hc-p">All-in-one $400 to $560</span></div></a>
+   <a class="hc" href="#pricing" data-pk="ceramic"><img src="img/sa-ceramic.webp" alt="" loading="lazy"><div class="hc-t"><span class="hc-n">04</span><h3>Ceramic coating</h3><p>FEYNLAB coating that beads water and keeps salt off for roughly 3 to 5 years.</p><span class="hc-p">1 year from $720</span></div></a>
+   <a class="hc" href="#pricing"><img src="img/sa-tire.webp" alt="" loading="lazy"><div class="hc-t"><span class="hc-n">05</span><h3>Wheels and tires</h3><p>Rims cleaned and dressed, tire changes with no-scratch equipment, balancing and storage.</p><span class="hc-p">Quote on request</span></div></a>
+   <a class="hc" href="#pricing"><img src="img/sa-steam-vents.webp" alt="" loading="lazy"><div class="hc-t"><span class="hc-n">06</span><h3>Steam cleaning</h3><p>Carpets, mats and seats steamed and extracted. Salt stains and pet hair come out.</p><span class="hc-p">From $40</span></div></a>
+   <a class="hc" href="#quote"><img src="img/sa-tint.webp" alt="" loading="lazy"><div class="hc-t"><span class="hc-n">07</span><h3>Window tinting</h3><p>Cooler cabin, less glare and UV, and a clean look. Film options for your car on request.</p><span class="hc-p">Quote on request</span></div></a>
   </div>
   <div class="wrap"><div class="hs-bar"><i id="hsBar"></i></div></div>
  </div>
 </section>
 
+<section class="sec" id="results">
+ <div class="wrap ba-wrap">
+  <div>
+   <p class="kick rv"><i></i>Real jobs from our shop</p>
+   <h2 class="h h2">Drag to see the difference.</h2>
+   <p class="lede rv">No filters, no stock photos. These are customer cars from our bay in Richmond Hill, before and after.</p>
+   <div class="tgl ba-tabs rv" role="tablist" aria-label="Choose a job"><button role="tab" class="on" data-b="seat" aria-selected="true">Pet hair, seats</button><button role="tab" data-b="floor" aria-selected="false">Floor and mats</button><i></i></div>
+  </div>
+  <div class="baw rv" id="baw">
+   <img class="ba-a" id="baA" src="img/sa-seat-after.webp" alt="Seat after detailing">
+   <div class="ba-b" id="baB"><img id="baBi" src="img/sa-seat-before.webp" alt="Seat before detailing, covered in pet hair"></div>
+   <span class="ba-tag l">Before</span><span class="ba-tag r">After</span>
+   <div class="ba-h" id="baH" role="slider" tabindex="0" aria-label="Before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
+  </div>
+ </div>
+</section>
+
 <section class="cer" id="ceramic">
- <div class="cer-ph"><img id="cerA" src="https://images.unsplash.com/photo-1780586585338-c56fe47b49f4?auto=format&fit=crop&w=2000&q=80" alt="Water beading on a ceramic coated hood"><img id="cerB" src="https://images.unsplash.com/photo-1637037204397-9595cc7223a7?auto=format&fit=crop&w=2000&q=80" alt="Car on a rain soaked street" class="off"></div>
+ <div class="cer-ph"><img id="cerA" src="img/beads.webp" alt="Water beading on a ceramic coated hood"><img id="cerB" src="img/rain-road.webp" alt="Car on a rain soaked street" class="off"></div>
  <div class="wrap cer-in">
   <span class="badge rv">FEYNLAB certified installer</span>
   <h2 class="h h2 rv">Rain, salt and slush roll right off.</h2>
@@ -518,14 +568,15 @@ button{font:inherit;color:inherit;cursor:pointer}
   <h2 class="h h2 rv">Every car gets the slow treatment.</h2>
   <p class="lede rv">Grab the wall and throw it.</p>
   <div class="gal" id="gal">
-   <figure><img src="https://images.unsplash.com/photo-1633014041037-f5446fb4ce99?auto=format&fit=crop&w=900&q=80" alt="Car covered in foam during a hand wash" draggable="false"></figure>
-   <figure><img src="https://images.unsplash.com/photo-1780558852670-3f49298ecc1f?auto=format&fit=crop&w=900&q=80" alt="Polishing a hood with an orbital buffer" draggable="false"></figure>
-   <figure><img src="https://wsrv.nl/?url=sparklearmor.com/wp-content/uploads/2016/10/12509096_1202152273132326_4821330344236865368_n.jpg&w=1200&output=webp" alt="Sparkle Armor shop in Richmond Hill" draggable="false"></figure>
-   <figure><img src="https://images.unsplash.com/photo-1708805282683-50a060eba80f?auto=format&fit=crop&w=900&q=80" alt="Scrubbing a tire with a brush" draggable="false"></figure>
-   <figure><img src="https://images.unsplash.com/photo-1771491237218-cbd4a707497e?auto=format&fit=crop&w=900&q=80" alt="Detailing a dashboard" draggable="false"></figure>
-   <figure><img src="https://wsrv.nl/?url=sparklearmor.com/wp-content/uploads/2017/01/image_10.jpg&w=1200&output=webp" alt="Car detailed at Sparkle Armor" draggable="false"></figure>
-   <figure><img src="https://images.unsplash.com/photo-1632823469850-2f77dd9c7f93?auto=format&fit=crop&w=900&q=80" alt="Waxing the hood of a car" draggable="false"></figure>
-   <figure><img src="https://images.unsplash.com/photo-1761312834150-4beefff097a7?auto=format&fit=crop&w=900&q=80" alt="Black car in soap suds" draggable="false"></figure>
+   <figure><img src="img/sa-headlight-polish.webp" alt="Polishing a headlight at Sparkle Armor" draggable="false" loading="lazy"></figure>
+   <figure><img src="img/sa-steam-seat.webp" alt="Steam cleaning a seat" draggable="false" loading="lazy"></figure>
+   <figure><img src="img/foam-bmw.webp" alt="Foam wash in the bay" draggable="false" loading="lazy"></figure>
+   <figure><img src="img/sa-ceramic.webp" alt="Applying ceramic coating" draggable="false" loading="lazy"></figure>
+   <figure><img src="img/polish.webp" alt="Machine polishing a hood" draggable="false" loading="lazy"></figure>
+   <figure><img src="img/sa-tint.webp" alt="Window tint" draggable="false" loading="lazy"></figure>
+   <figure><img src="img/sa-tire-storage.webp" alt="Tire storage at the shop" draggable="false" loading="lazy"></figure>
+   <figure><img src="img/handwash.webp" alt="Hand wash with a mitt" draggable="false" loading="lazy"></figure>
+   <figure><img src="img/sa-wipe.webp" alt="Microfiber finish" draggable="false" loading="lazy"></figure>
   </div>
  </div>
 </section>
@@ -537,11 +588,11 @@ button{font:inherit;color:inherit;cursor:pointer}
    <h2 class="h h2 rv">Ask anyone who's met Raymond.</h2>
    <div class="gscore rv"><span class="num" id="gNum">4.9</span><div><div class="stars" style="font-size:24px">★★★★★</div><b>248 Google reviews</b></div></div>
    <div class="avs rv" aria-label="Some of our Google reviewers">
-    <img src="https://lh3.googleusercontent.com/a-/ALV-UjVXYVFUO1K7jDNdaHehWyn-d3rVksDmH00r3CdftAQjW_rpEI0=w80-h80-c-rp-mo-ba2-br100" alt="Ala Al Giashi" title="Ala Al Giashi">
-    <img src="https://lh3.googleusercontent.com/a-/ALV-UjXsqX_84YfIvIXhl3Dstu-8XQneUEPw1SToAQ35bFRXKRWa4yER=w80-h80-c-rp-mo-br100" alt="Slava Litskevich" title="Slava Litskevich">
-    <img src="https://lh3.googleusercontent.com/a-/ALV-UjVi6ccY7P9qnbHh4HDWNyC3kmHmqs9-cp_k0eKeJBwH9Anbk5mu=w80-h80-c-rp-mo-ba4-br100" alt="Raquel A" title="Raquel A">
-    <img src="https://lh3.googleusercontent.com/a/ACg8ocLDOSqlaEnKwMlvcv-nT9iBk9dUwHeiEtnglbZsmWNOQLiPow=w80-h80-c-rp-mo-br100" alt="Simon Lee" title="Simon Lee">
-    <img src="https://lh3.googleusercontent.com/a/ACg8ocLSjfWNZkH3LOCd1mzQI_2L0D8pJby-IcVpET4SR0yeoUzGgg=w80-h80-c-rp-mo-br100" alt="Marco Pang" title="Marco Pang">
+    <img referrerpolicy="no-referrer" src="https://lh3.googleusercontent.com/a-/ALV-UjVXYVFUO1K7jDNdaHehWyn-d3rVksDmH00r3CdftAQjW_rpEI0=w80-h80-c-rp-mo-ba2-br100" alt="Ala Al Giashi" title="Ala Al Giashi">
+    <img referrerpolicy="no-referrer" src="https://lh3.googleusercontent.com/a-/ALV-UjXsqX_84YfIvIXhl3Dstu-8XQneUEPw1SToAQ35bFRXKRWa4yER=w80-h80-c-rp-mo-br100" alt="Slava Litskevich" title="Slava Litskevich">
+    <img referrerpolicy="no-referrer" src="https://lh3.googleusercontent.com/a-/ALV-UjVi6ccY7P9qnbHh4HDWNyC3kmHmqs9-cp_k0eKeJBwH9Anbk5mu=w80-h80-c-rp-mo-ba4-br100" alt="Raquel A" title="Raquel A">
+    <img referrerpolicy="no-referrer" src="https://lh3.googleusercontent.com/a/ACg8ocLDOSqlaEnKwMlvcv-nT9iBk9dUwHeiEtnglbZsmWNOQLiPow=w80-h80-c-rp-mo-br100" alt="Simon Lee" title="Simon Lee">
+    <img referrerpolicy="no-referrer" src="https://lh3.googleusercontent.com/a/ACg8ocLSjfWNZkH3LOCd1mzQI_2L0D8pJby-IcVpET4SR0yeoUzGgg=w80-h80-c-rp-mo-br100" alt="Marco Pang" title="Marco Pang">
    </div>
    <p class="rv" style="margin-top:22px"><a class="more" href="https://www.google.com/maps/search/?api=1&query=Sparkle%20Armor%20Auto%20Detailing&query_place_id=ChIJ3wNtRxPW1IkRA8Bx2_mK8fs" target="_blank" rel="noopener">Read them all on Google <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
   </div>
@@ -836,27 +887,44 @@ const h1=$('#heroH');if(!RM)h1.innerHTML=h1.textContent.split(' ').map((w,i)=>`<
 
 const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}}),{threshold:.25});
 
-/* ---------- hero: drag to detail (before / after on the same photo) ---------- */
-const baD=$('#baDirty'),baL=$('#baLine'),sc=$('#suds'),sx=sc.getContext('2d'),hp=$('.hero-ph img');
-baD.style.backgroundImage=`url("${hp.getAttribute('src')}")`;
-let baP=.72,baT=.72,baUser=false,bub=[],sRaf=0,GW=0,GH=0;
-function baSet(p){baP=p;const x=(p*100).toFixed(2)+'%';baD.style.clipPath=`inset(0 calc(100% - ${x}) 0 0)`;baL.style.left=x;baL.setAttribute('aria-valuenow',Math.round(p*100))}
-function sz(){const r=hero.getBoundingClientRect();GW=r.width;GH=r.height;sc.width=GW;sc.height=GH}sz();addEventListener('resize',sz);
-function foam(x){if(RM)return;for(let i=0;i<3;i++)bub.push({x:x+(Math.random()-.5)*16,y:GH*(.3+Math.random()*.55),r:2+Math.random()*6,vy:-.3-Math.random()*.6,vx:(Math.random()-.5)*.8,l:1});if(!sRaf)sRaf=requestAnimationFrame(suds)}
-function suds(){sRaf=0;sx.clearRect(0,0,GW,GH);bub.forEach(b=>{b.x+=b.vx;b.y+=b.vy;b.l-=.015;sx.globalAlpha=Math.max(0,b.l);sx.strokeStyle='rgba(255,255,255,.9)';sx.lineWidth=1.2;sx.beginPath();sx.arc(b.x,b.y,b.r,0,7);sx.stroke();sx.fillStyle='rgba(255,255,255,.16)';sx.fill()});sx.globalAlpha=1;bub=bub.filter(b=>b.l>0);if(bub.length)sRaf=requestAnimationFrame(suds)}
-let baDrag=false;
-const baMove=e=>{const r=hero.getBoundingClientRect();baT=Math.min(.98,Math.max(.02,(e.clientX-r.left)/r.width));baUser=true;foam(e.clientX-r.left)};
-baL.addEventListener('pointerdown',e=>{baDrag=true;baL.setPointerCapture(e.pointerId);baMove(e)});
-baL.addEventListener('pointermove',e=>{if(baDrag)baMove(e)});
-baL.addEventListener('pointerup',()=>baDrag=false);
-hero.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!e.target.closest('a,button,.hero-in a')){baMove(e)}});
-baL.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){baT=Math.max(.02,baT-.05);baUser=true}if(e.key==='ArrowRight'){baT=Math.min(.98,baT+.05);baUser=true}});
-(function baLoop(t){if(!baUser&&!RM)baT=.6+Math.sin(t/1600)*.22;const prev=baP;baSet(baP+(baT-baP)*.12);if(!baUser&&Math.abs(baP-prev)>.002&&Math.random()<.5)foam(baP*GW);requestAnimationFrame(baLoop)})(0);
 const gc=null,gAuto=null,gIdle=0;
+
+/* ---------- intro: swipe up to rinse the foam off ---------- */
+(function(){const it=$('#intro');if(!it)return;let p=0,tp=0,done=false,drag=null;const sq=$('#sq'),ph=$('.intro-ph');
+ if(RM||sessionStorage.getItem('rinsed')){it.remove();return}
+ document.documentElement.classList.add('lock');
+ const dc=$('#introDrops'),dx=dc.getContext('2d');let drops=[];function dsz(){dc.width=innerWidth;dc.height=innerHeight}dsz();addEventListener('resize',dsz);
+ function set(v){p=v;const y=(1-p)*100;it.style.clipPath=`inset(0 0 ${p*100}% 0)`;sq.style.bottom=`calc(${p*100}% - 6px)`;ph.style.transform=`scale(${1.08-p*.06})`;$('.intro-in').style.opacity=1-p*2.2}
+ function loop(){p+=(tp-p)*.14;set(p);
+  if(Math.abs(tp-p)>.001){const y=innerHeight*(1-p);for(let i=0;i<4;i++)drops.push({x:Math.random()*innerWidth,y:y+4,vy:1+Math.random()*3,r:1+Math.random()*2.5,l:1})}
+  dx.clearRect(0,0,dc.width,dc.height);drops.forEach(d=>{d.y+=d.vy;d.vy+=.25;d.l-=.02;dx.globalAlpha=Math.max(0,d.l);dx.fillStyle='rgba(220,240,255,.9)';dx.beginPath();dx.arc(d.x,d.y,d.r,0,7);dx.fill()});drops=drops.filter(d=>d.l>0&&d.y<innerHeight);
+  if(tp>=1&&p>.995){finish();return}requestAnimationFrame(loop)}
+ function finish(){if(done)return;done=true;it.remove();document.documentElement.classList.remove('lock');try{sessionStorage.setItem('rinsed',1)}catch(e){}}
+ function release(){tp=p>.22?1:0}
+ it.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag={y:e.clientY,p:tp};it.setPointerCapture(e.pointerId)});
+ it.addEventListener('pointermove',e=>{if(!drag)return;tp=Math.min(1,Math.max(0,drag.p+(drag.y-e.clientY)/(innerHeight*.7)))});
+ it.addEventListener('pointerup',()=>{drag=null;release()});it.addEventListener('pointercancel',()=>{drag=null;release()});
+ let wt;addEventListener('wheel',e=>{if(done)return;e.preventDefault();tp=Math.min(1,Math.max(0,tp+e.deltaY/900));clearTimeout(wt);wt=setTimeout(release,160)},{passive:false});
+ addEventListener('keydown',e=>{if(!done&&['ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();tp=1}});
+ $('#introSkip').addEventListener('click',()=>tp=1);
+ setTimeout(()=>{if(!done&&!drag&&tp===0){tp=.12;setTimeout(()=>{if(!drag&&tp<.2)tp=0},700)}},2600);
+ requestAnimationFrame(loop)})();
+
+/* ---------- before / after (real jobs) ---------- */
+(function(){const w=$('#baw'),b=$('#baB'),h=$('#baH');let v=.5,t=.5,user=false,drag=false;
+ const BA={seat:['img/sa-seat-before.webp','img/sa-seat-after.webp'],floor:['img/sa-floor-before.webp','img/sa-floor-after.webp']};
+ function set(x){v=x;b.style.clipPath=`inset(0 ${100-x*100}% 0 0)`;h.style.left=x*100+'%';h.setAttribute('aria-valuenow',Math.round(x*100))}
+ const mv=e=>{const r=w.getBoundingClientRect();t=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));user=true};
+ w.addEventListener('pointerdown',e=>{drag=true;w.setPointerCapture(e.pointerId);mv(e)});w.addEventListener('pointermove',e=>{if(drag||e.pointerType==='mouse')mv(e)});w.addEventListener('pointerup',()=>drag=false);
+ h.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')t=Math.max(0,t-.05),user=true;if(e.key==='ArrowRight')t=Math.min(1,t+.05),user=true});
+ let seen=false,t0=0;new IntersectionObserver(e=>{if(e[0].isIntersecting&&!seen){seen=true;t0=performance.now()}}).observe(w);
+ (function L(now){if(seen&&!user&&!RM){const k=(now-t0)/1000;t=k<3.2?.5+Math.sin(k*1.9)*.38:.5}set(v+(t-v)*.15);requestAnimationFrame(L)})(0);
+ $('.ba-tabs').addEventListener('click',e=>{const x=e.target.closest('button');if(!x)return;$$('.ba-tabs button').forEach(y=>{y.classList.toggle('on',y===x);y.setAttribute('aria-selected',y===x)});$('.ba-tabs').classList.toggle('r',x.dataset.b==='floor');const[bi,ai]=BA[x.dataset.b];w.classList.add('sw');setTimeout(()=>{$('#baBi').src=bi;$('#baA').src=ai;w.classList.remove('sw');user=false;t0=performance.now()},250)});
+})();
 /* ---------- cursor, magnetic buttons, marquee, heading reveals ---------- */
 let cur=null;
 if(FINE&&!RM){cur=document.createElement('div');cur.className='cur';document.body.appendChild(cur);let cx=0,cy=0,mx=0,my=0;
- addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;const t=e.target;cur.classList.toggle('sponge',!!(t.closest&&t.closest('.hero'))&&!(t.closest('a,button')));cur.classList.toggle('big',!!(t.closest&&t.closest('.hc,.gal')));cur.textContent=t.closest&&t.closest('.gal')?'Drag':t.closest&&t.closest('.hc')?'View':'';cur.classList.toggle('dot',!!(t.closest&&t.closest('a,button'))&&!(t.closest('.hc')))});
+ addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;const t=e.target;cur.classList.toggle('big',!!(t.closest&&t.closest('.hc,.gal,.baw')));cur.classList.toggle('big',!!(t.closest&&t.closest('.hc,.gal')));cur.textContent=t.closest&&t.closest('.gal')?'Drag':t.closest&&t.closest('.hc')?'View':'';cur.classList.toggle('dot',!!(t.closest&&t.closest('a,button'))&&!(t.closest('.hc')))});
  (function cl(){cx+=(mx-cx)*.22;cy+=(my-cy)*.22;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(cl)})();
  $$('.btn,.ghost').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')})}
 const mq=$('#marq');mq.innerHTML+=mq.innerHTML;let mX=0,mV=0,lastY=scrollY;
@@ -880,7 +948,7 @@ const PK=[{k:'interior',n:'Interior detailing',t:'About 3 hours',p:{sedan:150,su
  {k:'ceramic',n:'Ceramic coating, 1 year',t:'At least 3 days',p:{sedan:720,suv5:740,suv7:800,van:800}}];
 const AD=[['Windows in and out',[10,15,15],0,1],['Door jambs',[10,15,15]],['Rims and tires dressed',[15,25,25],0,1],['Vacuum incl. trunk',[25,40,40]],['Hand wash and dry',[20,25,25]],['Vents and cup holders',[25,40,40]],['Dash, doors and console shine',[25,25,25]],['Ozone air refresh',[70,70,70]],['Headlight restoration',[30,30,30],0,1],['Steam clean carpets and seats',[40,40,40],1],['Leather deep clean',[80,100,100]],['Salt or stain removal',[40,40,40],1],['Clay bar',[50,80,80],1],['Wax',[150,170,170]],['Rust spot removal',[80,80,80],1],['Ceramic exterior wash',[100,120,140]],['Undercarriage wash',[15,15,15]],['Pet hair removal',[40,40,40],1],['Rim coating (4)',[260,260,260],1],['Window ceramic coating',[260,260,260],1]];
 let pkSel='interior',adSel={};
-$('#sizes').innerHTML=SIZES.map(s=>`<button type="button" data-k="${s.k}"><span>${s.n}</span></button>`).join('');
+const CARIMG={sedan:'car-sedan',suv5:'car-suv',suv7:'car-van',van:'car-van'};$('#sizes').innerHTML=SIZES.map(s=>`<button type="button" data-k="${s.k}"><img src="img/${CARIMG[s.k]}.png" alt=""><span>${s.n}</span></button>`).join('');
 $('#sizes').addEventListener('click',e=>{const b=e.target.closest('button');if(b)SHARE.set(b.dataset.k)});
 function renderPk(){$('#pk').innerHTML=PK.map(p=>`<button type="button" data-k="${p.k}" class="${pkSel===p.k?'on':''}"><b>${p.n}</b><span>${p.t}</span><em>${money(p.p[size])}</em></button>`).join('')}
 $('#pk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pkSel=pkSel===b.dataset.k?null:b.dataset.k;renderPk();renderSum()});
