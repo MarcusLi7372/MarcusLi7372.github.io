@@ -385,6 +385,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media(hover:none){.cur{display:none}}
 .hero.shine .glare{animation:shineSweep 1.4s ease-out}
 @keyframes shineSweep{0%{opacity:0}30%{opacity:1}100%{opacity:1}}
+
+.ba-dirty{position:absolute;inset:0;z-index:2;background-size:cover;background-position:60% 55%;filter:sepia(.6) saturate(.55) brightness(.6) contrast(.8) blur(.6px);pointer-events:none}
+.ba-dirty::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 70%,rgba(230,225,212,.35) 0 1px,transparent 2px) 0 0/9px 9px,radial-gradient(circle at 60% 30%,rgba(60,50,38,.35) 0 1.2px,transparent 2px) 0 0/13px 13px,linear-gradient(0deg,rgba(150,135,110,.45),rgba(150,135,110,.1) 60%)}
+.ba-line{position:absolute;top:0;bottom:0;z-index:4;width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 18px rgba(255,255,255,.6);cursor:ew-resize;touch-action:none}
+.ba-line span{position:absolute;top:58%;left:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:#fff;color:#0E1116;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.ba-line em{position:absolute;top:calc(58% + 40px);font-style:normal;font-weight:800;font-size:13px;white-space:nowrap;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff}
+.ba-line .tl{right:14px}.ba-line .tr{left:14px;background:var(--blue)}
+.hero::after{z-index:3;pointer-events:none}
 /* dock */
 .dock{display:none}
 @media(max-width:980px){
@@ -436,12 +444,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 <main id="home">
 <section class="hero" id="hero">
  <div class="hero-ph"><img src="https://images.unsplash.com/photo-1753030148276-75f09f40e6d9?auto=format&fit=crop&w=2400&q=80" alt="Freshly detailed black SUV under studio lights" fetchpriority="high"></div>
- <canvas class="grime" id="grime" aria-label="Wipe the winter grime off this car"></canvas>
+ <div class="ba-dirty" id="baDirty" aria-hidden="true"></div>
+ <div class="ba-line" id="baLine" role="slider" aria-label="Drag to detail the car" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></span><em class="tl">Before</em><em class="tr">After Sparkle Armor</em></div>
  <canvas class="suds" id="suds" aria-hidden="true"></canvas>
  <div class="glare" id="glare" aria-hidden="true"></div>
- <div class="wipe-ui"><div class="wbar"><i id="wBar"></i></div><b id="wTxt">Drag across the car to wash it</b></div>
+ <div class="wipe-ui"><b>Drag the line across the car</b></div>
  <div class="wrap hero-in">
-  <a class="rating" href="https://g.page/r/CQPAcdv5ivH7EAE/review" target="_blank" rel="noopener"><span class="g"><svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.7-2 5-4.4 6.6v5.5h7.1c4.1-3.8 6.5-9.4 6.5-16.1z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.4l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.2c-.4-1.3-.7-2.7-.7-4.2s.3-2.9.7-4.2v-5.7H4.5C3 17.1 2 20.4 2 24s1 6.9 2.5 9.9z"/><path fill="#EA4335" d="M24 10.8c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.5 2 8.1 7 4.5 14.1l7.3 5.7c1.7-5.2 6.5-9 12.2-9z"/></svg></span><span class="stars">★★★★★</span> 4.9 from 248 Google reviews</a>
+  <a class="rating" href="https://www.google.com/maps/search/?api=1&query=Sparkle%20Armor%20Auto%20Detailing&query_place_id=ChIJ3wNtRxPW1IkRA8Bx2_mK8fs" target="_blank" rel="noopener"><span class="g"><svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.7-2 5-4.4 6.6v5.5h7.1c4.1-3.8 6.5-9.4 6.5-16.1z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.4l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.2c-.4-1.3-.7-2.7-.7-4.2s.3-2.9.7-4.2v-5.7H4.5C3 17.1 2 20.4 2 24s1 6.9 2.5 9.9z"/><path fill="#EA4335" d="M24 10.8c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.5 2 8.1 7 4.5 14.1l7.3 5.7c1.7-5.2 6.5-9 12.2-9z"/></svg></span><span class="stars">★★★★★</span> 4.9 from 248 Google reviews</a>
   <h1 class="h" id="heroH">Obsessive care for exceptional cars.</h1>
   <p class="sub">Detailing, ceramic coating, tint and tires at our Richmond Hill shop since 2015.</p>
   <div class="acts"><a class="btn" href="#quote">Book a detail</a><a class="ghost" href="#pricing">See prices</a></div>
@@ -534,7 +543,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <img src="https://lh3.googleusercontent.com/a/ACg8ocLDOSqlaEnKwMlvcv-nT9iBk9dUwHeiEtnglbZsmWNOQLiPow=w80-h80-c-rp-mo-br100" alt="Simon Lee" title="Simon Lee">
     <img src="https://lh3.googleusercontent.com/a/ACg8ocLSjfWNZkH3LOCd1mzQI_2L0D8pJby-IcVpET4SR0yeoUzGgg=w80-h80-c-rp-mo-br100" alt="Marco Pang" title="Marco Pang">
    </div>
-   <p class="rv" style="margin-top:22px"><a class="more" href="https://www.google.com/maps/search/?api=1&query=Sparkle%20Armor%20Auto%20Detailing%20Richmond%20Hill" target="_blank" rel="noopener">Read them all on Google <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+   <p class="rv" style="margin-top:22px"><a class="more" href="https://www.google.com/maps/search/?api=1&query=Sparkle%20Armor%20Auto%20Detailing&query_place_id=ChIJ3wNtRxPW1IkRA8Bx2_mK8fs" target="_blank" rel="noopener">Read them all on Google <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
   </div>
   <div class="feed" id="feed" aria-live="polite"></div>
  </div>
@@ -578,7 +587,7 @@ button{font:inherit;color:inherit;cursor:pointer}
  <div class="wrap">
   <div><b style="font-family:Archivo;font-stretch:112%;font-size:20px;letter-spacing:.04em">SPARKLE ARMOR</b>Unit 18, 346 Newkirk Rd<br>Richmond Hill, ON L4C 0A9<a href="tel:+16479969216" style="color:#fff;font-weight:800;margin-top:8px">(647) 996-9216</a><a href="mailto:sparklearmor@gmail.com">sparklearmor@gmail.com</a></div>
   <div><b>Services</b><a href="#ceramic">Ceramic coating</a><a href="#pricing">Interior detailing</a><a href="#pricing">Exterior hand wash</a><a href="#services">Window tinting</a><a href="#services">Tire service</a></div>
-  <div><b>Follow</b><a href="https://www.instagram.com/sparkle_armor/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/Sparkle-Armor-Auto-Detailing-1003352623012293/" target="_blank" rel="noopener">Facebook</a><a href="https://www.yelp.ca/biz/sparkle-armor-auto-detailing-richmond-hill" target="_blank" rel="noopener">Yelp</a><a href="https://g.page/r/CQPAcdv5ivH7EAE/review" target="_blank" rel="noopener">Leave us a Google review</a></div>
+  <div><b>Follow</b><a href="https://www.instagram.com/sparkle_armor/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/Sparkle-Armor-Auto-Detailing-1003352623012293/" target="_blank" rel="noopener">Facebook</a><a href="https://www.yelp.ca/biz/sparkle-armor-auto-detailing-richmond-hill" target="_blank" rel="noopener">Yelp</a><a href="https://search.google.com/local/writereview?placeid=ChIJ3wNtRxPW1IkRA8Bx2_mK8fs" target="_blank" rel="noopener">Leave us a Google review</a></div>
   <div class="fbot"><span>© 2026 Sparkle Armor Auto Detailing Inc. · Preview site by Stars &amp; Sites</span><span class="vcount" id="viewCount" hidden><b id="viewNum">0</b> visits to this site</span></div>
  </div>
 </footer>
@@ -827,42 +836,28 @@ const h1=$('#heroH');if(!RM)h1.innerHTML=h1.textContent.split(' ').map((w,i)=>`<
 
 const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}}),{threshold:.25});
 
-/* ---------- hero: wash the grime off a real photo ---------- */
-const gc=$('#grime'),gx2=gc.getContext('2d'),sc=$('#suds'),sx=sc.getContext('2d'),hp=$('.hero-ph img');
-let GW=0,GH=0,GD=Math.min(2,devicePixelRatio||1),gTot=1,gDone=false,gLast=null,gIdle=performance.now(),gAuto=null,bub=[],gVis=true,gReady=false;
-const himg=new Image();himg.crossOrigin='anonymous';himg.src=hp.currentSrc||hp.src;
-function cover(iw,ih){const s=Math.max(GW/iw,GH/ih),w=iw*s,h=ih*s;return[(GW-w)*.6,(GH-h)*.55,w,h]}
-function grime(){const r=hero.getBoundingClientRect();GW=r.width;GH=r.height;[gc,sc].forEach(c=>{c.width=GW*GD;c.height=GH*GD});gx2.setTransform(GD,0,0,GD,0,0);sx.setTransform(GD,0,0,GD,0,0);
- gx2.clearRect(0,0,GW,GH);const[x,y,w,h]=cover(himg.naturalWidth||1600,himg.naturalHeight||1000);
- if(himg.naturalWidth){gx2.filter='sepia(.55) saturate(.6) brightness(.62) contrast(.78) blur(1.2px)';try{gx2.drawImage(himg,x,y,w,h)}catch(e){}gx2.filter='none'}else{gx2.fillStyle='rgba(90,80,64,.55)';gx2.fillRect(0,0,GW,GH)}
- const fx=innerWidth<761?0:GW*.36;gx2.globalCompositeOperation='destination-out';const fg=gx2.createLinearGradient(fx,0,fx+GW*.12,0);fg.addColorStop(0,'rgba(0,0,0,1)');fg.addColorStop(1,'rgba(0,0,0,0)');gx2.fillStyle=fg;gx2.fillRect(0,0,fx+GW*.12,GH);gx2.globalCompositeOperation='source-over';gx2.fillStyle='rgba(120,104,80,.22)';gx2.fillRect(fx,0,GW-fx,GH);
- for(let i=0;i<2200;i++){const px=fx+Math.random()*(GW-fx),py=GH*.25+Math.random()*GH*.75,rr=.5+Math.random()*2.2;gx2.fillStyle=Math.random()<.6?`rgba(240,236,226,${.25+Math.random()*.45})`:`rgba(55,46,34,${.2+Math.random()*.35})`;gx2.beginPath();gx2.arc(px,py,rr,0,7);gx2.fill()}
- for(let i=0;i<22;i++){const px=fx+Math.random()*(GW-fx-100),py=GH*(.5+Math.random()*.4),w=40+Math.random()*120;const g2=gx2.createLinearGradient(px,py,px,py+22);g2.addColorStop(0,'rgba(235,230,218,0)');g2.addColorStop(.5,'rgba(235,230,218,.2)');g2.addColorStop(1,'rgba(235,230,218,0)');gx2.fillStyle=g2;gx2.fillRect(px,py,w,22)}
- gTot=gCount()||1;gDone=false;wMeter(0);gReady=true}
-function gCount(){const d=gx2.getImageData(0,0,gc.width,gc.height).data;let n=0;for(let i=3;i<d.length;i+=4*13)if(d[i]>60)n++;return n}
-function wMeter(p){$('#wBar').style.width=p+'%';$('#wTxt').textContent=p>=100?'Showroom clean. That\'s the Sparkle Armor finish.':p?'Washed '+p+'%':'Drag across the car to wash it'}
-function gWipe(x,y){if(!gReady||gDone)return;gx2.globalCompositeOperation='destination-out';const r=Math.max(40,GW*.045);
- const pts=gLast?Math.ceil(Math.hypot(x-gLast[0],y-gLast[1])/8):0;for(let i=0;i<=pts;i++){const px=gLast?gLast[0]+(x-gLast[0])*i/pts:x,py=gLast?gLast[1]+(y-gLast[1])*i/pts:y;const g2=gx2.createRadialGradient(px,py,0,px,py,r);g2.addColorStop(0,'rgba(0,0,0,1)');g2.addColorStop(.65,'rgba(0,0,0,.95)');g2.addColorStop(1,'rgba(0,0,0,0)');gx2.fillStyle=g2;gx2.beginPath();gx2.arc(px,py,r,0,7);gx2.fill()}
- gx2.globalCompositeOperation='source-over';gLast=[x,y];
- if(!RM&&Math.random()<.6)for(let i=0;i<2;i++)bub.push({x:x+(Math.random()-.5)*r,y:y+(Math.random()-.5)*r*.6,r:2+Math.random()*7,vy:-.2-Math.random()*.6,vx:(Math.random()-.5)*.6,l:1});
- if(!sRaf)sRaf=requestAnimationFrame(suds);
- if(Math.random()<.1){const p=Math.min(100,Math.round((1-gCount()/gTot)*100/.85));wMeter(p);if(p>=100)gFinish()}}
-let sRaf=0;function suds(){sRaf=0;sx.clearRect(0,0,GW,GH);bub.forEach(b=>{b.x+=b.vx;b.y+=b.vy;b.l-=.012;sx.globalAlpha=Math.max(0,b.l);sx.strokeStyle='rgba(255,255,255,.85)';sx.lineWidth=1.2;sx.beginPath();sx.arc(b.x,b.y,b.r,0,7);sx.stroke();sx.fillStyle='rgba(255,255,255,.18)';sx.fill();sx.fillStyle='rgba(255,255,255,.9)';sx.beginPath();sx.arc(b.x-b.r*.35,b.y-b.r*.35,b.r*.22,0,7);sx.fill()});sx.globalAlpha=1;bub=bub.filter(b=>b.l>0);if(bub.length)sRaf=requestAnimationFrame(suds)}
-function gFinish(){gDone=true;wMeter(100);gc.style.transition='opacity .8s';gc.style.opacity=0;hero.classList.add('shine');setTimeout(()=>{gc.style.transition='none';gc.style.opacity=1;hero.classList.remove('shine');grime()},5200)}
-function gPos(e){const r=hero.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
-gc.addEventListener('pointerdown',e=>{gLast=null;gWipe(...gPos(e));gIdle=performance.now();gAuto=null});
-gc.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'&&!e.buttons)return;gWipe(...gPos(e));gIdle=performance.now();gAuto=null});
-gc.addEventListener('pointerleave',()=>gLast=null);
-new IntersectionObserver(e=>gVis=e[0].isIntersecting).observe(hero);
-(function gLoop(t){if(!RM&&gReady&&!gDone&&gVis&&t-gIdle>4000){if(!gAuto){gAuto={row:0,dir:1,x:GW*.42};gLast=null}const y=GH*(.42+gAuto.row*.07);gAuto.x+=gAuto.dir*GW*.01;if(gAuto.x>GW*.95||gAuto.x<GW*.4){gAuto.dir*=-1;gAuto.row=(gAuto.row+1)%7}gWipe(gAuto.x,y);if(cur)cur.style.transform=`translate(${gAuto.x}px,${y+hero.getBoundingClientRect().top}px)`}requestAnimationFrame(gLoop)})(0);
-himg.onload=grime;himg.onerror=grime;if(himg.complete&&himg.naturalWidth)grime();
-addEventListener('resize',()=>{clearTimeout(window.__gz);window.__gz=setTimeout(grime,250)});
-
+/* ---------- hero: drag to detail (before / after on the same photo) ---------- */
+const baD=$('#baDirty'),baL=$('#baLine'),sc=$('#suds'),sx=sc.getContext('2d'),hp=$('.hero-ph img');
+baD.style.backgroundImage=`url("${hp.getAttribute('src')}")`;
+let baP=.72,baT=.72,baUser=false,bub=[],sRaf=0,GW=0,GH=0;
+function baSet(p){baP=p;const x=(p*100).toFixed(2)+'%';baD.style.clipPath=`inset(0 calc(100% - ${x}) 0 0)`;baL.style.left=x;baL.setAttribute('aria-valuenow',Math.round(p*100))}
+function sz(){const r=hero.getBoundingClientRect();GW=r.width;GH=r.height;sc.width=GW;sc.height=GH}sz();addEventListener('resize',sz);
+function foam(x){if(RM)return;for(let i=0;i<3;i++)bub.push({x:x+(Math.random()-.5)*16,y:GH*(.3+Math.random()*.55),r:2+Math.random()*6,vy:-.3-Math.random()*.6,vx:(Math.random()-.5)*.8,l:1});if(!sRaf)sRaf=requestAnimationFrame(suds)}
+function suds(){sRaf=0;sx.clearRect(0,0,GW,GH);bub.forEach(b=>{b.x+=b.vx;b.y+=b.vy;b.l-=.015;sx.globalAlpha=Math.max(0,b.l);sx.strokeStyle='rgba(255,255,255,.9)';sx.lineWidth=1.2;sx.beginPath();sx.arc(b.x,b.y,b.r,0,7);sx.stroke();sx.fillStyle='rgba(255,255,255,.16)';sx.fill()});sx.globalAlpha=1;bub=bub.filter(b=>b.l>0);if(bub.length)sRaf=requestAnimationFrame(suds)}
+let baDrag=false;
+const baMove=e=>{const r=hero.getBoundingClientRect();baT=Math.min(.98,Math.max(.02,(e.clientX-r.left)/r.width));baUser=true;foam(e.clientX-r.left)};
+baL.addEventListener('pointerdown',e=>{baDrag=true;baL.setPointerCapture(e.pointerId);baMove(e)});
+baL.addEventListener('pointermove',e=>{if(baDrag)baMove(e)});
+baL.addEventListener('pointerup',()=>baDrag=false);
+hero.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!e.target.closest('a,button,.hero-in a')){baMove(e)}});
+baL.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){baT=Math.max(.02,baT-.05);baUser=true}if(e.key==='ArrowRight'){baT=Math.min(.98,baT+.05);baUser=true}});
+(function baLoop(t){if(!baUser&&!RM)baT=.6+Math.sin(t/1600)*.22;const prev=baP;baSet(baP+(baT-baP)*.12);if(!baUser&&Math.abs(baP-prev)>.002&&Math.random()<.5)foam(baP*GW);requestAnimationFrame(baLoop)})(0);
+const gc=null,gAuto=null,gIdle=0;
 /* ---------- cursor, magnetic buttons, marquee, heading reveals ---------- */
 let cur=null;
 if(FINE&&!RM){cur=document.createElement('div');cur.className='cur';document.body.appendChild(cur);let cx=0,cy=0,mx=0,my=0;
- addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;const t=e.target;cur.classList.toggle('sponge',t===gc);cur.classList.toggle('big',!!(t.closest&&t.closest('.hc,.gal')));cur.textContent=t.closest&&t.closest('.gal')?'Drag':t.closest&&t.closest('.hc')?'View':'';cur.classList.toggle('dot',!!(t.closest&&t.closest('a,button'))&&!(t.closest('.hc')))});
- (function cl(){cx+=(mx-cx)*.22;cy+=(my-cy)*.22;if(!gAuto||performance.now()-gIdle<4000)cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(cl)})();
+ addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;const t=e.target;cur.classList.toggle('sponge',!!(t.closest&&t.closest('.hero'))&&!(t.closest('a,button')));cur.classList.toggle('big',!!(t.closest&&t.closest('.hc,.gal')));cur.textContent=t.closest&&t.closest('.gal')?'Drag':t.closest&&t.closest('.hc')?'View':'';cur.classList.toggle('dot',!!(t.closest&&t.closest('a,button'))&&!(t.closest('.hc')))});
+ (function cl(){cx+=(mx-cx)*.22;cy+=(my-cy)*.22;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(cl)})();
  $$('.btn,.ghost').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')})}
 const mq=$('#marq');mq.innerHTML+=mq.innerHTML;let mX=0,mV=0,lastY=scrollY;
 (function mLoop(){const dy=scrollY-lastY;lastY=scrollY;mV+=(dy*.4-mV)*.1;mX-=1+Math.abs(mV);const half=mq.scrollWidth/2;if(-mX>half)mX+=half;mq.style.transform=`translateX(${mX}px) skewX(${Math.max(-12,Math.min(12,-mV))}deg)`;if(!RM)requestAnimationFrame(mLoop)})();
