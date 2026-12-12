@@ -508,15 +508,28 @@ html.lock,html.lock body{overflow:hidden}
 @media(max-width:760px){.xm-in{grid-template-columns:1fr}.xm-bow{position:absolute;right:-6px;top:-30px;width:110px}.xmas::before{right:10%}}
 @media(prefers-reduced-motion:reduce){.xmas::before,.xmas::after,.xm-h{animation:none}.xm-bow{animation:none}}
 
+/* ===== scroll car wash (home) ===== */
+.wash{position:relative;height:560vh;background:#050608}
+.wash-stage.hero{position:sticky;top:0;height:100vh;height:100svh;min-height:0;overflow:hidden;display:block;padding:0;background:#050608}
+.wash-stage.hero::after{display:none}
+#washCv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.wash-hint{position:absolute;left:0;right:0;bottom:max(64px,9vh);z-index:3;display:flex;flex-direction:column;align-items:center;gap:12px;color:#fff;text-align:center;transition:opacity .4s;pointer-events:none}
+.wash-hint .wl{width:72px;height:72px;border-radius:50%;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.wash-hint p{margin:0;font-family:Archivo;font-stretch:112%;font-weight:900;font-size:clamp(28px,4.4vw,54px);letter-spacing:-.02em;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.wash-hint span{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-weight:800;font-size:14px}
+.wash-hint span svg{animation:wb 1.4s ease-in-out infinite}@keyframes wb{50%{transform:translateY(5px)}}
+.wash-step{position:absolute;left:max(16px,4vw);top:calc(84px + env(safe-area-inset-top,0px));z-index:3;display:flex;flex-direction:column;gap:8px;color:#fff;opacity:0;transition:opacity .35s;pointer-events:none}
+.wash-step b{font-size:13px;font-weight:800;padding:7px 12px;border-radius:999px;background:rgba(5,6,8,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);align-self:flex-start}
+.wash-step i{display:block;width:160px;height:3px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden}.wash-step u{display:block;height:100%;width:0;background:linear-gradient(90deg,#8FD3FF,#3D8BFF)}
+.wash-end{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:flex-end;opacity:0;pointer-events:none;transition:opacity .5s;background:linear-gradient(0deg,rgba(5,6,8,.85),rgba(5,6,8,0) 55%)}
+.wash-end.on{opacity:1;pointer-events:auto}
+.wash-end .hero-in{padding-bottom:24px;padding-top:0;min-height:0}
+.wash-end .hero-foot{position:relative;padding-bottom:max(18px,env(safe-area-inset-bottom,0px))}
+@media(max-width:899px){.wash{height:480vh}.wash-end .hero-in{padding-bottom:110px}.wash-end .hero-foot{display:none}}
+
 </style>
 </head>
 <body>
-<div class="intro" id="intro" aria-label="Welcome">
- <div class="intro-ph"><picture><source media="(max-width:899px)" srcset="img/car-dirty-m.webp"><img class="carimg" src="img/car-dirty.webp" alt="" fetchpriority="high"></picture></div>
- <canvas id="introDrops" aria-hidden="true"></canvas>
- <div class="intro-in"><img src="img/logo.png" alt="Sparkle Armor Auto Detailing" class="intro-logo"><p class="intro-t">Winter did a number on it.</p><div class="intro-hint"><span class="arr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span>Swipe up to wash it</div><button type="button" class="intro-skip" id="introSkip">Skip</button></div>
- <div class="squeegee" id="sq"></div>
-</div>
 <header class="top" id="top">
  <div class="wrap">
   <a class="logo" href="#home" aria-label="Sparkle Armor Auto Detailing home"><img src="img/logo.png" alt="" width="44" height="44" class="lgimg"><span><b>SPARKLE ARMOR</b><small>Auto Detailing</small></span></a>
@@ -526,9 +539,12 @@ html.lock,html.lock body{overflow:hidden}
 </header>
 
 <main id="home">
-<section class="hero" id="hero">
- <div class="hero-ph"><picture><source media="(max-width:899px)" srcset="img/car-clean-m.webp"><img class="carimg" src="img/car-clean.webp" alt="Freshly detailed black sedan under studio lights" fetchpriority="high"></picture></div>
- <div class="glare" id="glare" aria-hidden="true"></div>
+<section class="wash" id="wash" aria-label="Car wash">
+ <div class="wash-stage hero" id="hero">
+  <canvas id="washCv" aria-hidden="true"></canvas>
+  <div class="wash-hint" id="washHint"><img src="img/logo.png" alt="" class="wl"><p>Winter did a number on it.</p><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>Scroll to wash it</span></div>
+  <div class="wash-step" id="washStep"><b id="washStepT">Rolling in</b><i><u id="washBar"></u></i></div>
+  <div class="wash-end" id="washEnd">
  <div class="wrap hero-in">
   <a class="rating" href="https://www.google.com/maps/search/?api=1&query=Sparkle%20Armor%20Auto%20Detailing&query_place_id=ChIJ3wNtRxPW1IkRA8Bx2_mK8fs" target="_blank" rel="noopener"><span class="g"><svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.7-2 5-4.4 6.6v5.5h7.1c4.1-3.8 6.5-9.4 6.5-16.1z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.4l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.2c-.4-1.3-.7-2.7-.7-4.2s.3-2.9.7-4.2v-5.7H4.5C3 17.1 2 20.4 2 24s1 6.9 2.5 9.9z"/><path fill="#EA4335" d="M24 10.8c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.5 2 8.1 7 4.5 14.1l7.3 5.7c1.7-5.2 6.5-9 12.2-9z"/></svg></span><span class="stars">★★★★★</span> 4.9 from 248 Google reviews</a>
   <h1 class="h" id="heroH">Obsessive care for exceptional cars.</h1>
@@ -536,6 +552,8 @@ html.lock,html.lock body{overflow:hidden}
   <div class="acts"><a class="btn" href="#quote">Book a detail</a><a class="ghost" href="#pricing">See prices</a></div>
  </div>
  <div class="hero-foot wrap"><span>346 Newkirk Rd, Richmond Hill</span><span>Mon to Fri 9 to 7, Sat 9 to 5</span><a href="tel:+16479969216">(647) 996-9216</a></div>
+  </div>
+ </div>
 </section>
 
 <div class="marq" aria-hidden="true"><div class="marq-t" id="marq"><span>Hand wash</span><span>Interior steam</span><span>Ceramic coating</span><span>Paint polish</span><span>Window tint</span><span>Tire change</span><span>Salt removal</span><span>Pet hair removal</span></div></div>
@@ -929,11 +947,11 @@ function popNum(el,txt){if(RM){el.textContent=txt;return}el.classList.remove('po
 const SIZES=[{k:'sedan',n:'Sedan'},{k:'suv5',n:'5-seat SUV'},{k:'suv7',n:'7-seat SUV'},{k:'van',n:'Van'}];
 let size='sedan';const SHARE={listeners:[],set(k){size=k;this.listeners.forEach(f=>f())}};
 /* ---------- hero: shop light sweeping over the paint ---------- */
-const hero=$('#hero'),gl=$('#glare');let gx=.7,gy=.35,tx=.7,ty=.35,hov=false,t0=performance.now();
+const hero=$('#hero'),gl=document.createElement('i');let gx=.7,gy=.35,tx=.7,ty=.35,hov=false,t0=performance.now();
 hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();tx=(e.clientX-r.left)/r.width;ty=(e.clientY-r.top)/r.height;hov=true});
 hero.addEventListener('pointerleave',()=>hov=false);
 (function glare(t){if(!hov){const k=(t-t0)/1000;tx=.55+Math.sin(k*.35)*.3;ty=.42+Math.sin(k*.5)*.08}gx+=(tx-gx)*.06;gy+=(ty-gy)*.06;gl.style.setProperty('--x',(gx*100).toFixed(2)+'%');gl.style.setProperty('--y',(gy*100).toFixed(2)+'%');if(!RM)requestAnimationFrame(glare)})(t0);
-addEventListener('scroll',()=>{const y=Math.min(scrollY,innerHeight),k=y/innerHeight;$('.hero-ph .carimg').style.transform=`translateY(${y*.25}px) scale(${1.06+k*.06})`;if(!RM){$('.hero-ph').style.clipPath=`inset(${k*9}% ${k*5}% 0 ${k*5}% round ${k*44}px)`;const hi=$('.hero-in');if(hi){hi.style.transform=`translateY(${-y*.18}px)`;hi.style.opacity=1-k*1.3}}},{passive:true});
+
 const h1=$('#heroH');if(!RM)h1.innerHTML=h1.textContent.split(' ').map((w,i)=>`<span class="w" style="animation-delay:${200+i*110}ms">${w}</span>`).join(' ');
 
 const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}}),{threshold:.25});
@@ -1111,5 +1129,251 @@ addEventListener('resize',()=>{clearTimeout(window.__rz);window.__rz=setTimeout(
 var p=seen?fetch(U+"site_views?select=views&site=eq."+S,{headers:H}).then(function(r){return r.json()}).then(function(j){return j&&j[0]&&j[0].views}):fetch(U+"rpc/bump_view",{method:"POST",headers:H,body:JSON.stringify({p_site:S})}).then(function(r){return r.json()}).then(function(v){try{sessionStorage.setItem("vc_"+S,"1")}catch(e){}return v});
 p.then(function(v){v=Number(v);if(!v)return;document.getElementById("viewCount").hidden=false;document.getElementById("viewNum").textContent=v.toLocaleString()}).catch(function(){})})();</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script>
+/* Sparkle Armor car wash scene: draw(p) renders the whole wash at progress p (0..1).
+   Everything is a pure function of p, so scrolling backwards plays it in reverse. */
+window.WashScene=function(cv,o){
+ const X=cv.getContext('2d'),CAR={x:182,y:432,w:1517,h:404},WH=[{x:319,y:300.6,r:86},{x:1275.4,y:312.6,r:88}];
+ const imgs={};let ready=0;const SRC={clean:'wash-clean.webp',dirty:'wash-dirty.webp',enter:'wash-enter.webp',studio:'car-clean.webp',pdirty:'car-dirty.webp'},need=5;
+ Object.entries(SRC).forEach(([n,f])=>{const i=new Image();i.onload=()=>{imgs[n]=i;if(++ready===need){prep();o&&o.onready&&o.onready()}};i.src=(o&&o.base||'img/')+f});
+ const R=(i,k)=>{const s=Math.sin(i*127.1+k*311.7)*43758.5453;return s-Math.floor(s)};
+ const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),ss=(a,b,v)=>{const t=cl((v-a)/(b-a),0,1);return t*t*(3-2*t)};
+ const lerp=(a,b,t)=>a+(b-a)*t;
+ let foamTex={},carMask,work,work2,cw,ch;
+ function mk(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
+ function prep(){
+  cw=CAR.w;ch=CAR.h;work=mk(cw,ch);work2=mk(cw,ch);
+  carMask=mk(cw,ch);{const mg=carMask.getContext('2d');mg.filter='blur(7px)';mg.drawImage(imgs.clean,8,6,cw-16,ch-14);mg.filter='none'}
+  [['w','255,255,255'],['p','255,205,228'],['b','205,230,255'],['y','255,244,215']].forEach(([k,c])=>{
+   const t=mk(cw,ch),g=t.getContext('2d');
+   for(let i=0;i<120;i++){const x=R(i,31)*cw,y=R(i,32)*ch,r=40+R(i,33)*110,gb=g.createRadialGradient(x,y,0,x,y,r);gb.addColorStop(0,`rgba(${c},.28)`);gb.addColorStop(1,`rgba(${c},0)`);g.fillStyle=gb;g.fillRect(x-r,y-r,r*2,r*2)}
+   for(let i=0;i<11000;i++){const x=R(i,1)*cw,y=R(i,2)*ch,r=1.3+Math.pow(R(i,3),3)*7,a=.25+R(i,4)*.45;
+    const gr=g.createRadialGradient(x-r*.3,y-r*.3,r*.1,x,y,r);gr.addColorStop(0,`rgba(255,255,255,${a})`);gr.addColorStop(.6,`rgba(${c},${a*.85})`);gr.addColorStop(1,`rgba(${c},0)`);
+    g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+   foamTex[k]=t});
+ }
+ /* track: stations in world x; the world slides left by T(p) */
+ const TR=9800,MAPN=[0,.10,.21,.33,.45,.56,.66,.76,1],MAPO=[0,.13,.27,.43,.58,.72,.86,1,1],T=p=>{for(let i=1;i<MAPN.length;i++)if(p<=MAPN[i]){const u=(p-MAPN[i-1])/(MAPN[i]-MAPN[i-1]||1);return (MAPO[i-1]+(MAPO[i]-MAPO[i-1])*u)*TR}return TR};
+ const ST={enter:1500,pre:2900,foam:[4100,4350,4600],brush:5600,top:5900,mitt:6300,rinse:7350,wax:8100,dry:8900,exit:10200};
+ const sx=(wx,p)=>wx-T(p);
+ /* camera shots: [start p, scale, cx, cy, mirror] */
+ const SHOTS=[[0,1.0,960,560,0,1.1,960,580],[.13,2.1,1470,720,0,2.25,1420,700],[.27,1.2,960,620,0,1.1,960,600],[.43,1.75,860,630,1,1.9,980,630],[.58,1.1,960,600,0,1.05,960,590],[.73,2.0,560,690,0,2.1,620,690],[.87,1.3,960,610,0,1.04,960,580]];
+ function shot(p){let i=0;for(let k=0;k<SHOTS.length;k++)if(p>=SHOTS[k][0])i=k;const s=SHOTS[i],e=SHOTS[i+1]?SHOTS[i+1][0]:1.0001,t=ss(0,1,(p-s[0])/(e-s[0]));
+  return {i,z:lerp(s[1],s[5],t),cx:lerp(s[2],s[6],t),cy:lerp(s[3],s[7],t),m:s[4],cut:Math.min(p-s[0],e-p)}}
+
+ function bg(g,p){
+  const W=1920,H=1084;g.fillStyle='#06080B';g.fillRect(-2000,-1200,W+4000,H+2400);
+  // back wall with tile seams
+  const wall=g.createLinearGradient(0,150,0,780);wall.addColorStop(0,'#0B1119');wall.addColorStop(1,'#121A24');g.fillStyle=wall;g.fillRect(-2000,140,W+4000,640);
+  g.strokeStyle='rgba(255,255,255,.035)';g.lineWidth=2;const off=-(T(p)*.55)%160;
+  for(let x=off-2000;x<W+2000;x+=160){g.beginPath();g.moveTo(x,140);g.lineTo(x,780);g.stroke()}
+  for(let y=220;y<780;y+=80){g.beginPath();g.moveTo(-2000,y);g.lineTo(W+2000,y);g.stroke()}
+  // ceiling LED strips, parallax
+  const o2=-(T(p)*.8)%420;for(let x=o2-2100;x<W+2100;x+=420){const gr=g.createLinearGradient(0,60,0,150);gr.addColorStop(0,'rgba(140,200,255,.0)');gr.addColorStop(1,'rgba(140,200,255,.35)');g.fillStyle=gr;g.fillRect(x,60,260,90);g.fillStyle='rgba(205,235,255,.95)';g.fillRect(x,140,260,8)}
+  // floor
+  const fl=g.createLinearGradient(0,780,0,1084);fl.addColorStop(0,'#151C25');fl.addColorStop(1,'#07090C');g.fillStyle=fl;g.fillRect(-2000,780,W+4000,1400);
+  // conveyor rail and rollers
+  g.fillStyle='#1E2732';g.fillRect(-2000,846,W+4000,26);g.fillStyle='rgba(255,194,51,.5)';const o3=-(T(p))%90;for(let x=o3-2000;x<W+2000;x+=90)g.fillRect(x,852,38,14);
+  // floor puddle shine lines
+  g.strokeStyle='rgba(150,200,255,.06)';g.lineWidth=3;const o4=-(T(p))%300;for(let x=o4-2000;x<W+2000;x+=300){g.beginPath();g.moveTo(x,920);g.lineTo(x+140,920);g.stroke();g.beginPath();g.moveTo(x+90,990);g.lineTo(x+280,990);g.stroke()}
+ }
+ function arch(g,x,col,label,back){ // gantry: two posts and a beam
+  g.save();g.globalAlpha=back?.55:1;
+  g.fillStyle='#2A3542';g.fillRect(x-30,170,60,700);g.fillRect(x-30,150,60,40);
+  g.fillStyle=col;g.shadowColor=col;g.shadowBlur=30;g.fillRect(x-6,190,12,660);g.shadowBlur=0;
+  if(label){g.fillStyle='#0E141C';g.fillRect(x-150,152,300,58);g.fillStyle=col;g.font='800 28px Archivo, Arial, sans-serif';g.textAlign='center';g.textBaseline='middle';g.shadowColor=col;g.shadowBlur=18;g.save();g.translate(x,182);if(MIR)g.scale(-1,1);g.fillText(label,0,0);g.restore();g.shadowBlur=0}
+  g.restore()}
+ function spray(g,x,p,col,n,dens){ // nozzles along the post spraying sideways at the car
+  const k=T(p);for(let i=0;i<n;i++){const y0=220+i*(600/n);
+   for(let j=0;j<dens;j++){const life=(R(i*31+j,7)+k*.004)%1,ang=(R(i,j)-.5)*.7+(i%2?Math.PI:0)*0, len=life*260;
+    const dir=x>960?-1:1,px=x+dir*len*Math.cos(ang),py=y0+len*Math.sin(ang)+life*life*90;
+    g.fillStyle=`rgba(${col},${(1-life)*.55})`;g.beginPath();g.arc(px,py,1.2+life*3.5,0,7);g.fill()}}}
+ function foamCurtain(g,x,p,col){const k=T(p);for(let i=0;i<260;i++){const life=(R(i,9)+k*.0025)%1,px=x-70+R(i,3)*140+Math.sin(life*7+i)*10,py=200+life*640,r=3+R(i,5)*9;
+   const gr=g.createRadialGradient(px-r*.3,py-r*.3,0,px,py,r);gr.addColorStop(0,`rgba(255,255,255,${.85-life*.4})`);gr.addColorStop(.5,`rgba(${col},${.6-life*.3})`);gr.addColorStop(1,`rgba(${col},0)`);g.fillStyle=gr;g.beginPath();g.arc(px,py,r,0,7);g.fill()}}
+ function brush(g,x,p,front){ // vertical spinning roller with strands
+  const k=T(p),h=640,y=210,wd=150;g.save();g.globalAlpha=front?.82:.6;
+  g.fillStyle='#2A3542';g.fillRect(x-8,y-50,16,50);
+  for(let i=0;i<46;i++){const a=(i/46)*Math.PI*2+k*.03,c=Math.cos(a),z=Math.sin(a);if(front?z<-.2:z>.2)continue;
+   const px=x+c*wd*.5,col=i%3===0?'#3D8BFF':i%3===1?'#F2477E':'#E9EEF5';g.strokeStyle=col;g.lineWidth=7;g.globalAlpha=(front?.8:.55)*(.55+.45*Math.abs(z));
+   g.beginPath();for(let s=0;s<=10;s++){const yy=y+s*h/10,sw=Math.sin(s*.9+k*.05+i)*6;s?g.lineTo(px+sw,yy):g.moveTo(px+sw,yy)}g.stroke()}
+  g.restore()}
+ function topBrush(g,x,p){const k=T(p);g.save();g.fillStyle='#2A3542';g.fillRect(x-8,150,16,170);for(let i=0;i<60;i++){const a=i/60*Math.PI*2+k*.04,y=330+Math.sin(a)*70,z=Math.cos(a);g.strokeStyle=i%3?'rgba(61,139,255,.5)':'rgba(233,238,245,.5)';g.globalAlpha=.35+.35*(z+1)/2;g.lineWidth=5;g.beginPath();g.moveTo(x-150,y);g.lineTo(x+150,y+Math.sin(k*.03+i)*6);g.stroke()}g.restore()}
+ function mitter(g,x,p){const k=T(p);for(let i=0;i<14;i++){const px=x-160+i*24,sw=Math.sin(k*.02+i*.7)*30;g.fillStyle=i%2?'rgba(61,139,255,.55)':'rgba(233,238,245,.5)';g.beginPath();g.moveTo(px,180);g.lineTo(px+16,180);g.lineTo(px+16+sw,560);g.lineTo(px+sw,560);g.fill()}}
+ function jets(g,x,p){const k=T(p);g.save();for(let i=0;i<12;i++){const y0=210+i*52,flick=.6+.4*Math.sin(k*.2+i);const gr=g.createLinearGradient(x,y0,x-340,y0+30);gr.addColorStop(0,`rgba(210,240,255,${.9*flick})`);gr.addColorStop(1,'rgba(210,240,255,0)');g.strokeStyle=gr;g.lineWidth=5;g.beginPath();g.moveTo(x,y0);g.lineTo(x-340,y0+40);g.stroke();
+   const gr2=g.createLinearGradient(x,y0,x+340,y0+30);gr2.addColorStop(0,`rgba(210,240,255,${.6*flick})`);gr2.addColorStop(1,'rgba(210,240,255,0)');g.strokeStyle=gr2;g.beginPath();g.moveTo(x,y0);g.lineTo(x+340,y0+40);g.stroke()}
+  spray(g,x,p,'220,240,255',12,14);g.restore()}
+ function dryer(g,x,p){g.save();g.fillStyle='#2A3542';g.beginPath();g.roundRect?g.roundRect(x-90,170,180,120,30):g.rect(x-90,170,180,120);g.fill();g.fillStyle='#10161E';g.fillRect(x-60,280,120,26);
+  const k=T(p);for(let i=0;i<30;i++){const life=(R(i,12)+k*.006)%1;g.strokeStyle=`rgba(200,225,255,${(1-life)*.35})`;g.lineWidth=2;const px=x-70+R(i,2)*140,py=310+life*420;g.beginPath();g.moveTo(px,py);g.lineTo(px-20,py+40);g.stroke()}g.restore()}
+ function sign(g,x){g.save();g.fillStyle='#0E141C';g.fillRect(x-260,120,520,90);g.strokeStyle='#FFC233';g.lineWidth=3;g.strokeRect(x-260,120,520,90);g.fillStyle='#FFC233';g.shadowColor='#FFC233';g.shadowBlur=24;g.font='900 46px Archivo, Arial, sans-serif';g.textAlign='center';g.textBaseline='middle';g.translate(x,166);if(MIR)g.scale(-1,1);g.fillText('SPARKLE ARMOR',0,0);g.restore()}
+
+ function carLayer(g,p){
+  // which part of the car has passed each station (car moves right, stations slide left)
+  const lx=w=>cl(sx(w,p)-CAR.x,-200,cw+200); // car-local x of a station
+  const rinseX=lx(ST.rinse),foamX=lx(ST.foam[0]),brushX=lx(ST.brush),preX=lx(ST.pre),wetDryX=lx(ST.dry);
+  const w=work.getContext('2d');w.clearRect(0,0,cw,ch);
+  w.drawImage(imgs.clean,0,0,cw,ch);
+  // dirt stays left of the rinse line, with a soft edge
+  const w2=work2.getContext('2d');w2.clearRect(0,0,cw,ch);w2.drawImage(imgs.dirty,0,0,cw,ch);
+  w2.globalCompositeOperation='destination-in';const gr=w2.createLinearGradient(rinseX-60,0,rinseX+60,0);gr.addColorStop(0,'#000');gr.addColorStop(1,'rgba(0,0,0,0)');
+  // dirt gets lighter once foamed and brushed
+  w2.fillStyle=gr;w2.fillRect(0,0,cw,ch);w2.globalCompositeOperation='source-over';
+  const scrub=1-.35*ss(0,1,(cw-brushX)/cw);w.globalAlpha=scrub;w.drawImage(work2,0,0);w.globalAlpha=1;
+  // pre-soak wet sheen
+  w.save();w.globalCompositeOperation='source-atop';const wet=w.createLinearGradient(preX-60,0,preX+60,0);wet.addColorStop(0,'rgba(170,210,255,0)');wet.addColorStop(1,'rgba(170,210,255,.12)');w.fillStyle=wet;w.fillRect(0,0,cw,ch);w.restore();
+  // foam: coloured layers from each foam arch, cleared by the rinse
+  ['p','b','y'].forEach((k,i)=>{const fx=lx(ST.foam[i]);if(fx>=cw||rinseX<=0)return;const t=foamTex[k];
+   w2.clearRect(0,0,cw,ch);w2.globalCompositeOperation='source-over';w2.drawImage(t,0,0);w2.globalCompositeOperation='destination-in';w2.drawImage(carMask,0,0);
+   const m=w2.createLinearGradient(rinseX-40,0,rinseX+40,0);m.addColorStop(0,'#000');m.addColorStop(1,'rgba(0,0,0,0)');
+   const m2=w2.createLinearGradient(fx-50,0,fx+50,0);m2.addColorStop(0,'rgba(0,0,0,0)');m2.addColorStop(1,'#000');
+   w2.fillStyle=m;w2.fillRect(0,0,cw,ch);w2.fillStyle=m2;w2.fillRect(0,0,cw,ch);w2.globalCompositeOperation='source-over';
+   w.globalAlpha=.8-i*.15;w.drawImage(work2,0,0);w.globalAlpha=1});
+  // wet beads after rinse until dryer
+  if(rinseX<cw){w.save();w.globalCompositeOperation='source-atop';for(let i=0;i<500;i++){const bx=R(i,21)*cw,by=R(i,22)*ch*.8;if(bx<rinseX||bx>wetDryX)continue;w.fillStyle='rgba(230,245,255,.55)';w.beginPath();w.arc(bx,by,1+R(i,23)*2.2,0,7);w.fill()}w.restore()}
+  // exit glint
+  const gx=ss(.88,.98,p);if(gx>0&&gx<1){w.save();w.globalCompositeOperation='source-atop';const gg=w.createLinearGradient(gx*cw*1.4-260,0,gx*cw*1.4,ch);gg.addColorStop(0,'rgba(255,255,255,0)');gg.addColorStop(.5,'rgba(255,255,255,.22)');gg.addColorStop(1,'rgba(255,255,255,0)');w.fillStyle=gg;w.fillRect(0,0,cw,ch);w.restore()}
+  // reflection on the wet floor
+  g.save();g.globalAlpha=.18;g.translate(CAR.x,CAR.y+ch*2-18);g.scale(1,-1);g.drawImage(work,0,0);g.restore();
+  g.save();g.globalAlpha=.55;const sh=g.createRadialGradient(960,836,10,960,836,820);sh.addColorStop(0,'rgba(0,0,0,.8)');sh.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=sh;g.fillRect(100,800,1720,70);g.restore();
+  g.drawImage(work,CAR.x,CAR.y);
+  // spinning wheels: rotate the rim discs
+  const ang=T(p)/88;WH.forEach(h=>{g.save();g.beginPath();g.arc(CAR.x+h.x,CAR.y+h.y,h.r,0,7);g.clip();g.translate(CAR.x+h.x,CAR.y+h.y);g.rotate(ang);g.drawImage(work,-h.x,-h.y);g.restore()});
+ }
+ let MIR=0,pc,pc2,hc;
+ function gantry(g,x,glow){ // steel arch post with a blue LED strip, like the entrance arch
+  g.save();const gr=g.createLinearGradient(x-34,0,x+34,0);gr.addColorStop(0,'#1A2029');gr.addColorStop(.5,'#3A4553');gr.addColorStop(1,'#141920');
+  g.fillStyle=gr;g.fillRect(x-34,60,68,900);g.fillRect(x-300,60,600,46);
+  g.shadowColor='rgba(70,140,255,1)';g.shadowBlur=40;g.fillStyle=`rgba(120,180,255,${.75+glow*.25})`;g.fillRect(x+30,70,8,880);g.fillRect(x-300,100,600,7);g.shadowBlur=0;
+  for(let i=0;i<9;i++){g.fillStyle='#0C1015';g.fillRect(x-44,140+i*90,14,10)}
+  const lg=g.createRadialGradient(x,520,10,x,520,520);lg.addColorStop(0,'rgba(90,150,255,.16)');lg.addColorStop(1,'rgba(90,150,255,0)');g.fillStyle=lg;g.fillRect(x-520,0,1040,1084);
+  g.restore()}
+ function photoCar(g,p){ // the studio photo itself, dirty -> foamed -> clean, nothing cut out
+  const PW=1280,PH=723,k=PW/1920;if(!pc){pc=mk(PW,PH);pc2=mk(PW,PH)}
+  const a=pc.getContext('2d'),b=pc2.getContext('2d');a.setTransform(1,0,0,1,0,0);a.clearRect(0,0,PW,PH);a.drawImage(imgs.studio,0,0,PW,PH);
+  const rx=(sx(ST.rinse,p))*k; // world x of the rinse arch
+  b.setTransform(1,0,0,1,0,0);b.clearRect(0,0,PW,PH);b.drawImage(imgs.pdirty,0,0,PW,PH);b.globalCompositeOperation='destination-in';
+  const gd=b.createLinearGradient(rx-50,0,rx+50,0);gd.addColorStop(0,'#000');gd.addColorStop(1,'rgba(0,0,0,0)');b.fillStyle=gd;b.fillRect(0,0,PW,PH);b.globalCompositeOperation='source-over';
+  a.drawImage(pc2,0,0);
+  // foam on the body only (car silhouette), between the foam arches and the rinse
+  const fx=sx(ST.foam[0],p)*k;if(fx<PW*1.2&&rx>-50){
+   b.clearRect(0,0,PW,PH);b.globalAlpha=1;
+   ['p','b','y','w'].forEach((t,i)=>{b.globalAlpha=.55-i*.08;b.drawImage(foamTex[t],CAR.x*k+i*6,CAR.y*k+i*4,CAR.w*k,CAR.h*k)});b.globalAlpha=1;
+   b.globalCompositeOperation='destination-in';b.drawImage(carMask,CAR.x*k,CAR.y*k,CAR.w*k,CAR.h*k);
+   const m=b.createLinearGradient(rx-40,0,rx+40,0);m.addColorStop(0,'#000');m.addColorStop(1,'rgba(0,0,0,0)');b.fillStyle=m;b.fillRect(0,0,PW,PH);
+   const m2=b.createLinearGradient(fx-60,0,fx+60,0);m2.addColorStop(0,'rgba(0,0,0,0)');m2.addColorStop(1,'#000');b.fillStyle=m2;b.fillRect(0,0,PW,PH);
+   b.globalCompositeOperation='source-over';a.drawImage(pc2,0,0)}
+  // water beads after the rinse until the dryer
+  const dx=sx(ST.dry,p)*k;a.save();a.globalCompositeOperation='source-atop';
+  for(let i=0;i<420;i++){const bx=(CAR.x+R(i,21)*CAR.w)*k,by=(CAR.y+R(i,22)*CAR.h*.8)*k;if(bx<rx||bx>dx)continue;a.fillStyle='rgba(230,245,255,.5)';a.beginPath();a.arc(bx,by,.8+R(i,23)*1.6,0,7);a.fill()}a.restore();
+  g.drawImage(pc,0,0,1920,1084)}
+ function drawSide(g,p,W,H,cam){MIR=cam.m?1:0;
+  const base=(W<H?W/1560:Math.min(W/1800,H/760)),z=base*cam.z;g.setTransform(cam.m?-z:z,0,0,z,W/2-(cam.m?-1:1)*cam.cx*z,H/2-cam.cy*z);
+  g.fillStyle='#050608';g.fillRect(-1000,-600,3920,2300);
+  // back arch posts glow behind the car (lighten keeps the car dark)
+  photoCar(g,p);
+  g.save();g.globalCompositeOperation='lighten';[ST.pre,ST.rinse,ST.wax,ST.dry].forEach(w=>{const x=sx(w,p)+220;if(x>-400&&x<2400){const lg=g.createLinearGradient(x-20,0,x+20,0);lg.addColorStop(0,'rgba(30,60,110,0)');lg.addColorStop(.5,'rgba(60,110,200,.55)');lg.addColorStop(1,'rgba(30,60,110,0)');g.fillStyle=lg;g.fillRect(x-20,40,40,760)}});g.restore();
+  // equipment in front of the car
+  spray(g,sx(ST.pre,p),p,'170,205,255',10,16);
+  ST.foam.forEach((f,i)=>foamCurtain(g,sx(f,p),p,['255,150,200','140,200,255','255,220,120'][i]));
+  g.save();g.filter='blur(2.5px)';brush(g,sx(ST.brush,p),p,1);mitter(g,sx(ST.mitt,p),p);brush(g,sx(ST.brush+700,p),p,1);g.restore();
+  jets(g,sx(ST.rinse,p),p);spray(g,sx(ST.wax,p),p,'200,220,255',10,10);dryer(g,sx(ST.dry,p),p);
+  [ST.enter,ST.pre,ST.foam[1],ST.rinse,ST.wax,ST.dry,ST.exit].forEach(w=>{const x=sx(w,p);if(x>-400&&x<2400)gantry(g,x,.5+.5*Math.sin(p*60+w))});
+  const dxx=sx(ST.dry,p);if(dxx>-200&&dxx<2100){for(let i=0;i<140;i++){const life=(R(i,41)+T(p)*.004)%1,px=dxx-40-life*700+R(i,42)*60,py=330+R(i,43)*420-life*120;g.fillStyle=`rgba(225,240,255,${(1-life)*.7})`;g.beginPath();g.ellipse(px,py,3+life*6,1.6,0,0,7);g.fill()}}
+  g.setTransform(1,0,0,1,0,0);
+  // match the entrance shot: cold blue grade and drifting mist
+  g.save();g.globalCompositeOperation='soft-light';g.fillStyle='rgba(60,120,230,.55)';g.fillRect(0,0,W,H);g.restore();
+  mist(g,W,H,p*6,'190,215,255',.9)}
+ function cover(g,img,W,H,zoom,fx,fy){const s=Math.max(W/img.width,H/img.height)*zoom,w=img.width*s,h=img.height*s;g.drawImage(img,W*fx-w*fx,H*fy-h*fy,w,h)}
+ function mist(g,W,H,t,col,amt){for(let i=0;i<26;i++){const x=(R(i,51)*1.4-.2+t*.15*(R(i,52)-.3))*W,y=(R(i,53)*.9)*H,r=(.15+R(i,54)*.25)*Math.max(W,H);const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,`rgba(${col},${amt*(.10+R(i,55)*.1)})`);gr.addColorStop(1,`rgba(${col},0)`);g.fillStyle=gr;g.fillRect(x-r,y-r,r*2,r*2)}}
+ function shotEnter(g,t,W,H){const im=imgs.enter;cover(g,im,W,H,1+t*.06,.45,.6);mist(g,W,H,t,'190,215,255',1);
+  // LED arch pulse
+  g.fillStyle=`rgba(80,150,255,${.06+.05*Math.sin(t*12)})`;g.fillRect(0,0,W,H)}
+ function cabin(g,W,H,warm){ // dark interior silhouette: roof, pillars, mirror, dash, steering wheel
+  g.save();const k=Math.min(W,H);g.fillStyle='#030405';
+  g.beginPath();g.moveTo(0,0);g.lineTo(W,0);g.lineTo(W,H*.12);g.quadraticCurveTo(W/2,H*.05,0,H*.12);g.fill();
+  g.beginPath();g.moveTo(0,0);g.lineTo(W*.13,H*.1);g.lineTo(W*.02,H*.78);g.lineTo(0,H*.8);g.fill();
+  g.beginPath();g.moveTo(W,0);g.lineTo(W*.87,H*.1);g.lineTo(W*.98,H*.78);g.lineTo(W,H*.8);g.fill();
+  g.beginPath();g.moveTo(0,H);g.lineTo(0,H*.74);g.quadraticCurveTo(W*.5,H*.62,W,H*.74);g.lineTo(W,H);g.fill();
+  // dash top highlight
+  g.strokeStyle=warm?'rgba(255,170,90,.35)':'rgba(140,190,255,.3)';g.lineWidth=2;g.beginPath();g.moveTo(0,H*.74);g.quadraticCurveTo(W*.5,H*.62,W,H*.74);g.stroke();
+  // mirror
+  g.fillStyle='#050607';g.beginPath();g.roundRect?g.roundRect(W*.44,H*.1,W*.12,H*.07,10):g.rect(W*.44,H*.1,W*.12,H*.07);g.fill();g.fillRect(W*.497,0,W*.006,H*.11);
+  // steering wheel
+  g.strokeStyle='#060708';g.lineWidth=k*.05;g.beginPath();g.ellipse(W*.3,H*1.0,W*.17,H*.24,0,Math.PI*1.08,Math.PI*1.92);g.stroke();
+  g.strokeStyle=warm?'rgba(255,160,80,.25)':'rgba(140,190,255,.2)';g.lineWidth=2;g.beginPath();g.ellipse(W*.3,H*1.0,W*.17+k*.025,H*.24+k*.025,0,Math.PI*1.1,Math.PI*1.9);g.stroke();
+  g.restore()}
+ function tunnelView(g,W,H,t,warm){ // blurred tunnel seen through the glass, lights rushing past
+  g.fillStyle=warm?'#140A05':'#04070D';g.fillRect(0,0,W,H);
+  for(let i=0;i<40;i++){const ph=(R(i,61)+t*.9)%1,sc=.3+ph*1.6,ang=R(i,62)*Math.PI*2,rr=(.08+ph*.7)*Math.max(W,H)*.6,x=W/2+Math.cos(ang)*rr,y=H*.42+Math.sin(ang)*rr*.55,r=(10+R(i,63)*30)*sc;
+   const cols=warm?['255,150,60','255,200,120','255,110,40']:['70,150,255','255,80,170','190,230,255'];const c=cols[i%3];const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,`rgba(${c},${.55*(1-ph)+.1})`);gr.addColorStop(1,`rgba(${c},0)`);g.fillStyle=gr;g.fillRect(x-r,y-r,r*2,r*2)}
+  if(warm){const e=g.createRadialGradient(W/2,H*.42,0,W/2,H*.42,W*.5*(.3+t));e.addColorStop(0,`rgba(255,235,200,${.25+t*.6})`);e.addColorStop(1,'rgba(255,235,200,0)');g.fillStyle=e;g.fillRect(0,0,W,H)}}
+ function shotFoamPOV(g,t,W,H){tunnelView(g,W,H,t,0);
+  // brush silhouettes sweeping across the glass
+  for(let b=0;b<2;b++){const bx=W*(1.3-((t*1.6+b*.6)%1.6)),gr=g.createLinearGradient(bx-W*.18,0,bx+W*.18,0);gr.addColorStop(0,'rgba(40,90,200,0)');gr.addColorStop(.5,b?'rgba(230,60,140,.55)':'rgba(40,110,255,.55)');gr.addColorStop(1,'rgba(40,90,200,0)');g.fillStyle=gr;g.fillRect(bx-W*.18,0,W*.36,H)}
+  // foam sheets on the windshield sliding down, coverage grows then streaks
+  const tex=[foamTex.p,foamTex.b,foamTex.y,foamTex.w];
+  for(let l=0;l<4;l++){const st=l*.12,c=ss(st,st+.25,t),slide=Math.max(0,t-st-.2)*H*.35;if(c<=0)continue;
+   g.save();g.globalAlpha=c*(.75-l*.08);const tw=W*1.3,th=H*1.2,ox=-W*.15+Math.sin(l*2)*W*.05,oy=-H*.15+slide+(1-c)*-H*.6;
+   g.drawImage(tex[l],ox,oy,tw,th);g.restore()}
+  // drip channels where foam slid off
+  g.save();g.globalCompositeOperation='destination-out';for(let i=0;i<26;i++){const x=R(i,71)*W,len=ss(.35,.95,t)*H*(.2+R(i,72)*.6),w=4+R(i,73)*10;const gr=g.createLinearGradient(0,H*.1,0,H*.1+len);gr.addColorStop(0,'rgba(0,0,0,.0)');gr.addColorStop(.3,'rgba(0,0,0,.55)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(x,H*.1,w,len)}g.restore();
+  // re-fill knocked-out areas with tunnel view (behind)
+  g.save();g.globalCompositeOperation='destination-over';tunnelView(g,W,H,t,0);g.restore();
+  cabin(g,W,H,0)}
+ function shotDryPOV(g,t,W,H){tunnelView(g,W,H,t,1);
+  // water beads blown up and sideways across the glass
+  for(let i=0;i<260;i++){const sp=.4+R(i,81)*1.2,ph=(R(i,82)+t*sp)%1,x=(R(i,83)*1.2-.1)*W+ph*W*.25,y=H*(.95-ph*1.0)+R(i,84)*H*.2,r=2+R(i,85)*7;if(y<H*.08)continue;
+   g.strokeStyle=`rgba(255,230,200,${.18})`;g.lineWidth=r*.8;g.beginPath();g.moveTo(x,y);g.lineTo(x-r*6,y+r*9);g.stroke();
+   const gr=g.createRadialGradient(x-r*.3,y-r*.3,0,x,y,r);gr.addColorStop(0,'rgba(255,255,255,.9)');gr.addColorStop(.6,'rgba(255,220,180,.35)');gr.addColorStop(1,'rgba(255,200,150,.05)');g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+  cabin(g,W,H,1)}
+ /* the film: [start, kind, camera...] */
+ const FILM=[
+  [0,'enter'],
+  [.10,'side',{z:[1.0,1.0],cx:[960,960],cy:[640,640]}],
+  [.21,'foam'],
+  [.33,'side',{z:[.96,1.0],cx:[950,950],cy:[600,620],m:1}],
+  [.45,'side',{z:[1.0,.96],cx:[945,950],cy:[650,630]}],
+  [.56,'dry'],
+  [.66,'exit'],
+  [.76,'hero']];
+ function draw(p){
+  if(ready<need)return;p=cl(p,0,1);const W=cv.width,H=cv.height,g=X;g.setTransform(1,0,0,1,0,0);
+  let i=0;for(let k=0;k<FILM.length;k++)if(p>=FILM[k][0])i=k;const f=FILM[i],e=FILM[i+1]?FILM[i+1][0]:1,t=cl((p-f[0])/(e-f[0]),0,1);
+  g.fillStyle='#06080B';g.fillRect(0,0,W,H);
+  if(f[1]==='enter')shotEnter(g,t,W,H);
+  else if(f[1]==='foam')shotFoamPOV(g,t,W,H);
+  else if(f[1]==='dry')shotDryPOV(g,t,W,H);
+  else if(f[1]==='side'){const c=f[2],q=ss(0,1,t);drawSide(g,p,W,H,{z:lerp(c.z[0],c.z[1],q),cx:lerp(c.cx[0],c.cx[1],q),cy:lerp(c.cy[0],c.cy[1],q),m:c.m})}
+  else if(f[1]==='hero'){ // the finished car: slow push-in, light sweep, sparkles on chrome
+   const im=imgs.studio,base=(W<H?W/1560:Math.min(W/1800,H/760)),z=base*(1+(W>H*1.2?.03:.1)*ss(0,1,t)),cx=W>H*1.2?lerp(850,870,ss(0,1,t)):960,cy=lerp(560,600,t);g.setTransform(z,0,0,z,W/2-cx*z,H/2-cy*z);
+   g.fillStyle='#050608';g.fillRect(-1000,-600,3920,2300);g.drawImage(im,0,0,1920,1084);
+   const k=1;if(!hc){hc=mk(CAR.w,CAR.h)}const h=hc.getContext('2d');h.clearRect(0,0,CAR.w,CAR.h);
+   for(const sw of [[.12,.42],[.55,.85]]){const q=ss(sw[0],sw[1],t);if(q>0&&q<1){const x=-300+q*(CAR.w+600),gg=h.createLinearGradient(x-220,0,x+220,CAR.h*.4);gg.addColorStop(0,'rgba(255,255,255,0)');gg.addColorStop(.5,'rgba(255,255,255,.42)');gg.addColorStop(1,'rgba(255,255,255,0)');h.fillStyle=gg;h.fillRect(0,0,CAR.w,CAR.h)}}
+   h.globalCompositeOperation='destination-in';h.drawImage(carMask,0,0);h.globalCompositeOperation='source-over';g.save();g.globalCompositeOperation='screen';g.drawImage(hc,CAR.x,CAR.y);g.restore();
+   const SP=[[1660,700],[860,440],[1180,560],[560,575],[1530,690],[330,600],[1470,745],[505,733]];
+   SP.forEach(([x,y],i)=>{const tw=Math.max(0,Math.sin((t*3.2-i*.13)*Math.PI*2));if(tw<.2)return;const r=(14+i%3*6)*tw;g.save();g.translate(x,y);g.rotate(Math.PI/4*(i%2));g.globalCompositeOperation='screen';const gr=g.createRadialGradient(0,0,0,0,0,r);gr.addColorStop(0,'rgba(255,255,255,.95)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.beginPath();g.arc(0,0,r*.5,0,7);g.fill();g.fillStyle=`rgba(255,255,255,${.8*tw})`;g.fillRect(-r*1.6,-1,r*3.2,2);g.fillRect(-1,-r*1.6,2,r*3.2);g.restore()});
+   g.setTransform(1,0,0,1,0,0)}
+  else{ // exit: tunnel melts into the studio shot the site opens on
+   drawSide(g,p,W,H,{z:1,cx:940,cy:lerp(620,560,t)});const a=ss(.45,1,t);
+   if(a>0){g.globalAlpha=a;const im=imgs.studio,base=(W<H?W/1560:Math.min(W/1800,H/760));const z=base,ox=W/2-960*z,oy=H/2-560*z;g.fillStyle='#050608';g.fillRect(0,0,W,H);g.drawImage(im,ox,oy,1920*z,1084*z);g.globalAlpha=1}}
+  // blown droplets near the dryer (side shots)
+  const s=Math.min(.012,(p-f[0])),s2=e-p;if((p-f[0])<.01&&p>.01){g.fillStyle=`rgba(255,255,255,${(1-(p-f[0])/.01)*.3})`;g.fillRect(0,0,W,H)}
+  const v=g.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.75);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.5)');g.fillStyle=v;g.fillRect(0,0,W,H);
+ }
+ return {draw,get ready(){return ready>=need}};
+};
+
+(function(){const sec=document.getElementById('wash'),cv=document.getElementById('washCv');if(!sec||!window.WashScene)return;
+ const RMq=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const LBL=[[0,'Rolling in'],[.10,'Pre-soak'],[.21,'Triple foam'],[.33,'Soft-cloth brushes'],[.45,'High-pressure rinse'],[.56,'Dryer'],[.66,'Spotless'],[.76,'Sparkle Armor']];
+ const S=WashScene(cv,{base:'img/',onready:()=>{sz();draw()}});let last=-1,want=0,raf=0;
+ function sz(){const d=Math.min(devicePixelRatio||1,1.5);cv.width=Math.round(cv.clientWidth*d);cv.height=Math.round(cv.clientHeight*d);last=-1}
+ function prog(){const r=sec.getBoundingClientRect(),span=sec.offsetHeight-innerHeight;return Math.min(1,Math.max(0,-r.top/span))}
+ function draw(){raf=0;const q=prog(),p=RMq?1:Math.min(1,q/.9);if(Math.abs(p-last)<.0004)return;last=p;S.draw(p);
+  document.getElementById('washHint').style.opacity=p<.03?1:0;
+  let k=0;LBL.forEach((l,i)=>{if(p>=l[0])k=i});document.getElementById('washStepT').textContent=LBL[k][1];document.getElementById('washBar').style.width=(p*100).toFixed(1)+'%';
+  document.getElementById('washStep').style.opacity=p>.03&&p<.8?1:0;document.getElementById('washEnd').classList.toggle('on',p>.82)}
+ addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(draw)},{passive:true});addEventListener('resize',()=>{sz();draw()});
+})();
+</script>
 </body>
 </html>
