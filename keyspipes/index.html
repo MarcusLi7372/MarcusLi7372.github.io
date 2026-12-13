@@ -71,6 +71,7 @@
 .piano{position:relative;height:clamp(180px,30vw,280px);display:flex;background:#0e1622;border-radius:14px;padding:12px 12px 14px;box-shadow:inset 0 2px 0 #ffffff10}
 .wk{flex:1;position:relative;background:linear-gradient(#fff,#f1efe9);border-radius:0 0 8px 8px;margin:0 1.5px;box-shadow:inset 0 -6px 0 #d9d4c8;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;color:#55544f;font-size:12px;transition:transform .06s}
 .wk.on{background:linear-gradient(#e9eef6,#d5deeb);box-shadow:inset 0 -2px 0 #b9c5d6;transform:translateY(2px)}
+.kl{display:none}@media (hover:hover) and (pointer:fine){.wk .kl,.bk .kl{display:block;position:absolute;left:50%;transform:translateX(-50%);font:700 12px/1 var(--font-text,inherit);letter-spacing:.02em;pointer-events:none}.wk .kl{bottom:34px;color:#3c5a82;background:#e6ecf4;border-radius:5px;padding:4px 6px}.bk .kl{bottom:10px;color:#fff;opacity:.85}.wk.knext .kl,.bk.knext .kl{background:#1c2a3e;color:#ffe08a;opacity:1;padding:4px 6px;border-radius:5px}}@media (hover:none),(pointer:coarse){#kbHint{display:none}}
 .bk{position:absolute;top:12px;width:calc((100% - 24px)/15*.62);height:60%;background:linear-gradient(#2b2f36,#0a0c10);border-radius:0 0 6px 6px;z-index:2;cursor:pointer;box-shadow:inset 0 -5px 0 #000,0 3px 4px #0006;transition:transform .06s}
 .bk.on{background:linear-gradient(#3c5a82,#22344d);transform:translateY(2px);box-shadow:inset 0 -2px 0 #000}
 .hint{margin-top:14px;font-size:.95rem}
@@ -360,7 +361,7 @@
       <div id="boardHome">
         <div class="board" id="b-piano" role="tabpanel" aria-labelledby="t-piano">
           <div class="piano" id="piano" aria-label="Piano keyboard, two octaves"></div>
-          <p class="hint muted">On a computer, play with your keyboard: <kbd>A</kbd> to <kbd>K</kbd> for the white keys, <kbd>W</kbd> <kbd>E</kbd> <kbd>T</kbd> <kbd>Y</kbd> <kbd>U</kbd> for the black ones.</p>
+          <p class="hint muted" id="kbHint">Play with your keyboard: the letters are on the keys. <kbd>Z</kbd> and <kbd>X</kbd> move down or up an octave. Now playing from <b id="kbOct">C4</b>.</p>
         </div>
         <div class="board" id="b-sax" role="tabpanel" aria-labelledby="t-sax" hidden>
           <div class="sax" id="sax" aria-label="Saxophone with eight keys"></div>
@@ -575,7 +576,9 @@ var blackAfter=[0,1,3,4,5];
 for(var o2=0;o2<2;o2++)blackAfter.forEach(function(i){var idx=o2*7+i,b=document.createElement('div');b.className='bk';var m=60+o2*12+W[i]+1;b.dataset.m=m;b.setAttribute('aria-label','black key');b.style.left='calc(12px + (100% - 24px) * '+((idx+1)/15)+' - (100% - 24px)/15*.31)';piano.appendChild(b)});
 var P=wire(piano,'.wk,.bk',pianoNote);
 var KM={a:60,w:61,s:62,e:63,d:64,f:65,t:66,g:67,y:68,h:69,u:70,j:71,k:72};
-addEventListener('keydown',function(e){if(e.repeat||e.metaKey||e.ctrlKey||/INPUT|TEXTAREA/.test((e.target.tagName||'')))return;var m=KM[e.key.toLowerCase()];if(m==null||$('#b-piano').hidden)return;var r=piano.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;P.down('k'+e.key.toLowerCase(),piano.querySelector('[data-m="'+m+'"]'))});
+var OCT=0;function labelKeys(){piano.querySelectorAll('.kl').forEach(function(x){x.remove()});Object.keys(KM).forEach(function(k){var el=piano.querySelector('[data-m="'+(KM[k]+OCT)+'"]');if(!el)return;var sp=document.createElement('span');sp.className='kl';sp.textContent=k.toUpperCase();sp.setAttribute('aria-hidden','true');el.appendChild(sp)});var o=$('#kbOct');if(o)o.textContent=OCT?'C5':'C4'}
+window.setOct=function(v){v=v?12:0;if(v!==OCT){OCT=v;labelKeys()}};labelKeys();
+addEventListener('keydown',function(e){if(e.repeat||e.metaKey||e.ctrlKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||'')))return;var key=e.key.toLowerCase();if((key==='z'||key==='x')&&!$('#b-piano').hidden){var r0=piano.getBoundingClientRect();if(r0.bottom>0&&r0.top<innerHeight){setOct(key==='x');return}}var m=KM[key];if(m!=null)m+=OCT;if(m==null||$('#b-piano').hidden)return;var r=piano.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;P.down('k'+key,piano.querySelector('[data-m="'+m+'"]'))});
 addEventListener('keyup',function(e){P.up('k'+e.key.toLowerCase())});
 
 /* ---------- saxophone: eight keys, D4 major scale ---------- */
@@ -652,7 +655,7 @@ $('#t-piano').onclick=function(){show('piano')};$('#t-sax').onclick=function(){s
   document.querySelectorAll('.knext').forEach(function(k){k.classList.remove('knext')});
   if(cur<0)return;var S=SONGS[cur].v;
   if(pos>=S.length){st.textContent='You played '+SONGS[cur].n+'! Tap the song to play it again.';return}
-  var m=S[pos][0];document.querySelectorAll('#piano [data-m="'+m+'"],#sax [data-m="'+m+'"]').forEach(function(k){k.classList.add('knext')});
+  var m=S[pos][0];document.querySelectorAll('#piano [data-m="'+m+'"],#sax [data-m="'+m+'"]').forEach(function(k){k.classList.add('knext')});if(window.setOct&&m!==72)setOct(m>72);
   st.textContent='Note '+(pos+1)+' of '+S.length+': press the glowing '+NAME[m]+' key.';
   var hx=+heads[pos].h.getAttribute('cx'),box=sheet.clientWidth||300,scale=(sv.getBoundingClientRect().width||W)/W;sheet.scrollLeft=Math.max(0,hx*scale-box/2)}
  window.onNote=function(m){if(cur<0)return;var S=SONGS[cur].v;if(pos>=S.length)return;if(m===S[pos][0]){pos++;mark()}};
