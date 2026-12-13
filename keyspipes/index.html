@@ -131,6 +131,98 @@
 .how p{margin:0;color:#3f4957}
 /* leadflow in the studio's colours */
 #lf{--lf-accent:#3c5a82;--lf-ink:#1c2a3e;--lf-muted:#5b6573;--lf-card:#fff;--lf-line:rgba(28,42,62,.14)}
+
+/* ===== v2 interactive layer ===== */
+/* hero keys */
+.hero{position:relative;overflow:hidden}
+.keysband{padding-block:18px 26px;background:var(--p-bg)}
+.hkeys-hint{margin:0 0 8px;font-size:.9rem;color:var(--p-muted);transition:opacity .4s}
+.hkeys{display:flex;height:clamp(64px,9vh,96px);border-top:4px solid #1c2a3e;border-radius:4px 4px 0 0;touch-action:none;user-select:none;-webkit-user-select:none;position:relative}
+.hk{flex:1;margin:0 1px;border-radius:0 0 7px 7px;background:linear-gradient(#fff,#f1efe9);border:1px solid #1c2a3e2e;border-top:0;box-shadow:inset 0 -5px 0 #d9d4c8,0 6px 14px -8px #1c2a3e55;transform-origin:top;transition:transform .07s,background .12s}
+.hk,.hkb{animation:keyIn .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.3s + var(--i,0)*22ms)}
+@keyframes keyIn{from{opacity:0;translate:0 -40%}}
+@media (prefers-reduced-motion:reduce){.hk,.hkb{animation:none}}
+.hk.on{background:linear-gradient(#e3ebf6,#c9d6e8);transform:scaleY(.94)}
+.hkb{position:absolute;top:0;height:60%;border-radius:0 0 5px 5px;background:linear-gradient(#2c323b,#0c0f13);z-index:2;transition:transform .07s}
+.hkb.on{background:linear-gradient(#3c5a82,#22344d);transform:scaleY(.95)}
+
+.hero-find{margin-left:10px;background:transparent!important;color:var(--p-ink)!important;border:1px solid color-mix(in srgb,var(--p-ink) 30%,transparent)!important}
+.hero-find:hover{background:color-mix(in srgb,var(--p-ink) 6%,transparent)!important}
+@media (max-width:600px){.hero-find{display:none!important}}
+.hero__bg{will-change:transform}
+/* instrument cards */
+.icards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gutter,20px);margin-top:28px}
+@media (max-width:900px){.icards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.icard{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:#fff;border:1px solid color-mix(in srgb,var(--p-ink) 12%,transparent);position:relative;transition:transform .25s,box-shadow .25s}
+.icard:hover,.icard.on{transform:translateY(-3px);box-shadow:0 18px 40px -18px #1c2a3e66}
+.icard:focus-visible{outline:2px solid var(--p-accent);outline-offset:3px}
+.icard__ph{display:block;aspect-ratio:3/4;overflow:hidden;background:var(--p-surface)}
+.icard__ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.icard:hover .icard__ph img,.icard.on .icard__ph img{transform:scale(1.05)}
+.icard__txt{display:grid;gap:2px;padding:14px 16px 16px}
+.icard__txt b{font-weight:500;font-size:1.15rem}
+.icard__txt em{font-style:normal;color:var(--p-accent)}
+.icard__txt small{color:var(--p-muted);font-size:.95rem}
+.icard__eq{position:absolute;top:12px;right:12px;display:flex;gap:3px;align-items:flex-end;height:22px;padding:6px 8px;border-radius:999px;background:#1c2a3ecc;opacity:0;transition:opacity .2s}
+.icard.on .icard__eq{opacity:1}
+.icard__eq i{width:3px;height:30%;background:#fff;border-radius:2px}
+.icard.on .icard__eq i{animation:eq .5s ease-in-out infinite alternate}
+.icard.on .icard__eq i:nth-child(2){animation-delay:.12s}.icard.on .icard__eq i:nth-child(3){animation-delay:.25s}.icard.on .icard__eq i:nth-child(4){animation-delay:.07s}
+@keyframes eq{from{height:20%}to{height:100%}}
+/* finder */
+.finder{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media (max-width:820px){.finder{grid-template-columns:1fr}}
+.finder__side p{color:var(--p-muted)}
+.fsteps{display:flex;gap:8px;margin-top:18px}
+.fsteps i{width:34px;height:4px;border-radius:4px;background:color-mix(in srgb,var(--p-ink) 15%,transparent);transition:background .3s}
+.fsteps i.on{background:var(--p-accent)}
+.fq h3{margin:0 0 14px;font-size:1.35rem;font-weight:500}
+.fopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:480px){.fopts{grid-template-columns:1fr}}
+.fopt{all:unset;box-sizing:border-box;cursor:pointer;min-height:64px;padding:14px 16px;border-radius:12px;background:#fff;border:1px solid color-mix(in srgb,var(--p-ink) 14%,transparent);display:flex;align-items:center;gap:12px;transition:border-color .2s,transform .15s,background .2s}
+.fopt:hover{border-color:var(--p-accent);transform:translateY(-2px)}
+.fopt:active{transform:scale(.98)}
+.fopt:focus-visible{outline:2px solid var(--p-accent);outline-offset:2px}
+.fopt b{font-weight:500;display:block}.fopt small{color:var(--p-muted);display:block}
+.fopt .ply{flex:none;width:34px;height:34px;border-radius:50%;background:var(--p-accent);display:grid;place-items:center}
+.fres{display:grid;grid-template-columns:140px 1fr;gap:18px;align-items:center;padding:16px;border-radius:14px;background:#fff;border:1px solid color-mix(in srgb,var(--p-ink) 12%,transparent)}
+.fres img{width:140px;aspect-ratio:3/4;object-fit:cover;border-radius:10px}
+.fres h3{margin:0 0 6px}
+.fres p{margin:0 0 12px;color:var(--p-muted)}
+.fres .btn-row{display:flex;flex-wrap:wrap;gap:10px}
+.frestart{all:unset;cursor:pointer;color:var(--p-accent);min-height:44px;display:inline-flex;align-items:center}
+@media (max-width:480px){.fres{grid-template-columns:96px 1fr}.fres img{width:96px}}
+/* teacher flip cards */
+.flip{perspective:1400px;display:flex;flex-direction:column;gap:12px}
+.flip__in{position:relative;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.7,.2,1);min-height:clamp(380px,40vw,470px)}
+.flip.on .flip__in{transform:rotateY(180deg)}
+.flip__front,.flip__back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;overflow:hidden}
+.flip__front figure{margin:0;height:100%}
+.flip__front img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.flip:hover .flip__front img{transform:scale(1.03)}
+.flip__cap{position:absolute;left:0;right:0;bottom:0;padding:48px 20px 18px;background:linear-gradient(transparent,#0d1522e6);color:#fff}
+.flip__cap h3,.flip__cap .role{color:#fff;margin:0}
+.flip__back{transform:rotateY(180deg);background:var(--p-inv-bg);color:var(--p-inv-ink);padding:28px;display:flex;flex-direction:column;justify-content:center}
+.flip__back h3{color:#fff;margin:0}.flip__back .role{color:#c9d3e2;margin:4px 0 14px}
+.flip__back p{color:#e6ebf2}.flip__back ul{margin:10px 0 0;padding:0;list-style:none;color:#c9d3e2}.flip__back li{margin:6px 0;padding-left:14px;position:relative}.flip__back li:before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--brass)}
+.flip__btn{align-self:flex-start;font:inherit;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid color-mix(in srgb,var(--p-ink) 25%,transparent);background:transparent;color:var(--p-ink);cursor:pointer;transition:background .2s}
+.flip__btn:hover{background:color-mix(in srgb,var(--p-ink) 6%,transparent)}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gutter,20px);margin:40px 0 0}
+@media (max-width:820px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stats div{border-top:2px solid var(--p-accent);padding-top:12px}
+.stats dt{color:var(--p-muted);font-size:.95rem;order:2}
+.stats dd{margin:0 0 4px;font-size:clamp(2.2rem,5vw,3.4rem);font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stats div{display:flex;flex-direction:column-reverse}
+/* gallery (JS-driven) */
+.gal__row{animation:none!important;will-change:transform;cursor:grab}
+.gal.drag .gal__row{cursor:grabbing}
+.gal{touch-action:pan-y}
+.galhint{font-size:.95rem}
+.trail{position:fixed;left:0;top:0;width:140px;border-radius:10px;pointer-events:none;z-index:50;box-shadow:0 18px 40px -14px #0008}
+/* staff progress */
+.staff{position:absolute;left:0;right:0;bottom:-9px;height:9px;pointer-events:none;opacity:.9}
+.staff svg{width:100%;height:100%;display:block;overflow:visible}
 </style>
 </head>
 <body>
@@ -148,6 +240,7 @@
       <a class="nav__link" href="tel:+16478479789">(647) 847-9789</a>
       <a class="btn btn--primary" href="#book">Book a free trial</a>
     </div>
+    <div class="staff" aria-hidden="true"><svg id="staffSvg" preserveAspectRatio="none"></svg></div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
     </button>
@@ -161,30 +254,27 @@
       <div class="hero__text">
         <h1 id="hero-h">Piano and woodwind lessons in Richmond Hill</h1>
         <p class="hero__lead">Piano, flute, clarinet and saxophone with two conservatory-trained teachers on Weldrick Road East. Your first lesson is a free trial.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="#book">Book a free trial<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+        <div class="btn-row"><a class="btn btn--primary" href="#book">Book a free trial<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary hero-find" href="#finder">Find your instrument</a></div>
       </div>
     </div></div>
   </section>
+  <div class="keysband"><div class="wrap"><p class="hkeys-hint" id="hkHint">Run your finger or mouse across the keys</p><div class="hkeys" id="hkeys" aria-label="Piano keys you can play"></div></div></div>
 
   <section class="section" id="lessons" aria-labelledby="lessons-h" style="--h:1">
-    <div class="wrap grid grid--top">
-      <div class="span-6">
-        <div class="section-head">
-          <h2 id="lessons-h">Six instruments, one lesson a week</h2>
-          <p>Private lessons for children, teens and adults, from first notes to RCM exams.</p>
-        </div>
-        <ul class="inst">
-          <li><b>Piano</b><em>with Lilit</em><span>Classical repertoire, RCM exams and theory</span></li>
-          <li><b>Flute and piccolo</b><em>with Suren</em><span>Tone, technique and festival pieces</span></li>
-          <li><b>Clarinet</b><em>with Suren</em><span>Beginner to advanced</span></li>
-          <li><b>Saxophone</b><em>with Suren</em><span>Classical and jazz styles</span></li>
-          <li><b>Recorder</b><em>with Suren</em><span>A first instrument for young students</span></li>
-        </ul>
-        <ul class="facts">
-          <li>30, 45 or 60 minutes</li><li>At the studio, at home or online</li><li>Free trial lesson</li>
-        </ul>
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="lessons-h">Pick an instrument and hear it</h2>
+        <p>Private lessons for children, teens and adults, from first notes to RCM exams. Hover or tap a card to hear it.</p>
       </div>
-      <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: .8"><img src="img/lesson-piano.webp" alt="Lilit points to the score during a piano lesson in the studio" loading="lazy"></figure>
+      <div class="icards">
+        <button type="button" class="icard" data-voice="piano" data-name="Piano"><span class="icard__ph"><img src="img/i-piano.webp" alt="Lilit points to the score during a piano lesson" loading="lazy"></span><span class="icard__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="icard__txt"><b>Piano</b><em>with Lilit</em><small>Classical pieces, RCM exams and theory</small></span></button>
+        <button type="button" class="icard" data-voice="flute" data-name="Flute"><span class="icard__ph"><img src="img/i-flute.webp" alt="A student plays the flute at a recital" loading="lazy"></span><span class="icard__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="icard__txt"><b>Flute and piccolo</b><em>with Suren</em><small>Tone, technique and festival pieces</small></span></button>
+        <button type="button" class="icard" data-voice="clarinet" data-name="Clarinet"><span class="icard__ph"><img src="img/i-clarinet.webp" alt="A student plays the clarinet at a recital" loading="lazy"></span><span class="icard__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="icard__txt"><b>Clarinet</b><em>with Suren</em><small>Beginner to advanced</small></span></button>
+        <button type="button" class="icard" data-voice="sax" data-name="Saxophone"><span class="icard__ph"><img src="img/i-sax.webp" alt="A student plays the saxophone at a recital" loading="lazy"></span><span class="icard__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="icard__txt"><b>Saxophone</b><em>with Suren</em><small>Classical and jazz styles</small></span></button>
+      </div>
+      <ul class="facts">
+        <li>Recorder for young beginners</li><li>30, 45 or 60 minutes</li><li>At the studio, at home or online</li><li>Free trial lesson</li>
+      </ul>
     </div>
   </section>
 
@@ -212,26 +302,53 @@
     </div>
   </section>
 
+  <section class="section" id="finder" aria-labelledby="finder-h" style="--h:1">
+    <div class="wrap">
+      <div class="finder">
+        <div class="finder__side">
+          <h2 id="finder-h">Not sure which instrument to start with?</h2>
+          <p>Three taps and we'll suggest one, with the teacher who teaches it.</p>
+          <div class="fsteps" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+        </div>
+        <div class="finder__main" id="fq" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="teachers" aria-labelledby="teachers-h" style="--h:1">
     <div class="wrap">
       <div class="section-head">
         <h2 id="teachers-h">Two teachers with more than 50 years of teaching</h2>
       </div>
       <div class="teach">
-        <article>
-          <figure><img src="img/lilit.webp" alt="Lilit Papoyan playing the grand piano at a recital" loading="lazy" style="object-position:40% 40%"></figure>
-          <h3>Lilit Papoyan</h3>
-          <p class="role">Piano</p>
-          <p>Lilit studied at the Komitas State Conservatory in Yerevan and has taught piano for more than 20 years.</p>
-          <ul><li>Taught at the National Music Conservatory in Amman</li><li>Played with the Amman Symphony Orchestra</li><li>Teaching in Toronto since 2010</li></ul>
-        </article>
-        <article>
-          <figure><img src="img/suren.webp" alt="Suren Amirkhanyan plays the clarinet beside a student on stage" loading="lazy" style="object-position:35% 40%"></figure>
-          <h3>Suren Amirkhanyan</h3>
-          <p class="role">Flute, piccolo, clarinet, saxophone and recorder</p>
-          <p>Suren holds a master's degree from the Belarusian State Academy of Music and has taught woodwinds for more than 30 years.</p>
-          <ul><li>First prize, Armenian National Woodwinds Competition, 1986</li><li>Prepares students for RCM exams and festivals</li></ul>
-        </article>
+        <div class="flip" id="flipL">
+          <div class="flip__in">
+            <div class="flip__front">
+              <figure><img src="img/lilit.webp" alt="Lilit Papoyan playing the grand piano at a recital" loading="lazy" style="object-position:40% 40%"></figure>
+              <div class="flip__cap"><h3>Lilit Papoyan</h3><p class="role">Piano</p></div>
+            </div>
+            <div class="flip__back">
+              <h3>Lilit Papoyan</h3><p class="role">Piano</p>
+              <p>Lilit studied at the Komitas State Conservatory in Yerevan and has taught piano for more than 20 years.</p>
+              <ul><li>Taught at the National Music Conservatory in Amman</li><li>Played with the Amman Symphony Orchestra</li><li>Teaching in Toronto since 2010</li></ul>
+            </div>
+          </div>
+          <button type="button" class="flip__btn" aria-controls="flipL" aria-pressed="false">See her training</button>
+        </div>
+        <div class="flip" id="flipS">
+          <div class="flip__in">
+            <div class="flip__front">
+              <figure><img src="img/suren.webp" alt="Suren Amirkhanyan plays the clarinet beside a student on stage" loading="lazy" style="object-position:35% 40%"></figure>
+              <div class="flip__cap"><h3>Suren Amirkhanyan</h3><p class="role">Flute, piccolo, clarinet, saxophone and recorder</p></div>
+            </div>
+            <div class="flip__back">
+              <h3>Suren Amirkhanyan</h3><p class="role">Woodwinds</p>
+              <p>Suren holds a master's degree from the Belarusian State Academy of Music and has taught woodwinds for more than 30 years.</p>
+              <ul><li>First prize, Armenian National Woodwinds Competition, 1986</li><li>Prepares students for RCM exams and festivals</li></ul>
+            </div>
+          </div>
+          <button type="button" class="flip__btn" aria-controls="flipS" aria-pressed="false">See his training</button>
+        </div>
       </div>
     </div>
   </section>
@@ -240,6 +357,12 @@
     <div class="wrap">
       <p class="t-label">Student results</p>
       <p class="mo-wh__text">At the 2025 Ontario Music Festivals provincial finals, our students took <strong>first place</strong> in flute and in clarinet and second place in flute and saxophone, and their RCM exam marks ran from 90 to 98.</p>
+      <dl class="stats">
+        <div><dt>Provincial first places, 2025</dt><dd><span class="cnt" data-to="2">0</span></dd></div>
+        <div><dt>Top RCM exam mark</dt><dd><span class="cnt" data-to="98">0</span>%</dd></div>
+        <div><dt>Google rating, 22 reviews</dt><dd><span class="cnt" data-to="5" data-dec="1">0</span></dd></div>
+        <div><dt>Years teaching, combined</dt><dd><span class="cnt" data-to="50">0</span>+</dd></div>
+      </dl>
     </div>
   </section>
 
@@ -258,7 +381,7 @@
         <div class="gal__row r1"></div>
         <div class="gal__row r2"></div>
       </div>
-      <div class="galbar"><button type="button" id="galPause" aria-pressed="false">Pause photos</button></div>
+      <div class="galbar"><button type="button" id="galPause" aria-pressed="false">Pause photos</button><span class="muted galhint">Drag or swipe the photos. Tap one to open it.</span></div>
     </div>
   </section>
 
@@ -329,6 +452,8 @@
 </div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo"><img alt=""><button type="button">Close</button></div>
 
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="assets/leadflow.js"></script>
 <script>
 (function(){
@@ -399,17 +524,121 @@ addEventListener('resize',function(){if(stage.classList.contains('open'))fit()})
 addEventListener('keydown',function(e){if(e.key==='Escape'&&stage.classList.contains('open'))closeStage()});
 document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement&&stage.classList.contains('open'))closeStage()});
 
+
+/* ===================== v2 interactive layer ===================== */
+var HAS_G=!!window.gsap; if(HAS_G&&window.ScrollTrigger)gsap.registerPlugin(ScrollTrigger);
+var FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+/* ---- extra voices ---- */
+function fluteNote(m,len){var c=ac(),t=c.currentTime,f=hz(m),g=c.createGain(),o=c.createOscillator(),o2=c.createOscillator(),og=c.createGain(),lfo=c.createOscillator(),lg=c.createGain();
+ o.type='sine';o2.type='sine';o.frequency.value=f;o2.frequency.value=f*2;og.gain.value=.12;lfo.frequency.value=5;lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(f*.006,t+.35);lfo.connect(lg);lg.connect(o.frequency);
+ var nb=c.createBuffer(1,c.sampleRate*.5,c.sampleRate),d=nb.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;var ns=c.createBufferSource();ns.buffer=nb;ns.loop=true;var bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f*2;bp.Q.value=1.2;var ng=c.createGain();ng.gain.value=.05;ns.connect(bp);bp.connect(ng);ng.connect(g);
+ o.connect(g);o2.connect(og);og.connect(g);g.connect(master);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.22,t+.08);g.gain.setTargetAtTime(.17,t+.08,.2);
+ [o,o2,lfo,ns].forEach(function(x){x.start(t)});
+ var stop=function(){var n=c.currentTime;g.gain.cancelScheduledValues(n);g.gain.setValueAtTime(g.gain.value,n);g.gain.exponentialRampToValueAtTime(.0008,n+.15);[o,o2,lfo,ns].forEach(function(x){x.stop(n+.2)})};
+ if(len)setTimeout(stop,len*1000);return {stop:stop}}
+function clarNote(m,len){var c=ac(),t=c.currentTime,f=hz(m),g=c.createGain(),lp=c.createBiquadFilter(),o=c.createOscillator(),lfo=c.createOscillator(),lg=c.createGain();
+ o.type='square';o.frequency.value=f;lp.type='lowpass';lp.frequency.value=f*3.2;lp.Q.value=.7;lfo.frequency.value=4.6;lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(f*.003,t+.4);lfo.connect(lg);lg.connect(o.frequency);
+ o.connect(lp);lp.connect(g);g.connect(master);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.2,t+.05);g.gain.setTargetAtTime(.15,t+.05,.25);o.start(t);lfo.start(t);
+ var stop=function(){var n=c.currentTime;g.gain.cancelScheduledValues(n);g.gain.setValueAtTime(g.gain.value,n);g.gain.exponentialRampToValueAtTime(.0008,n+.15);o.stop(n+.2);lfo.stop(n+.2)};
+ if(len)setTimeout(stop,len*1000);return {stop:stop}}
+var VOICE={piano:function(m,l){var v=pianoNote(m);if(l)setTimeout(v.stop,l*1000+400);return v},sax:function(m,l){var v=saxNote(m);if(l)setTimeout(v.stop,l*1000);return v},flute:fluteNote,clarinet:clarNote};
+var PHRASE={piano:[60,64,67,72],flute:[74,76,79,81],clarinet:[62,65,69,72],sax:[62,65,67,70]};
+var playing=null;
+function phrase(v,cb){if(playing)playing.forEach(clearTimeout);playing=[];PHRASE[v].forEach(function(m,i){playing.push(setTimeout(function(){VOICE[v](m,i===3?.7:.26)},i*230))});if(cb)playing.push(setTimeout(cb,1400))}
+
+/* ---- hero keyboard strip ---- */
+(function(){var hk=$('#hkeys');if(!hk)return;var n=innerWidth<520?10:innerWidth<900?15:22,W=[0,2,4,5,7,9,11],whites=[];
+ for(var i=0;i<n;i++){var o=Math.floor(i/7),k=i%7;whites.push(60+o*12+W[k])}
+ whites.forEach(function(m){var d=document.createElement('div');d.className='hk';d.dataset.m=m;hk.appendChild(d)});
+ whites.forEach(function(m,i){var k=i%7;if(i===n-1||k===2||k===6)return;var b=document.createElement('div');b.className='hkb';b.dataset.m=m+1;b.style.width='calc(100% / '+n+' * .6)';b.style.left='calc(100% / '+n+' * '+(i+1)+' - 100% / '+n+' * .3)';hk.appendChild(b)});
+ var H=wire(hk,'.hk,.hkb',function(m){return pianoNote(m)});
+ var hint=$('#hkHint'),used=false;function seen(){if(!used){used=true;if(hint)hint.style.opacity=0}}
+ hk.addEventListener('pointerdown',seen);
+ if(FINE){var last=null,armed=false;hk.addEventListener('pointermove',function(e){if(e.buttons)return;var k=e.target.closest('.hk,.hkb');if(!k||k===last)return;last=k;if(!armed)return;k.classList.add('on');var v=pianoNote(+k.dataset.m);setTimeout(function(){k.classList.remove('on');v.stop()},160);seen()});
+  hk.addEventListener('pointerleave',function(){last=null});addEventListener('pointerdown',function(){armed=true},{once:true});addEventListener('keydown',function(){armed=true},{once:true})}
+ [].forEach.call(hk.children,function(k,i){k.style.setProperty('--i',i)});
+ if(HAS_G&&!RM){gsap.to('.hero__bg',{scale:1.12,yPercent:6,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}})}
+})();
+
+/* ---- instrument cards ---- */
+document.querySelectorAll('.icard').forEach(function(c){var v=c.dataset.voice,t;
+ function go(){document.querySelectorAll('.icard.on').forEach(function(x){x.classList.remove('on')});c.classList.add('on');clearTimeout(t);phrase(v);t=setTimeout(function(){c.classList.remove('on')},1500)}
+ c.addEventListener('click',go);
+ if(FINE){var h;c.addEventListener('mouseenter',function(){if(!AC||AC.state!=='running')return;h=setTimeout(go,180)});c.addEventListener('mouseleave',function(){clearTimeout(h)})}});
+
+/* ---- find your instrument ---- */
+(function(){var box=$('#fq');if(!box)return;var A={},steps=document.querySelectorAll('.fsteps i');
+ var PLAY='<span class="ply" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg></span>';
+ var QS=[{k:'who',q:'Who are the lessons for?',o:[['young','A young child','Under 8'],['kid','A child','8 to 12'],['teen','A teen','13 to 17'],['adult','An adult','18 and up']]},
+  {k:'sound',q:'Which sound do you like? Tap to hear each one.',o:[['piano','Warm and full','Piano'],['flute','Bright and airy','Flute'],['clarinet','Smooth and mellow','Clarinet'],['sax','Bold and jazzy','Saxophone']],snd:1},
+  {k:'goal',q:'What is the main goal?',o:[['fun','Play for fun'],['exams','RCM exams'],['stage','Recitals and festivals'],['band','Jazz or school band']]}];
+ var INFO={piano:['Piano','Lilit','img/i-piano.webp','The piano builds reading and theory for every other instrument, and Lilit prepares students from first lessons to RCM exams.'],
+  flute:['Flute','Suren','img/i-flute.webp','The flute is light to hold and has a bright, clear tone. Suren’s flute students placed at the 2025 provincial finals.'],
+  clarinet:['Clarinet','Suren','img/i-clarinet.webp','The clarinet has a warm, smooth sound and fits orchestra, band and solo pieces.'],
+  sax:['Saxophone','Suren','img/i-sax.webp','The saxophone is bold and expressive, great for jazz and school band as well as classical pieces.'],
+  recorder:['Recorder','Suren','img/i-flute.webp','The recorder is small, light and easy to start on, which makes it a good first wind instrument before the flute or clarinet.']};
+ var step=0;function dots(){steps.forEach(function(d,i){d.classList.toggle('on',i<=Math.min(step,2))})}
+ function q(){var Q=QS[step];box.innerHTML='<div class="fq"><h3>'+Q.q+'</h3><div class="fopts">'+Q.o.map(function(o){return '<button type="button" class="fopt" data-v="'+o[0]+'">'+(Q.snd?PLAY:'')+'<span><b>'+o[1]+'</b>'+(o[2]?'<small>'+o[2]+'</small>':'')+'</span></button>'}).join('')+'</div></div>';
+  dots();if(HAS_G&&!RM)gsap.from(box.querySelectorAll('.fopt'),{y:14,opacity:0,duration:.35,stagger:.05,ease:'power2.out'})}
+ function result(){var pick=A.sound;if(A.who==='young'&&pick!=='piano')pick='recorder';if(A.goal==='band'&&pick==='flute')pick='flute';var I=INFO[pick];
+  var who={young:'A young child',kid:'A child',teen:'A teen',adult:'An adult'}[A.who],inst={piano:'Piano',flute:'Flute',clarinet:'Clarinet',sax:'Saxophone',recorder:'Recorder'}[pick];
+  box.innerHTML='<div class="fres"><img src="'+I[2]+'" alt=""><div><h3>Our pick: '+I[0]+' with '+I[1]+'</h3><p>'+I[3]+'</p><div class="btn-row"><button type="button" class="btn btn--primary" id="fBook">Book a free '+I[0].toLowerCase()+' trial</button><button type="button" class="frestart" id="fAgain">Start over</button></div></div></div>';
+  step=3;dots();if(HAS_G&&!RM)gsap.from('.fres',{y:20,opacity:0,duration:.45,ease:'power3.out'});
+  if(pick!=='recorder')phrase(pick);
+  $('#fAgain').onclick=function(){A={};step=0;q()};
+  $('#fBook').onclick=function(){if(window.LF&&LF.prefill)LF.prefill({instrument:inst==='Flute'?'Flute':inst,who:{young:'Child',kid:'Child',teen:'Teen',adult:'Adult'}[A.who]});document.getElementById('book').scrollIntoView({behavior:RM?'auto':'smooth'})}}
+ box.addEventListener('click',function(e){var b=e.target.closest('.fopt');if(!b)return;var Q=QS[step],v=b.dataset.v;
+  if(Q.snd){var was=b.classList.contains('heard');box.querySelectorAll('.fopt').forEach(function(x){x.classList.remove('heard')});b.classList.add('heard');phrase(v);if(!was&&!b.dataset.go){b.dataset.go=1;b.querySelector('small').textContent=b.querySelector('small').textContent.split(' · ')[0]+' · tap again to choose';return}}
+  A[Q.k]=v;step++;step<QS.length?q():result()});
+ q()})();
+
+/* ---- teacher flip cards ---- */
+document.querySelectorAll('.flip').forEach(function(f){var b=f.querySelector('.flip__btn'),lab=b.textContent;function t(){var on=f.classList.toggle('on');b.setAttribute('aria-pressed',on);b.textContent=on?'Show the photo':lab}
+ b.onclick=t;f.querySelector('.flip__in').addEventListener('click',t)});
+
+/* ---- counters ---- */
+document.querySelectorAll('.cnt').forEach(function(el){var to=+el.dataset.to,dec=+el.dataset.dec||0;function set(v){el.textContent=v.toFixed(dec)}
+ if(!HAS_G||RM||!window.ScrollTrigger){set(to);return}
+ var o={v:0};ScrollTrigger.create({trigger:el,start:'top 88%',once:true,onEnter:function(){gsap.to(o,{v:to,duration:1.4,ease:'power2.out',onUpdate:function(){set(o.v)}})}})});
+
+/* ---- staff progress: notes fill as you scroll ---- */
+(function(){var sv=document.getElementById('staffSvg');if(!sv)return;var N=28,ns='http://www.w3.org/2000/svg';sv.setAttribute('viewBox','0 0 1000 9');
+ for(var i=0;i<5;i++){var l=document.createElementNS(ns,'line');l.setAttribute('x1',0);l.setAttribute('x2',1000);l.setAttribute('y1',i*2+.5);l.setAttribute('y2',i*2+.5);l.setAttribute('stroke','#3c5a8240');l.setAttribute('stroke-width',.6);l.setAttribute('vector-effect','non-scaling-stroke');sv.appendChild(l)}
+ var notes=[];for(i=0;i<N;i++){var e=document.createElementNS(ns,'ellipse');e.setAttribute('cx',(i+.5)*1000/N);e.setAttribute('cy',1+((i*5+2)%9)*.9);e.setAttribute('rx',5);e.setAttribute('ry',1.4);e.setAttribute('fill','#3c5a82');e.style.opacity=0;e.style.transition='opacity .25s';sv.appendChild(e);notes.push(e)}
+ function upd(){var h=document.documentElement.scrollHeight-innerHeight,p=h>0?scrollY/h:0,k=Math.round(p*N);notes.forEach(function(n,i){n.style.opacity=i<k?1:0})}
+ addEventListener('scroll',upd,{passive:true});upd()})();
+
 /* ---------- gallery: two rows that rotate on their own ---------- */
 var G=[['g1','Flute and piano duet at the recital'],['g2','Suren and a student play saxophone together'],['g3','Suren coaches a young flute player on stage'],['g4','A piano and flute duet in the church hall'],['g5','A saxophone student with his certificate'],['g6','A student receives her certificate from Suren'],['g7','A pianist and flutist play together on stage'],['g8','A flute recital with piano accompaniment'],['g9','Two students play flute and piano'],['g10','A pianist accompanies a flute student'],['g11','A flute student plays with the piano'],['g12','A saxophone and piano duet'],['g13','A saxophone student at the music stand'],['g14','A flute student at the recital'],['g15','A student plays on the church stage'],['g16','A piano and flute duet on the wooden stage'],['g17','A saxophone student plays a solo'],['g18','Students and teachers after the recital'],['g19','Two flute students play a duet'],['g20','A flute and piano piece at the recital']];
 function row(el,list){var h=list.map(function(p){return '<button type="button" data-src="img/'+p[0]+'.webp" aria-label="Open photo: '+p[1]+'"><img src="img/'+p[0]+'.webp" alt="'+p[1]+'" loading="lazy"></button>'}).join('');el.innerHTML=h+h.replace(/<button /g,'<button tabindex="-1" aria-hidden="true" ')}
 row($('.gal__row.r1'),G.slice(0,10));row($('.gal__row.r2'),G.slice(10));
-var gal=$('#gal');$('#galPause').onclick=function(){var p=gal.classList.toggle('paused');this.textContent=p?'Play photos':'Pause photos';this.setAttribute('aria-pressed',p)};
-var lb=$('#lb');gal.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;lb.querySelector('img').src=b.dataset.src;lb.querySelector('img').alt=b.querySelector('img').alt;lb.classList.add('open')});
+var gal=$('#gal'),paused=false,hov=false,moved=0;$('#galPause').onclick=function(){paused=!paused;gal.classList.toggle('paused',paused);this.textContent=paused?'Play photos':'Pause photos';this.setAttribute('aria-pressed',paused)};
+/* each row drifts on its own; drag or swipe to fling it, it keeps its momentum then settles back to the drift */
+var ROWS=[].map.call(gal.querySelectorAll('.gal__row'),function(el,i){return {el:el,off:0,vel:0,dir:i?1:-1,half:0}});
+function measure(){ROWS.forEach(function(r){r.half=r.el.scrollWidth/2})}measure();addEventListener('resize',measure);addEventListener('load',measure);
+var drag=null;
+gal.addEventListener('pointerdown',function(e){var el=e.target.closest('.gal__row');if(!el)return;var r=ROWS.filter(function(x){return x.el===el})[0];drag={r:r,x:e.clientX,y:e.clientY,lx:e.clientX,lt:performance.now(),id:e.pointerId,axis:null};moved=0});
+addEventListener('pointermove',function(e){if(!drag||e.pointerId!==drag.id)return;var dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+ if(!drag.axis){if(Math.abs(dx)<6&&Math.abs(dy)<6)return;drag.axis=Math.abs(dx)>Math.abs(dy)?'x':'y';if(drag.axis==='x'){gal.classList.add('drag');try{gal.setPointerCapture(e.pointerId)}catch(_){}}}
+ if(drag.axis!=='x')return;var now=performance.now(),ddx=e.clientX-drag.lx;drag.r.off+=ddx;drag.r.vel=ddx/Math.max(8,now-drag.lt)*16;drag.lx=e.clientX;drag.lt=now;moved+=Math.abs(ddx)});
+function endDrag(){if(drag){gal.classList.remove('drag');drag=null}}addEventListener('pointerup',endDrag);addEventListener('pointercancel',endDrag);
+gal.addEventListener('mouseenter',function(){hov=true});gal.addEventListener('mouseleave',function(){hov=false});
+var lastT=performance.now();(function loop(t){var dt=Math.min(50,t-lastT);lastT=t;ROWS.forEach(function(r){if(!r.half)return;
+ if(!(drag&&drag.r===r&&drag.axis==='x')){r.off+=r.vel*dt/16;r.vel*=Math.pow(.94,dt/16);if(Math.abs(r.vel)<.05)r.vel=0;if(!paused&&!hov&&!RM)r.off+=r.dir*.035*dt}
+ var x=((r.off%r.half)+r.half)%r.half-r.half;r.el.style.transform='translate3d('+x+'px,0,0)'});requestAnimationFrame(loop)})(lastT);
+var lb=$('#lb');gal.addEventListener('click',function(e){if(moved>8){moved=0;e.preventDefault();return}var b=e.target.closest('button');if(!b)return;lb.querySelector('img').src=b.dataset.src;lb.querySelector('img').alt=b.querySelector('img').alt;lb.classList.add('open')},true);
+/* image trail: on a computer, recital photos drop behind the cursor in this section */
+(function(){var sec=$('#recitals');if(!FINE||RM||!HAS_G||!sec)return;var lx=0,ly=0,i=0,live=[];
+ sec.addEventListener('mousemove',function(e){if(e.target.closest('.gal,.film-frame,.galbar'))return;var d=Math.hypot(e.clientX-lx,e.clientY-ly);if(d<90)return;lx=e.clientX;ly=e.clientY;
+  var im=document.createElement('img');im.className='trail';im.alt='';im.src='img/'+G[i++%G.length][0]+'.webp';document.body.appendChild(im);live.push(im);if(live.length>7)live.shift().remove();
+  gsap.fromTo(im,{x:e.clientX-70,y:e.clientY-50,scale:.4,rotation:gsap.utils.random(-12,12),opacity:0},{scale:1,opacity:1,duration:.35,ease:'back.out(1.7)'});
+  gsap.to(im,{y:'+=60',opacity:0,scale:.9,duration:.8,delay:.6,ease:'power2.in',onComplete:function(){im.remove()}})})})();
 lb.addEventListener('click',function(e){if(e.target.tagName!=='IMG')lb.classList.remove('open')});
 addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('open')});
 
 /* ---------- booking flow (saves leads; emails no one while this is a preview) ---------- */
-LeadFlow($('#lf'),{site:'keyspipes',store:'lf-keyspipes',email:'',sendLabel:'Book my free trial',doneTitle:'Request sent',doneText:'Thanks! Keys & Pipes will call or email you to set up the free trial lesson. You can also call (647) 847-9789.',focus:false,questions:[
+window.LF=LeadFlow($('#lf'),{site:'keyspipes',store:'lf-keyspipes',email:'',sendLabel:'Book my free trial',doneTitle:'Request sent',doneText:'Thanks! Keys & Pipes will call or email you to set up the free trial lesson. You can also call (647) 847-9789.',focus:false,questions:[
  {id:'instrument',q:'Which instrument?',type:'choice',options:[['Piano','Piano'],['Flute','Flute or piccolo'],['Clarinet','Clarinet'],['Saxophone','Saxophone'],['Recorder','Recorder'],['Not sure','Not sure yet','We will help you choose']]},
  {id:'who',q:'Who are the lessons for?',type:'choice',options:[['Child','A child','Under 12'],['Teen','A teen'],['Adult','An adult']]},
  {id:'where',q:'Where would you like lessons?',type:'choice',options:[['Studio','At the studio','Weldrick Road East'],['Home','At home'],['Online','Online']]},

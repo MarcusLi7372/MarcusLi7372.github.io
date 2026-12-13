@@ -38,7 +38,7 @@ window.LeadFlow=function(el,cfg){
    body.innerHTML='<div class="lf-done"><svg class="lf-tick" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="4"/><path d="M20 33l8 8 16-17" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>'+esc(cfg.doneTitle||'Sent!')+'</b><p>'+esc(cfg.doneText||'Thanks! You\'ll hear back soon.')+'</p><button type="button" class="lf-again">Send another</button></div>';
    body.querySelector('.lf-again').onclick=function(){ans={};step=0;id=uid();keep();render()};id=uid();ans={};step=0;keep();if(cfg.onSent)cfg.onSent()})
   .catch(function(){if(b){b.disabled=false;b.textContent=cfg.sendLabel||'Send'}err(cfg.failText||'That didn\'t send. Your answers are saved, so try again in a moment.')})}
- render();return {reset:function(){ans={};step=0;render()},pick:function(v){ans[Q[0].id]=v;save();step=Math.max(step,1);keep();render()}};
+ render();return {prefill:function(o){for(var k in o)ans[k]=o[k];var i=0;while(i<Q.length-1&&ans[Q[i].id]!=null&&ans[Q[i].id]!=='')i++;step=i;save();render()},reset:function(){ans={};step=0;render()},pick:function(v){ans[Q[0].id]=v;save();step=Math.max(step,1);keep();render()}};
 };
 /* owner view: list partial and finished leads (needs a signed-in admin Supabase client) */
 window.LeadList=async function(el,sb,site,labels){if(!el||!sb)return;el.innerHTML='<p class="lf-muted">Loading messages...</p>';
