@@ -530,8 +530,12 @@ html.lock,html.lock body{overflow:hidden}
 .wash-step i{display:block;width:160px;height:3px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden}.wash-step u{display:block;height:100%;width:0;background:linear-gradient(90deg,#8FD3FF,#3D8BFF)}
 .wash-end{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:flex-end;opacity:0;pointer-events:none;transition:opacity .5s;background:linear-gradient(0deg,rgba(5,6,8,.85),rgba(5,6,8,0) 55%)}
 .wash-end.on{opacity:1;pointer-events:auto}
-.wash-end .hero-in{padding-bottom:24px;padding-top:0;min-height:0}
-.wash-end .hero-foot{position:relative;padding-bottom:max(18px,env(safe-area-inset-bottom,0px))}
+.wash-end .hero-in{padding-top:0;min-height:0}
+.wash-end .hero-foot{position:relative;bottom:auto;margin-top:6px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);padding-bottom:max(18px,env(safe-area-inset-bottom,0px))}
+.wash-end .hero-in{padding-bottom:28px}
+.wash-end .hero h1,.wash-end h1{font-size:min(clamp(46px,7.2vw,112px),10.5vh)}
+@media(min-width:900px) and (max-height:760px){.wash-end h1{margin-top:12px}.wash-end .sub{font-size:16px;margin-top:10px}.wash-end .acts{margin-top:16px}}
+@media(min-width:900px){.wash-end{background:linear-gradient(90deg,rgba(5,6,8,.88) 0%,rgba(5,6,8,.55) 38%,rgba(5,6,8,0) 62%),linear-gradient(0deg,rgba(5,6,8,.85),rgba(5,6,8,0) 45%)}}
 @media(max-width:899px){.wash-hint{bottom:calc(150px + env(safe-area-inset-bottom,0px))}.wash-end .hero-in{padding-bottom:110px}.wash-end .hero-foot{display:none}}
 
 /* contact: icon tiles + hoverable quote answers */
@@ -1354,7 +1358,7 @@ window.WashScene=function(cv,o){
   [.56,'dry'],
   [.66,'exit'],
   [.76,'hero']];
- function draw(p){
+ function draw(p,it){
   if(ready<need)return;p=cl(p,0,1);const W=cv.width,H=cv.height,g=X;g.setTransform(1,0,0,1,0,0);
   let i=0;for(let k=0;k<FILM.length;k++)if(p>=FILM[k][0])i=k;const f=FILM[i],e=FILM[i+1]?FILM[i+1][0]:1,t=cl((p-f[0])/(e-f[0]),0,1);
   g.fillStyle='#06080B';g.fillRect(0,0,W,H);
@@ -1363,13 +1367,13 @@ window.WashScene=function(cv,o){
   else if(f[1]==='dry')shotDryPOV(g,t,W,H);
   else if(f[1]==='side'){const c=f[2],q=ss(0,1,t);drawSide(g,p,W,H,{z:lerp(c.z[0],c.z[1],q),cx:lerp(c.cx[0],c.cx[1],q),cy:lerp(c.cy[0],c.cy[1],q),m:c.m})}
   else if(f[1]==='hero'){ // the finished car: slow push-in, light sweep, sparkles on chrome
-   const im=imgs.studio,base=(W<H?W/1560:Math.min(W/1800,H/760)),z=base*(1+(W>H*1.2?.03:.1)*ss(0,1,t)),cx=W>H*1.2?lerp(850,870,ss(0,1,t)):960,cy=lerp(560,600,t);g.setTransform(z,0,0,z,W/2-cx*z,H/2-cy*z);
+   const wide=W>H*1.2,im=imgs.studio,base=(W<H?W/1560:Math.min(W/1800,H/760))*(wide?.9:1),z=base*(1+(wide?.03:.1)*ss(0,1,t)),cx=wide?lerp(790,750,ss(0,1,t)):960,cy=lerp(560,600,t),ts=it==null?t:(it/6)%1;g.setTransform(z,0,0,z,W/2-cx*z,H/2-cy*z);
    g.fillStyle='#050608';g.fillRect(-1000,-600,3920,2300);g.drawImage(im,0,0,1920,1084);
    const k=1;if(!hc){hc=mk(CAR.w,CAR.h)}const h=hc.getContext('2d');h.clearRect(0,0,CAR.w,CAR.h);
-   for(const sw of [[.12,.42],[.55,.85]]){const q=ss(sw[0],sw[1],t);if(q>0&&q<1){const x=-300+q*(CAR.w+600),gg=h.createLinearGradient(x-220,0,x+220,CAR.h*.4);gg.addColorStop(0,'rgba(255,255,255,0)');gg.addColorStop(.5,'rgba(255,255,255,.42)');gg.addColorStop(1,'rgba(255,255,255,0)');h.fillStyle=gg;h.fillRect(0,0,CAR.w,CAR.h)}}
+   for(const sw of [[.12,.42],[.55,.85]]){const q=ss(sw[0],sw[1],ts);if(q>0&&q<1){const x=-300+q*(CAR.w+600),gg=h.createLinearGradient(x-220,0,x+220,CAR.h*.4);gg.addColorStop(0,'rgba(255,255,255,0)');gg.addColorStop(.5,'rgba(255,255,255,.42)');gg.addColorStop(1,'rgba(255,255,255,0)');h.fillStyle=gg;h.fillRect(0,0,CAR.w,CAR.h)}}
    h.globalCompositeOperation='destination-in';h.drawImage(carMask,0,0);h.globalCompositeOperation='source-over';g.save();g.globalCompositeOperation='screen';g.drawImage(hc,CAR.x,CAR.y);g.restore();
    const SP=[[1660,700],[860,440],[1180,560],[560,575],[1530,690],[330,600],[1470,745],[505,733]];
-   SP.forEach(([x,y],i)=>{const tw=Math.max(0,Math.sin((t*3.2-i*.13)*Math.PI*2));if(tw<.2)return;const r=(14+i%3*6)*tw;g.save();g.translate(x,y);g.rotate(Math.PI/4*(i%2));g.globalCompositeOperation='screen';const gr=g.createRadialGradient(0,0,0,0,0,r);gr.addColorStop(0,'rgba(255,255,255,.95)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.beginPath();g.arc(0,0,r*.5,0,7);g.fill();g.fillStyle=`rgba(255,255,255,${.8*tw})`;g.fillRect(-r*1.6,-1,r*3.2,2);g.fillRect(-1,-r*1.6,2,r*3.2);g.restore()});
+   SP.forEach(([x,y],i)=>{const tw=Math.max(0,Math.sin((ts*3.2-i*.13)*Math.PI*2));if(tw<.2)return;const r=(14+i%3*6)*tw;g.save();g.translate(x,y);g.rotate(Math.PI/4*(i%2));g.globalCompositeOperation='screen';const gr=g.createRadialGradient(0,0,0,0,0,r);gr.addColorStop(0,'rgba(255,255,255,.95)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.beginPath();g.arc(0,0,r*.5,0,7);g.fill();g.fillStyle=`rgba(255,255,255,${.8*tw})`;g.fillRect(-r*1.6,-1,r*3.2,2);g.fillRect(-1,-r*1.6,2,r*3.2);g.restore()});
    g.setTransform(1,0,0,1,0,0)}
   else{ // exit: tunnel melts into the studio shot the site opens on
    drawSide(g,p,W,H,{z:1,cx:940,cy:lerp(620,560,t)});const a=ss(.45,1,t);
@@ -1382,6 +1386,9 @@ window.WashScene=function(cv,o){
 };
 
 (function(){const sec=document.getElementById('wash'),cv=document.getElementById('washCv');if(!sec||!window.WashScene)return;
+ try{history.scrollRestoration='manual'}catch(e){}
+ if(location.hash){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+ scrollTo(0,0);addEventListener('load',()=>scrollTo(0,0));
  const RMq=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const LBL=[[0,'Rolling in'],[.10,'Pre-soak'],[.21,'Triple foam'],[.33,'Soft-cloth brushes'],[.45,'High-pressure rinse'],[.56,'Dryer'],[.66,'Spotless'],[.76,'Sparkle Armor']];
  const DUR=18000;let t0=null,done=false,raf=0;
@@ -1390,7 +1397,12 @@ window.WashScene=function(cv,o){
  function show(p){S.draw(p);document.getElementById('washHint').style.opacity=p<.08?1:0;
   let k=0;LBL.forEach((l,i)=>{if(p>=l[0])k=i});document.getElementById('washStepT').textContent=LBL[k][1];document.getElementById('washBar').style.width=(p*100).toFixed(1)+'%';
   document.getElementById('washStep').style.opacity=p>.08&&p<.8?1:0;document.getElementById('washEnd').classList.toggle('on',p>.82);document.getElementById('washSkip').classList.toggle('off',p>.8)}
- let cur=0;function tick(n){const p=RMq?1:Math.min(1,(n-t0)/DUR);cur=p;show(p);if(p<1)raf=requestAnimationFrame(tick);else done=true}
+ let cur=0,tEnd=0,vis=true;function tick(n){const p=RMq?1:Math.min(1,(n-t0)/DUR);cur=p;
+  if(p<1){show(p);raf=requestAnimationFrame(tick)}else{if(!done){done=true;tEnd=n;show(1)}
+   if(!RMq&&vis){S.draw(1,(n-tEnd)/1000);raf=requestAnimationFrame(tick)}else raf=0}}
+ new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&done&&!raf)raf=requestAnimationFrame(tick)}).observe(sec);
+ function restart(){cancelAnimationFrame(raf);raf=0;done=false;t0=performance.now();raf=requestAnimationFrame(tick)}
+ addEventListener('pageshow',e=>{if(e.persisted){scrollTo(0,0);if(S.ready)restart()}});
  document.getElementById('washSkip').onclick=()=>{t0=performance.now()-DUR*.83};
  addEventListener('resize',()=>{sz();show(cur)});
 })();
