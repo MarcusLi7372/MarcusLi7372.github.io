@@ -21,7 +21,7 @@
 <meta name="page-kind" content="place">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400..700&family=Noto+Music&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
 <link rel="stylesheet" href="assets/layout/layout.css">
@@ -79,9 +79,9 @@
 .sax{position:relative;height:clamp(200px,30vw,300px);background:#0e1622;border-radius:14px;overflow:hidden}
 .sax svg{position:absolute;inset:0;width:100%;height:100%}
 .pad{cursor:pointer}
-.pad circle{fill:#e8d6a6;stroke:#8a6a24;stroke-width:3;transition:fill .08s}
-.pad text{fill:#5a4416;font:600 15px "Rethink Sans",sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
-.pad.on circle{fill:#fff6db;stroke:#fff}
+.pad .cup{transition:fill .08s}
+.pad text{fill:#e9dcc0;font:600 15px "Rethink Sans",sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.pad.on .cup{fill:#fff2c2;stroke:#fff}
 /* full screen stage */
 .stage{position:fixed;inset:0;z-index:2000;background:#0b111a;display:none}
 .stage.open{display:block}
@@ -132,6 +132,33 @@
 /* leadflow in the studio's colours */
 #lf{--lf-accent:#3c5a82;--lf-ink:#1c2a3e;--lf-muted:#5b6573;--lf-card:#fff;--lf-line:rgba(28,42,62,.14)}
 
+
+/* song mode */
+.songbar{margin:0 0 16px;color:var(--p-inv-ink)}
+.songbar__top{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.songbar__lab{color:var(--p-inv-muted);margin-right:4px}
+.sbtn,.songbar__hide{font:inherit;font-size:.95rem;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid #ffffff40;background:transparent;color:var(--p-inv-ink);cursor:pointer;transition:background .2s}
+.sbtn:hover{background:#ffffff14}.sbtn.on{background:var(--brass);border-color:var(--brass);color:#1c2a3e}
+.songbar__hide{display:none;margin-left:auto}
+.sheet{margin-top:12px;background:#fbf8f0;border-radius:12px;padding:10px 12px 8px;overflow:hidden;color:#1c2a3e}
+.sheet svg{display:block;width:auto;height:114px;max-width:none}
+.play .sheet .sheet__st{margin:2px 0 0;font-size:.95rem;color:#3c4a5e;min-height:1.3em}
+.wk.knext,.bk.knext,.pad.knext .cup{animation:hint 1s ease-in-out infinite}
+.wk.knext{background:linear-gradient(#fff4d6,#f3d98f)!important}
+.bk.knext{background:linear-gradient(#c9a24a,#8a6a24)!important}
+.pad.knext .cup{fill:#ffe08a!important;stroke:#fff!important}
+@keyframes hint{50%{filter:brightness(1.12)}}
+/* songbar inside the full-screen stage: a small corner box */
+.stage .songbar{align-self:flex-end;width:min(460px,62%);margin:0 0 6px;background:#0b111a;border:1px solid #ffffff26;border-radius:10px;padding:6px}
+.stage .songbar__lab{display:none}
+.stage .sbtn{min-height:36px;padding:0 10px;font-size:.8rem}
+.stage .songbar__hide{display:inline-block;min-height:36px;padding:0 10px;font-size:.8rem}
+.stage .sheet svg{height:58px}.stage .sheet{margin-top:6px;padding:4px 8px}.stage .sheet__st{font-size:.75rem!important;margin:0!important}
+.stage .songbar.mini .sbtn,.stage .songbar.mini .sheet{display:none}
+.stage .songbar.mini{width:auto}
+.sbtn .sht{display:none}.stage .sbtn .sht{display:inline}.stage .sbtn .lng{display:none}
+.stage .songbar__top{flex-wrap:nowrap;gap:6px}
+.stage .songbar{width:auto;max-width:70%}
 /* ===== v2 interactive layer ===== */
 /* hero keys */
 .hero{position:relative;overflow:hidden}
@@ -189,6 +216,7 @@
 .fres img{width:140px;aspect-ratio:3/4;object-fit:cover;border-radius:10px}
 .fres h3{margin:0 0 6px}
 .fres p{margin:0 0 12px;color:var(--p-muted)}
+.fres .fsize{color:var(--p-ink);background:#eef2f8;border-radius:8px;padding:8px 10px;font-size:.95rem}
 .fres .btn-row{display:flex;flex-wrap:wrap;gap:10px}
 .frestart{all:unset;cursor:pointer;color:var(--p-accent);min-height:44px;display:inline-flex;align-items:center}
 @media (max-width:480px){.fres{grid-template-columns:96px 1fr}.fres img{width:96px}}
@@ -288,6 +316,12 @@
         <button type="button" role="tab" aria-selected="true" aria-controls="b-piano" id="t-piano">Piano</button>
         <button type="button" role="tab" aria-selected="false" aria-controls="b-sax" id="t-sax">Saxophone</button>
         <button type="button" class="full" id="goFull">Play full screen</button>
+      </div>
+      <div class="songbar" id="songbar">
+        <div class="songbar__top"><span class="songbar__lab">Play a song:</span>
+          <button type="button" class="sbtn" data-song="0"><span class="lng">Twinkle Twinkle Little Star</span><span class="sht">Twinkle</span></button><button type="button" class="sbtn" data-song="1"><span class="lng">Mary Had a Little Lamb</span><span class="sht">Mary</span></button><button type="button" class="sbtn" data-song="2"><span class="lng">Ode to Joy</span><span class="sht">Ode to Joy</span></button>
+          <button type="button" class="songbar__hide" id="sbHide" aria-expanded="true">Hide</button></div>
+        <div class="sheet" id="sheet" hidden><svg id="sheetSvg" aria-hidden="true"></svg><p class="sheet__st" id="sheetSt" aria-live="polite"></p></div>
       </div>
       <div id="boardHome">
         <div class="board" id="b-piano" role="tabpanel" aria-labelledby="t-piano">
@@ -480,7 +514,7 @@ function saxNote(m){var c=ac(),t=c.currentTime,f=hz(m),g=c.createGain(),lp=c.cre
 /* ---------- shared press handling (multi-touch, slide across keys) ---------- */
 function wire(board,sel,make){var active={};
  function key(el){return el&&el.closest?el.closest(sel):null}
- function down(id,el){if(!el)return;up(id);el.classList.add('on');active[id]={el:el,v:make(+el.dataset.m)}}
+ function down(id,el){if(!el)return;up(id);el.classList.add('on');active[id]={el:el,v:make(+el.dataset.m)};if(window.onNote&&board.closest('#b-piano,#b-sax'))onNote(+el.dataset.m)}
  function up(id){var a=active[id];if(a){a.el.classList.remove('on');a.v.stop();delete active[id]}}
  board.addEventListener('pointerdown',function(e){var k=key(e.target);if(!k)return;e.preventDefault();try{board.releasePointerCapture(e.pointerId)}catch(_){}down(e.pointerId,k)});
  board.addEventListener('pointermove',function(e){if(!active[e.pointerId])return;var k=key(document.elementFromPoint(e.clientX,e.clientY));if(k&&k!==active[e.pointerId].el)down(e.pointerId,k)});
@@ -500,10 +534,37 @@ addEventListener('keyup',function(e){P.up('k'+e.key.toLowerCase())});
 
 /* ---------- saxophone: eight keys, D4 major scale ---------- */
 var sax=$('#sax'),SN=[[62,'D'],[64,'E'],[66,'F#'],[67,'G'],[69,'A'],[71,'B'],[73,'C#'],[74,'D']];
-var svg='<svg viewBox="0 0 1000 300" preserveAspectRatio="xMidYMid meet" aria-hidden="false"><defs><linearGradient id="br" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1d58a"/><stop offset=".5" stop-color="#c9a24a"/><stop offset="1" stop-color="#8a6a24"/></linearGradient></defs>'+
- '<path d="M40 110 L120 118 Q150 120 160 128 L170 136 L820 128 Q880 126 905 150 Q930 178 915 215 Q895 262 840 268 Q800 270 790 250 L800 232 Q840 236 858 214 Q872 196 860 180 Q848 168 820 170 L170 168 L160 176 Q150 184 120 182 L40 150 Z" fill="url(#br)" stroke="#6e521a" stroke-width="3"/>'+
- '<rect x="20" y="118" width="40" height="24" rx="6" fill="#222"/>';
-SN.forEach(function(n,i){var x=230+i*76;svg+='<g class="pad" data-m="'+n[0]+'" role="button" aria-label="Saxophone note '+n[1]+'"><circle cx="'+x+'" cy="148" r="30"/><text x="'+x+'" y="148">'+n[1]+'</text></g>'});
+var svg=(function(){
+ /* alto sax drawn as a tube around a centre line: mouthpiece top left, body down to the bow, bell up on the right */
+ function cr(P,n){var o=[];for(var i=0;i<P.length-1;i++){var p0=P[i-1]||P[i],p1=P[i],p2=P[i+1],p3=P[i+2]||P[i+1];for(var j=0;j<n;j++){var t=j/n,t2=t*t,t3=t2*t;o.push([.5*((2*p1[0])+(-p0[0]+p2[0])*t+(2*p0[0]-5*p1[0]+4*p2[0]-p3[0])*t2+(-p0[0]+3*p1[0]-3*p2[0]+p3[0])*t3),.5*((2*p1[1])+(-p0[1]+p2[1])*t+(2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*t2+(-p0[1]+3*p1[1]-3*p2[1]+p3[1])*t3)])}}o.push(P[P.length-1]);return o}
+ function tube(C,rf){var L=[],R=[],N=C.length;for(var i=0;i<N;i++){var a=C[Math.max(0,i-1)],b=C[Math.min(N-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l,r=rf(i/(N-1));L.push([C[i][0]+nx*r,C[i][1]+ny*r]);R.push([C[i][0]-nx*r,C[i][1]-ny*r])}return {L:L,R:R}}
+ function d(pts){return pts.map(function(p,i){return (i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)}).join('')}
+ var body=cr([[178,92],[320,118],[480,150],[620,182],[720,212],[778,246],[826,262],[872,248],[896,212],[906,165],[912,118]],14);
+ var T=tube(body,function(t){var r=14+t*26;if(t>.86)r+=Math.pow((t-.86)/.14,2.2)*42;return r});
+ var neck=cr([[92,62],[128,64],[158,76],[182,93]],10),NT=tube(neck,function(t){return 6+t*7});
+ var end=body[body.length-1],pe=body[body.length-3],ang=Math.atan2(end[1]-pe[1],end[0]-pe[0])*180/Math.PI,bellR=T.L[T.L.length-1],bellL=T.R[T.R.length-1],bw=Math.hypot(bellR[0]-bellL[0],bellR[1]-bellL[1])/2;
+ var o='<svg viewBox="0 8 1000 312" preserveAspectRatio="xMidYMid meet"><defs>'+
+  '<linearGradient id="br" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#fff1c4"/><stop offset=".18" stop-color="#e8c56a"/><stop offset=".55" stop-color="#b8872c"/><stop offset=".85" stop-color="#7a5614"/><stop offset="1" stop-color="#a37a2a"/></linearGradient>'+
+  '<radialGradient id="bellIn" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#2a1d08"/><stop offset=".7" stop-color="#6b4c15"/><stop offset="1" stop-color="#d8b25a"/></radialGradient>'+
+  '<radialGradient id="pearl" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#efe6d6"/><stop offset="1" stop-color="#c9b99c"/></radialGradient>'+
+  '<filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity=".45"/></filter></defs>'+
+  '<g filter="url(#sh)">'+
+  '<path d="'+d(NT.L)+' '+d(NT.R.slice().reverse()).replace('M','L')+'Z" fill="url(#br)" stroke="#6a4a12" stroke-width="1.5"/>'+
+  '<path d="'+d(T.L)+' '+d(T.R.slice().reverse()).replace('M','L')+'Z" fill="url(#br)" stroke="#6a4a12" stroke-width="2"/>'+
+  '<path d="'+d(T.L.slice(2,-14))+'" fill="none" stroke="#fff8e0" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>'+
+  '<ellipse cx="'+((bellR[0]+bellL[0])/2).toFixed(1)+'" cy="'+((bellR[1]+bellL[1])/2).toFixed(1)+'" rx="'+bw.toFixed(1)+'" ry="'+(bw*.28).toFixed(1)+'" transform="rotate('+(ang+90).toFixed(1)+' '+((bellR[0]+bellL[0])/2).toFixed(1)+' '+((bellR[1]+bellL[1])/2).toFixed(1)+')" fill="url(#bellIn)" stroke="#f3d98f" stroke-width="5"/>'+
+  /* mouthpiece + ligature */
+  '<path d="M18 52 Q16 60 22 66 L92 70 L92 54 Z" fill="#141414"/><path d="M14 58 L30 56 L30 64 L16 63 Z" fill="#2a2a2a"/>'+
+  '<rect x="58" y="51" width="16" height="21" rx="3" fill="#cfd3d8" stroke="#8a9099"/>'+
+  /* octave key on the neck */
+  '<path d="M120 58 Q140 48 160 60" fill="none" stroke="#e8c56a" stroke-width="4" stroke-linecap="round"/>'+
+  /* guard + rods along the body */
+  '<path d="'+d(cr([[250,94],[420,128],[600,168],[700,196]],8))+'" fill="none" stroke="#f0d184" stroke-width="3"/>'+
+  '<path d="'+d(cr([[740,230],[790,262],[836,276]],6))+'" fill="none" stroke="#e8c56a" stroke-width="10" stroke-linecap="round" opacity=".9"/>';
+ /* 8 playable key cups along the body */
+ var idx=[8,17,26,35,44,53,62,71];o+='</g>';
+ SN.forEach(function(n,i){var c=body[idx[i]],x=c[0],y=c[1]+4;o+='<g class="pad" data-m="'+n[0]+'" role="button" aria-label="Saxophone note '+n[1]+'"><circle class="cup" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="24" fill="#d9b25a" stroke="#7a5614" stroke-width="3"/><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="15" fill="url(#pearl)" stroke="#a37a2a" stroke-width="2" pointer-events="none"/><text x="'+x.toFixed(1)+'" y="'+(y+46).toFixed(1)+'">'+n[1]+'</text></g>'});
+ return o})();
 sax.innerHTML=svg+'</svg>';
 wire(sax,'.pad',saxNote);
 
@@ -513,12 +574,53 @@ function show(k){cur=k;$('#b-piano').hidden=k!=='piano';$('#b-sax').hidden=k!=='
  $('#stageName').textContent=k==='piano'?'Piano':'Saxophone';$('#stageSwap').textContent=k==='piano'?'Switch to saxophone':'Switch to piano'}
 $('#t-piano').onclick=function(){show('piano')};$('#t-sax').onclick=function(){show('sax')};
 
+
+/* ---------- play a song: sheet music + glowing keys ---------- */
+(function(){
+ /* D major, so every note is on both the piano and the 8 sax keys. [midi, beats] */
+ var D=62,E=64,F=66,G=67,A=69,B=71;
+ var SONGS=[{n:'Twinkle Twinkle Little Star',v:[[D,1],[D,1],[A,1],[A,1],[B,1],[B,1],[A,2],[G,1],[G,1],[F,1],[F,1],[E,1],[E,1],[D,2]]},
+  {n:'Mary Had a Little Lamb',v:[[F,1],[E,1],[D,1],[E,1],[F,1],[F,1],[F,2],[E,1],[E,1],[E,2],[F,1],[A,1],[A,2],[F,1],[E,1],[D,1],[E,1],[F,1],[F,1],[F,1],[F,1],[E,1],[E,1],[F,1],[E,1],[D,2]]},
+  {n:'Ode to Joy',v:[[F,1],[F,1],[G,1],[A,1],[A,1],[G,1],[F,1],[E,1],[D,1],[D,1],[E,1],[F,1],[F,1.5],[E,.5],[E,2],[F,1],[F,1],[G,1],[A,1],[A,1],[G,1],[F,1],[E,1],[D,1],[D,1],[E,1],[F,1],[E,1.5],[D,.5],[D,2]]}];
+ var STEP={62:-1,64:0,66:1,67:2,69:3,71:4,73:5,74:6},NAME={62:'D',64:'E',66:'F#',67:'G',69:'A',71:'B',73:'C#',74:'D'};
+ var bar=$('#songbar'),sheet=$('#sheet'),sv=$('#sheetSvg'),st=$('#sheetSt'),cur=-1,pos=0,ns='http://www.w3.org/2000/svg';
+ function el(t,a,txt){var e=document.createElementNS(ns,t);for(var k in a)e.setAttribute(k,a[k]);if(txt)e.textContent=txt;sv.appendChild(e);return e}
+ var heads=[],W=0;
+ function draw(){sv.innerHTML='';heads=[];var S=SONGS[cur].v,gap=10,top=22,left=78,xs=[],x=left;
+  S.forEach(function(n){xs.push(x);x+=18+n[1]*22});W=x+20;sv.setAttribute('viewBox','0 0 '+W+' 114');
+  for(var i=0;i<5;i++)el('line',{x1:6,x2:W-6,y1:top+i*gap,y2:top+i*gap,stroke:'#1c2a3e',"stroke-width":1});
+  el('text',{x:6,y:top+4*gap+8,'font-size':58,'font-family':'"Noto Music",serif',fill:'#1c2a3e'},'𝄞');
+  el('text',{x:44,y:top+2,'font-size':20,fill:'#1c2a3e'},'♯');el('text',{x:54,y:top+17,'font-size':20,fill:'#1c2a3e'},'♯');
+  var beat=0;S.forEach(function(n,i){var y=top+4*gap-STEP[n[0]]*gap/2,hx=xs[i]+8,open=n[1]>=2;
+   if(beat>0&&Math.abs(beat%4)<1e-6)el('line',{x1:xs[i]-6,x2:xs[i]-6,y1:top,y2:top+4*gap,stroke:'#1c2a3e','stroke-width':1});beat+=n[1];
+   if(STEP[n[0]]<0)el('line',{x1:hx-11,x2:hx+11,y1:top+5*gap,y2:top+5*gap,stroke:'#1c2a3e'});
+   var g=document.createElementNS(ns,'g');sv.appendChild(g);
+   var h=document.createElementNS(ns,'ellipse');h.setAttribute('cx',hx);h.setAttribute('cy',y);h.setAttribute('rx',6.5);h.setAttribute('ry',4.8);h.setAttribute('transform','rotate(-20 '+hx+' '+y+')');h.setAttribute('fill',open?'#fbf8f0':'#1c2a3e');h.setAttribute('stroke','#1c2a3e');h.setAttribute('stroke-width',1.8);g.appendChild(h);
+   var up=STEP[n[0]]<4,sx=up?hx+6:hx-6,ln=document.createElementNS(ns,'line');ln.setAttribute('x1',sx);ln.setAttribute('x2',sx);ln.setAttribute('y1',y);ln.setAttribute('y2',up?y-30:y+30);ln.setAttribute('stroke','#1c2a3e');ln.setAttribute('stroke-width',1.5);g.appendChild(ln);
+   if(n[1]===.5){var fl=document.createElementNS(ns,'path');fl.setAttribute('d','M'+sx+' '+(y-30)+' q8 6 6 16');fl.setAttribute('fill','none');fl.setAttribute('stroke','#1c2a3e');fl.setAttribute('stroke-width',1.5);g.appendChild(fl)}
+   if(n[1]===1.5){var dt=document.createElementNS(ns,'circle');dt.setAttribute('cx',hx+10);dt.setAttribute('cy',y);dt.setAttribute('r',1.8);dt.setAttribute('fill','#1c2a3e');g.appendChild(dt)}
+   var lb=document.createElementNS(ns,'text');lb.setAttribute('x',hx);lb.setAttribute('y',104);lb.setAttribute('text-anchor','middle');lb.setAttribute('font-size',10);lb.setAttribute('fill','#5b6573');lb.textContent=NAME[n[0]];g.appendChild(lb);
+   heads.push({g:g,h:h,open:open})});
+  el('line',{x1:W-10,x2:W-10,y1:top,y2:top+4*gap,stroke:'#1c2a3e','stroke-width':3})}
+ function mark(){heads.forEach(function(o,i){var c=i<pos?'#3c5a82':i===pos?'#c9a24a':'#1c2a3e';o.g.querySelectorAll('line,path,text').forEach(function(e){if(e.tagName!=='text')e.setAttribute('stroke',c);else e.setAttribute('fill',i===pos?'#8a6a24':'#5b6573')});o.h.setAttribute('stroke',c);o.h.setAttribute('fill',o.open?'#fbf8f0':c)});
+  document.querySelectorAll('.knext').forEach(function(k){k.classList.remove('knext')});
+  if(cur<0)return;var S=SONGS[cur].v;
+  if(pos>=S.length){st.textContent='You played '+SONGS[cur].n+'! Tap the song to play it again.';return}
+  var m=S[pos][0];document.querySelectorAll('#piano [data-m="'+m+'"],#sax [data-m="'+m+'"]').forEach(function(k){k.classList.add('knext')});
+  st.textContent='Note '+(pos+1)+' of '+S.length+': press the glowing '+NAME[m]+' key.';
+  var hx=+heads[pos].h.getAttribute('cx'),box=sheet.clientWidth||300,scale=(sv.getBoundingClientRect().width||W)/W;sheet.scrollLeft=Math.max(0,hx*scale-box/2)}
+ window.onNote=function(m){if(cur<0)return;var S=SONGS[cur].v;if(pos>=S.length)return;if(m===S[pos][0]){pos++;mark()}};
+ bar.addEventListener('click',function(e){var b=e.target.closest('.sbtn');if(!b)return;cur=+b.dataset.song;pos=0;bar.querySelectorAll('.sbtn').forEach(function(x){x.classList.toggle('on',x===b)});sheet.hidden=false;bar.classList.remove('mini');$('#sbHide').textContent='Hide';draw();mark()});
+ $('#sbHide').onclick=function(){var m=bar.classList.toggle('mini');this.textContent=m?'Song':'Hide';this.setAttribute('aria-expanded',!m)};
+ sheet.style.overflowX='auto';
+})();
+
 /* ---------- full screen, sideways on a phone ---------- */
 var stage=$('#stage'),home=$('#boardHome'),inStage=$('#boardStage');
 function fit(){var portrait=innerHeight>innerWidth;var locked=screen.orientation&&/landscape/.test(screen.orientation.type);stage.classList.toggle('rot',portrait&&!locked)}
-function openStage(){[$('#b-piano'),$('#b-sax')].forEach(function(b){inStage.appendChild(b)});stage.classList.add('open');document.body.style.overflow='hidden';fit();ac();
+function openStage(){[$('#b-piano'),$('#b-sax')].forEach(function(b){inStage.appendChild(b)});inStage.insertBefore($('#songbar'),inStage.firstChild);stage.classList.add('open');document.body.style.overflow='hidden';fit();ac();
  var el=document.documentElement;if(el.requestFullscreen){el.requestFullscreen().then(function(){if(screen.orientation&&screen.orientation.lock)return screen.orientation.lock('landscape').catch(function(){})}).then(fit).catch(function(){})}}
-function closeStage(){[$('#b-piano'),$('#b-sax')].forEach(function(b){home.appendChild(b)});stage.classList.remove('open','rot');document.body.style.overflow='';if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(function(){})}
+function closeStage(){home.parentNode.insertBefore($('#songbar'),home);$('#songbar').classList.remove('mini');[$('#b-piano'),$('#b-sax')].forEach(function(b){home.appendChild(b)});stage.classList.remove('open','rot');document.body.style.overflow='';if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(function(){})}
 $('#goFull').onclick=openStage;$('#stageClose').onclick=closeStage;$('#stageSwap').onclick=function(){show(cur==='piano'?'sax':'piano')};
 addEventListener('resize',function(){if(stage.classList.contains('open'))fit()});
 addEventListener('keydown',function(e){if(e.key==='Escape'&&stage.classList.contains('open'))closeStage()});
@@ -578,12 +680,18 @@ document.querySelectorAll('.icard').forEach(function(c){var v=c.dataset.voice,t;
   clarinet:['Clarinet','Suren','img/i-clarinet.webp','The clarinet has a warm, smooth sound and fits orchestra, band and solo pieces.'],
   sax:['Saxophone','Suren','img/i-sax.webp','The saxophone is bold and expressive, great for jazz and school band as well as classical pieces.'],
   recorder:['Recorder','Suren','img/i-flute.webp','The recorder is small, light and easy to start on, which makes it a good first wind instrument before the flute or clarinet.']};
+ function sizeFor(p,w){var small=w==='young'||w==='kid';
+  if(p==='flute')return w==='young'?'a flute with a curved headjoint, so short arms reach the keys comfortably.':w==='kid'?'a curved headjoint flute until their arms reach comfortably, then a standard straight flute.':'a standard flute.';
+  if(p==='clarinet')return small?'a standard B♭ clarinet once their fingers can cover the holes, usually around age 9 or 10. Younger players can start on a smaller C clarinet.':'a standard B♭ clarinet.';
+  if(p==='sax')return small?'an alto saxophone with a neck strap. Younger or smaller players can start on a lightweight plastic beginner sax.':'an alto saxophone, the usual starting sax.';
+  if(p==='recorder')return 'a soprano (descant) recorder.';
+  return small?'a full 88-key piano, or a digital piano with weighted keys, plus a footstool and an adjustable bench.':'a full 88-key piano, or a digital piano with weighted keys.'}
  var step=0;function dots(){steps.forEach(function(d,i){d.classList.toggle('on',i<=Math.min(step,2))})}
  function q(){var Q=QS[step];box.innerHTML='<div class="fq"><h3>'+Q.q+'</h3><div class="fopts">'+Q.o.map(function(o){return '<button type="button" class="fopt" data-v="'+o[0]+'">'+(Q.snd?PLAY:'')+'<span><b>'+o[1]+'</b>'+(o[2]?'<small>'+o[2]+'</small>':'')+'</span></button>'}).join('')+'</div></div>';
   dots();if(HAS_G&&!RM)gsap.from(box.querySelectorAll('.fopt'),{y:14,opacity:0,duration:.35,stagger:.05,ease:'power2.out'})}
  function result(){var pick=A.sound;if(A.who==='young'&&pick!=='piano')pick='recorder';if(A.goal==='band'&&pick==='flute')pick='flute';var I=INFO[pick];
   var who={young:'A young child',kid:'A child',teen:'A teen',adult:'An adult'}[A.who],inst={piano:'Piano',flute:'Flute',clarinet:'Clarinet',sax:'Saxophone',recorder:'Recorder'}[pick];
-  box.innerHTML='<div class="fres"><img src="'+I[2]+'" alt=""><div><h3>Our pick: '+I[0]+' with '+I[1]+'</h3><p>'+I[3]+'</p><div class="btn-row"><button type="button" class="btn btn--primary" id="fBook">Book a free '+I[0].toLowerCase()+' trial</button><button type="button" class="frestart" id="fAgain">Start over</button></div></div></div>';
+  var SZ=sizeFor(pick,A.who);box.innerHTML='<div class="fres"><img src="'+I[2]+'" alt=""><div><h3>Our pick: '+I[0]+' with '+I[1]+'</h3><p>'+I[3]+'</p><p class="fsize"><b>Right size:</b> '+SZ+' '+I[1]+' will check the fit at the free trial.</p><div class="btn-row"><button type="button" class="btn btn--primary" id="fBook">Book a free '+I[0].toLowerCase()+' trial</button><button type="button" class="frestart" id="fAgain">Start over</button></div></div></div>';
   step=3;dots();if(HAS_G&&!RM)gsap.from('.fres',{y:20,opacity:0,duration:.45,ease:'power3.out'});
   if(pick!=='recorder')phrase(pick);
   $('#fAgain').onclick=function(){A={};step=0;q()};
