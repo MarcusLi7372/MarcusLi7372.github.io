@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en" data-type="place" data-radius="soft" data-buttons="solid" data-motion="on">
+<head>
+<!-- Keys & Pipes preview by Stars & Sites.
+     plan 1: kind place (a local music studio people come to)
+     plan 2: brand palette from the client's logo navy (#3c5a82) on a warm white; type rethink; hero place;
+             moments word-highlight (results) + picture-develops (recital hall); gallery auto-rotates (client asked, Seven # Nine) -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Keys & Pipes Music Studio: piano and woodwind lessons in Richmond Hill</title>
+<meta name="description" content="Piano, flute, clarinet and saxophone lessons on Weldrick Road East in Richmond Hill, with a free trial lesson and no registration fee.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Keys & Pipes Music Studio: piano and woodwind lessons in Richmond Hill">
+<meta property="og:description" content="Piano, flute, clarinet and saxophone lessons with a free trial lesson.">
+<meta property="og:image" content="img/hero.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png" type="image/png">
+<meta name="theme-color" content="#f6f4ef">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="place">
+<meta name="page-kind" content="place">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/leadflow.css">
+<style>
+:root {
+  --p-bg: #f6f4ef; --p-surface: #e9e5dc; --p-ink: #1c2a3e; --p-muted: #5b6573;
+  --p-accent: #3c5a82; --p-accent-ink: #f6f4ef; --p-action: #3c5a82; --p-action-ink: #f6f4ef;
+  --p-inv-bg: #1c2a3e; --p-inv-surface: #293649; --p-inv-ink: #f6f4ef; --p-inv-muted: #9ca1a8;
+  --p-inv-accent: #f6f4ef; --p-inv-accent-ink: #1c2a3e; --p-inv-action: #f6f4ef; --p-inv-action-ink: #1c2a3e;
+  --font-display: "Rethink Sans", system-ui, sans-serif;
+  --font-text: "Rethink Sans", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.025em;
+  --brass: #c9a24a;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<style>
+.nav__logo img{width:34px;height:34px;border-radius:8px;display:block}
+.nav__logo{display:inline-flex;align-items:center;gap:10px}
+
+/* lessons */
+.inst{list-style:none;margin:0;padding:0;border-top:1px solid color-mix(in srgb,var(--p-ink) 14%,transparent)}
+.inst li{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:16px 0;border-bottom:1px solid color-mix(in srgb,var(--p-ink) 14%,transparent)}
+.inst b{font-weight:500;font-size:1.125rem}
+.inst span{color:var(--p-muted);font-size:1rem}
+.inst em{font-style:normal;color:var(--p-accent);font-size:1rem;text-align:right}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;padding:0;list-style:none}
+.facts li{border:1px solid color-mix(in srgb,var(--p-ink) 18%,transparent);border-radius:999px;padding:8px 14px;font-size:.95rem}
+
+/* instruments */
+.play{background:var(--p-inv-bg);color:var(--p-inv-ink)}
+.play h2,.play p{color:var(--p-inv-ink)}
+.play .muted{color:#c3cad4}
+.tabsx{display:flex;gap:8px;margin:24px 0 20px;flex-wrap:wrap}
+.tabsx button{font:inherit;font-size:1rem;min-height:44px;padding:0 20px;border-radius:8px;border:1px solid #ffffff40;background:transparent;color:var(--p-inv-ink);cursor:pointer;transition:background .2s,color .2s,transform .15s}
+.tabsx button[aria-selected="true"]{background:var(--p-inv-ink);color:var(--p-inv-bg)}
+.tabsx button:active{transform:scale(.97)}
+.tabsx button:focus-visible,.stage__bar button:focus-visible,.galbar button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.galbar button:focus-visible{outline-color:var(--p-accent)}
+.tabsx .full{margin-left:auto;border-color:var(--brass);color:var(--brass)}
+.board{position:relative;user-select:none;-webkit-user-select:none;touch-action:none}
+.board[hidden]{display:none}
+/* piano */
+.piano{position:relative;height:clamp(180px,30vw,280px);display:flex;background:#0e1622;border-radius:14px;padding:12px 12px 14px;box-shadow:inset 0 2px 0 #ffffff10}
+.wk{flex:1;position:relative;background:linear-gradient(#fff,#f1efe9);border-radius:0 0 8px 8px;margin:0 1.5px;box-shadow:inset 0 -6px 0 #d9d4c8;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;color:#55544f;font-size:12px;transition:transform .06s}
+.wk.on{background:linear-gradient(#e9eef6,#d5deeb);box-shadow:inset 0 -2px 0 #b9c5d6;transform:translateY(2px)}
+.bk{position:absolute;top:12px;width:calc((100% - 24px)/15*.62);height:60%;background:linear-gradient(#2b2f36,#0a0c10);border-radius:0 0 6px 6px;z-index:2;cursor:pointer;box-shadow:inset 0 -5px 0 #000,0 3px 4px #0006;transition:transform .06s}
+.bk.on{background:linear-gradient(#3c5a82,#22344d);transform:translateY(2px);box-shadow:inset 0 -2px 0 #000}
+.hint{margin-top:14px;font-size:.95rem}
+.hint kbd{font:inherit;border:1px solid #ffffff40;border-radius:6px;padding:1px 6px}
+/* sax */
+.sax{position:relative;height:clamp(200px,30vw,300px);background:#0e1622;border-radius:14px;overflow:hidden}
+.sax svg{position:absolute;inset:0;width:100%;height:100%}
+.pad{cursor:pointer}
+.pad circle{fill:#e8d6a6;stroke:#8a6a24;stroke-width:3;transition:fill .08s}
+.pad text{fill:#5a4416;font:600 15px "Rethink Sans",sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.pad.on circle{fill:#fff6db;stroke:#fff}
+/* full screen stage */
+.stage{position:fixed;inset:0;z-index:2000;background:#0b111a;display:none}
+.stage.open{display:block}
+.stage__in{position:absolute;left:0;top:0;width:100vw;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:14px 18px 18px;gap:10px;box-sizing:border-box}
+.stage.rot .stage__in{width:100vh;width:100dvh;height:100vw;transform:rotate(90deg) translateY(-100%);transform-origin:top left}
+.stage__bar{display:flex;align-items:center;gap:10px;color:#fff}
+.stage__bar b{font-weight:500;margin-right:auto}
+.stage__bar button{font:inherit;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #ffffff40;background:transparent;color:#fff;cursor:pointer}
+.stage .board{flex:1;display:flex;flex-direction:column}
+.stage .piano,.stage .sax{flex:1;height:auto}
+.stage .hint{display:none}
+@media (hover:none){#b-piano .hint{display:none}}
+
+/* teachers */
+.teach{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gutter)}
+.teach figure{margin:0 0 18px;overflow:hidden;border-radius:var(--r-2,10px);aspect-ratio:16/9}
+.teach img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.teach article:hover img{transform:scale(1.03)}
+.teach h3{margin:0 0 4px}
+.teach .role{color:var(--p-accent);margin:0 0 10px}
+.teach ul{margin:12px 0 0;padding:0;list-style:none;color:var(--p-muted)}
+.teach li{margin:4px 0}
+@media (max-width:767px){.teach{grid-template-columns:1fr}}
+
+/* gallery: two rows that rotate on their own */
+.gal{overflow:hidden;display:grid;gap:14px;margin-top:28px;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.gal__row{display:flex;gap:14px;width:max-content;animation:galL 70s linear infinite}
+.gal__row.r2{animation-name:galR;animation-duration:85s}
+.gal:hover .gal__row,.gal.paused .gal__row{animation-play-state:paused}
+.gal__row button{border:0;padding:0;background:none;cursor:zoom-in;border-radius:10px;overflow:hidden;flex:none;height:clamp(150px,22vw,260px)}
+.gal__row img{height:100%;width:auto;display:block;transition:transform .5s}
+.gal__row button:hover img{transform:scale(1.03)}
+@keyframes galL{to{transform:translateX(-50%)}}
+@keyframes galR{from{transform:translateX(-50%)}to{transform:none}}
+.galbar{display:flex;align-items:center;gap:12px;margin-top:16px}
+.galbar button{font:inherit;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid color-mix(in srgb,var(--p-ink) 25%,transparent);background:transparent;color:var(--p-ink);cursor:pointer}
+@media (prefers-reduced-motion:reduce){.gal__row{animation:none;flex-wrap:wrap;width:auto}.gal__row.r2{display:none}.gal{mask-image:none}}
+.lb{position:fixed;inset:0;z-index:2100;background:#0b111aee;display:none;align-items:center;justify-content:center;padding:24px}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:86vh;border-radius:10px}
+.lb button{position:absolute;top:16px;right:16px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #ffffff50;background:transparent;color:#fff;font:inherit;cursor:pointer}
+
+/* how it works */
+.how{display:grid;gap:20px;margin-top:28px;padding:0;list-style:none}
+.how li{border-top:2px solid var(--p-accent);padding-top:16px}
+.how h3{margin:0 0 6px;font-size:1.25rem;font-weight:500}
+.how p{margin:0;color:#3f4957}
+/* leadflow in the studio's colours */
+#lf{--lf-accent:#3c5a82;--lf-ink:#1c2a3e;--lf-muted:#5b6573;--lf-card:#fff;--lf-line:rgba(28,42,62,.14)}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><img src="img/logo-sm.webp" alt="" width="34" height="34">Keys &amp; Pipes</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#lessons">Lessons</a></div>
+      <div class="nav__item"><a class="nav__link" href="#play">Try an instrument</a></div>
+      <div class="nav__item"><a class="nav__link" href="#teachers">Teachers</a></div>
+      <div class="nav__item"><a class="nav__link" href="#recitals">Recitals</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="tel:+16478479789">(647) 847-9789</a>
+      <a class="btn btn--primary" href="#book">Book a free trial</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--place" data-enter aria-labelledby="hero-h">
+    <img class="hero__bg" data-phone-fill src="img/hero.webp" alt="A student plays the flute beside the grand piano at a recital" style="--ly-pos: 50% 30%" fetchpriority="high">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text">
+        <h1 id="hero-h">Piano and woodwind lessons in Richmond Hill</h1>
+        <p class="hero__lead">Piano, flute, clarinet and saxophone with two conservatory-trained teachers on Weldrick Road East. Your first lesson is a free trial.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#book">Book a free trial<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="lessons" aria-labelledby="lessons-h" style="--h:1">
+    <div class="wrap grid grid--top">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="lessons-h">Six instruments, one lesson a week</h2>
+          <p>Private lessons for children, teens and adults, from first notes to RCM exams.</p>
+        </div>
+        <ul class="inst">
+          <li><b>Piano</b><em>with Lilit</em><span>Classical repertoire, RCM exams and theory</span></li>
+          <li><b>Flute and piccolo</b><em>with Suren</em><span>Tone, technique and festival pieces</span></li>
+          <li><b>Clarinet</b><em>with Suren</em><span>Beginner to advanced</span></li>
+          <li><b>Saxophone</b><em>with Suren</em><span>Classical and jazz styles</span></li>
+          <li><b>Recorder</b><em>with Suren</em><span>A first instrument for young students</span></li>
+        </ul>
+        <ul class="facts">
+          <li>30, 45 or 60 minutes</li><li>At the studio, at home or online</li><li>Free trial lesson</li>
+        </ul>
+      </div>
+      <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: .8"><img src="img/lesson-piano.webp" alt="Lilit points to the score during a piano lesson in the studio" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="section play" id="play" aria-labelledby="play-h" style="--h:1">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="play-h">Try an instrument before your first lesson</h2>
+        <p class="muted">Press the piano keys or the saxophone's keys. On a phone, play full screen and turn it sideways.</p>
+      </div>
+      <div class="tabsx" role="tablist" aria-label="Instrument">
+        <button type="button" role="tab" aria-selected="true" aria-controls="b-piano" id="t-piano">Piano</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="b-sax" id="t-sax">Saxophone</button>
+        <button type="button" class="full" id="goFull">Play full screen</button>
+      </div>
+      <div id="boardHome">
+        <div class="board" id="b-piano" role="tabpanel" aria-labelledby="t-piano">
+          <div class="piano" id="piano" aria-label="Piano keyboard, two octaves"></div>
+          <p class="hint muted">On a computer, play with your keyboard: <kbd>A</kbd> to <kbd>K</kbd> for the white keys, <kbd>W</kbd> <kbd>E</kbd> <kbd>T</kbd> <kbd>Y</kbd> <kbd>U</kbd> for the black ones.</p>
+        </div>
+        <div class="board" id="b-sax" role="tabpanel" aria-labelledby="t-sax" hidden>
+          <div class="sax" id="sax" aria-label="Saxophone with eight keys"></div>
+          <p class="hint muted">Hold a key to play the note. Slide across the keys for a run.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="teachers" aria-labelledby="teachers-h" style="--h:1">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="teachers-h">Two teachers with more than 50 years of teaching</h2>
+      </div>
+      <div class="teach">
+        <article>
+          <figure><img src="img/lilit.webp" alt="Lilit Papoyan playing the grand piano at a recital" loading="lazy" style="object-position:40% 40%"></figure>
+          <h3>Lilit Papoyan</h3>
+          <p class="role">Piano</p>
+          <p>Lilit studied at the Komitas State Conservatory in Yerevan and has taught piano for more than 20 years.</p>
+          <ul><li>Taught at the National Music Conservatory in Amman</li><li>Played with the Amman Symphony Orchestra</li><li>Teaching in Toronto since 2010</li></ul>
+        </article>
+        <article>
+          <figure><img src="img/suren.webp" alt="Suren Amirkhanyan plays the clarinet beside a student on stage" loading="lazy" style="object-position:35% 40%"></figure>
+          <h3>Suren Amirkhanyan</h3>
+          <p class="role">Flute, piccolo, clarinet, saxophone and recorder</p>
+          <p>Suren holds a master's degree from the Belarusian State Academy of Music and has taught woodwinds for more than 30 years.</p>
+          <ul><li>First prize, Armenian National Woodwinds Competition, 1986</li><li>Prepares students for RCM exams and festivals</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section statement" id="results" data-moment="word-highlight" aria-label="Student results">
+    <div class="wrap">
+      <p class="t-label">Student results</p>
+      <p class="mo-wh__text">At the 2025 Ontario Music Festivals provincial finals, our students took <strong>first place</strong> in flute and in clarinet and second place in flute and saxophone, and their RCM exam marks ran from 90 to 98.</p>
+    </div>
+  </section>
+
+  <section class="section" id="recitals" aria-labelledby="recitals-h" style="--h:2">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="section-head span-6">
+          <h2 id="recitals-h">Every student plays a real stage</h2>
+          <p>Students play recitals in church halls with a grand piano and a full audience, like the woodwind spring recital at Lawrence Park Community Church in June 2026.</p>
+        </div>
+      </div>
+      <figure class="film-frame" data-moment="picture-develops" style="margin-top:28px">
+        <img src="img/hall.webp" alt="A full hall watches a flute and piano duet at the spring recital" width="2000" height="1333" loading="lazy">
+      </figure>
+      <div class="gal" id="gal" aria-label="Recital photos">
+        <div class="gal__row r1"></div>
+        <div class="gal__row r2"></div>
+      </div>
+      <div class="galbar"><button type="button" id="galPause" aria-pressed="false">Pause photos</button></div>
+    </div>
+  </section>
+
+  <section class="section" id="how" aria-labelledby="how-h" style="--h:1">
+    <div class="wrap grid grid--top">
+      <div class="span-6">
+        <div class="section-head"><h2 id="how-h">How lessons work</h2><p>Simple terms, the same for every student.</p></div>
+        <ol class="how">
+          <li><h3>A free trial lesson</h3><p>15 to 20 minutes to meet the teacher, try the instrument and find the right level.</p></li>
+          <li><h3>One lesson a week</h3><p>30, 45 or 60 minutes, billed monthly. No registration fee. Pay by cash, cheque or e-Transfer.</p></li>
+          <li><h3>24 hours' notice</h3><p>Cancel or move a lesson with at least a day's notice.</p></li>
+        </ol>
+      </div>
+      <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: .8"><img src="img/lesson-sax.webp" alt="Suren teaches a saxophone lesson in the studio" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="section" id="book" aria-labelledby="book-h" style="--h:1">
+    <div class="wrap grid grid--top contact-grid">
+      <div class="span-5">
+        <div class="section-head"><h2 id="book-h">Book a free trial lesson</h2><p>A few quick questions. Every answer saves as you go.</p></div>
+        <ul class="reach">
+          <li><a href="tel:+16478479789">(647) 847-9789</a></li>
+          <li><a href="mailto:contact@keysandpipesmusic.com">contact@keysandpipesmusic.com</a></li>
+          <li>Weldrick Road East, Richmond Hill</li>
+        </ul>
+      </div>
+      <div class="span-7 start-6"><div id="lf"></div></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--visit" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head"><h2 id="close-h">Start with a free trial lesson</h2><p>Piano, flute, clarinet, saxophone and recorder in Richmond Hill.</p></div>
+      <a class="btn btn--primary btn--xl btn--wide" href="#book">Book a free trial<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <address class="footer__address">Weldrick Road East, Richmond Hill</address>
+          <p><a class="link" href="https://www.openstreetmap.org/search?query=95%20Weldrick%20Road%20East%20Richmond%20Hill">Get directions</a></p>
+        </div>
+        <div class="span-6 start-7 stack-4">
+          <h3>Lesson hours</h3>
+          <dl class="hours" data-tz="America/Toronto"><dt data-days="mon-fri">Monday to Friday</dt><dd>3:00 to 9:00 pm</dd><dt data-days="sat">Saturday</dt><dd>10:00 am to 6:00 pm</dd><dt data-days="sun">Sunday</dt><dd>10:00 am to 4:00 pm</dd></dl>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Keys &amp; Pipes Music Studio</span>
+        <span class="views" title="Visits to this page"><svg width="16" height="16" style="width:16px;height:16px;flex:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><span id="vc">-</span> views</span>
+        <span>Preview by Stars &amp; Sites</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--secondary" href="tel:+16478479789">Call</a>
+  <a class="btn btn--primary" href="#book">Book a free trial</a>
+</nav>
+
+<div class="stage" id="stage" role="dialog" aria-modal="true" aria-label="Play full screen">
+  <div class="stage__in">
+    <div class="stage__bar"><b id="stageName">Piano</b><button type="button" id="stageSwap">Switch to saxophone</button><button type="button" id="stageClose">Close</button></div>
+    <div id="boardStage" style="flex:1;display:flex;flex-direction:column"></div>
+  </div>
+</div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo"><img alt=""><button type="button">Close</button></div>
+
+<script src="assets/leadflow.js"></script>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- sound ---------- */
+var AC=null,master;
+function ac(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createDynamicsCompressor();master.connect(AC.destination)}if(AC.state==='suspended')AC.resume();return AC}
+function hz(m){return 440*Math.pow(2,(m-69)/12)}
+function pianoNote(m){var c=ac(),t=c.currentTime,f=hz(m),g=c.createGain();g.connect(master);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.32,t+.005);g.gain.exponentialRampToValueAtTime(.12,t+.25);g.gain.exponentialRampToValueAtTime(.0008,t+2.6);
+ [[1,1],[2,.45],[3,.22],[4,.12],[5,.06]].forEach(function(h){var o=c.createOscillator(),og=c.createGain();o.type='sine';o.frequency.value=f*h[0]*(1+h[0]*.0004);og.gain.value=h[1];og.gain.setTargetAtTime(h[1]*.2,t,.3/h[0]);o.connect(og);og.connect(g);o.start(t);o.stop(t+2.7)});
+ return {stop:function(){var n=c.currentTime;g.gain.cancelScheduledValues(n);g.gain.setValueAtTime(Math.max(g.gain.value,.0008),n);g.gain.exponentialRampToValueAtTime(.0008,n+.5)}}}
+function saxNote(m){var c=ac(),t=c.currentTime,f=hz(m),g=c.createGain(),lp=c.createBiquadFilter(),o=c.createOscillator(),o2=c.createOscillator(),lfo=c.createOscillator(),lg=c.createGain(),n2=c.createGain();
+ o.type='sawtooth';o2.type='square';o.frequency.value=f;o2.frequency.value=f*1.003;n2.gain.value=.25;
+ lp.type='lowpass';lp.Q.value=3;lp.frequency.setValueAtTime(f*2,t);lp.frequency.linearRampToValueAtTime(f*5,t+.12);
+ lfo.frequency.value=5.2;lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(f*.008,t+.5);lfo.connect(lg);lg.connect(o.frequency);lg.connect(o2.frequency);
+ o.connect(lp);o2.connect(n2);n2.connect(lp);lp.connect(g);g.connect(master);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.22,t+.06);g.gain.setTargetAtTime(.16,t+.06,.2);
+ o.start(t);o2.start(t);lfo.start(t);
+ return {stop:function(){var n=c.currentTime;g.gain.cancelScheduledValues(n);g.gain.setValueAtTime(g.gain.value,n);g.gain.exponentialRampToValueAtTime(.0008,n+.18);[o,o2,lfo].forEach(function(x){x.stop(n+.2)})}}}
+
+/* ---------- shared press handling (multi-touch, slide across keys) ---------- */
+function wire(board,sel,make){var active={};
+ function key(el){return el&&el.closest?el.closest(sel):null}
+ function down(id,el){if(!el)return;up(id);el.classList.add('on');active[id]={el:el,v:make(+el.dataset.m)}}
+ function up(id){var a=active[id];if(a){a.el.classList.remove('on');a.v.stop();delete active[id]}}
+ board.addEventListener('pointerdown',function(e){var k=key(e.target);if(!k)return;e.preventDefault();try{board.releasePointerCapture(e.pointerId)}catch(_){}down(e.pointerId,k)});
+ board.addEventListener('pointermove',function(e){if(!active[e.pointerId])return;var k=key(document.elementFromPoint(e.clientX,e.clientY));if(k&&k!==active[e.pointerId].el)down(e.pointerId,k)});
+ ['pointerup','pointercancel','pointerleave'].forEach(function(n){board.addEventListener(n,function(e){if(n==='pointerleave'&&e.pointerType!=='mouse')return;up(e.pointerId)})});
+ return {down:down,up:up}}
+
+/* ---------- piano: C4 to C6 ---------- */
+var piano=$('#piano'),W=[0,2,4,5,7,9,11],names='CDEFGAB',whites=[];
+for(var o=0;o<2;o++)W.forEach(function(s,i){whites.push({m:60+o*12+s,n:names[i]+(4+o)})});whites.push({m:84,n:'C6'});
+whites.forEach(function(w){var d=document.createElement('div');d.className='wk';d.dataset.m=w.m;d.setAttribute('aria-label',w.n);d.textContent=w.n[0]==='C'?w.n:'';piano.appendChild(d)});
+var blackAfter=[0,1,3,4,5];
+for(var o2=0;o2<2;o2++)blackAfter.forEach(function(i){var idx=o2*7+i,b=document.createElement('div');b.className='bk';var m=60+o2*12+W[i]+1;b.dataset.m=m;b.setAttribute('aria-label','black key');b.style.left='calc(12px + (100% - 24px) * '+((idx+1)/15)+' - (100% - 24px)/15*.31)';piano.appendChild(b)});
+var P=wire(piano,'.wk,.bk',pianoNote);
+var KM={a:60,w:61,s:62,e:63,d:64,f:65,t:66,g:67,y:68,h:69,u:70,j:71,k:72};
+addEventListener('keydown',function(e){if(e.repeat||e.metaKey||e.ctrlKey||/INPUT|TEXTAREA/.test((e.target.tagName||'')))return;var m=KM[e.key.toLowerCase()];if(m==null||$('#b-piano').hidden)return;var r=piano.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;P.down('k'+e.key.toLowerCase(),piano.querySelector('[data-m="'+m+'"]'))});
+addEventListener('keyup',function(e){P.up('k'+e.key.toLowerCase())});
+
+/* ---------- saxophone: eight keys, D4 major scale ---------- */
+var sax=$('#sax'),SN=[[62,'D'],[64,'E'],[66,'F#'],[67,'G'],[69,'A'],[71,'B'],[73,'C#'],[74,'D']];
+var svg='<svg viewBox="0 0 1000 300" preserveAspectRatio="xMidYMid meet" aria-hidden="false"><defs><linearGradient id="br" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1d58a"/><stop offset=".5" stop-color="#c9a24a"/><stop offset="1" stop-color="#8a6a24"/></linearGradient></defs>'+
+ '<path d="M40 110 L120 118 Q150 120 160 128 L170 136 L820 128 Q880 126 905 150 Q930 178 915 215 Q895 262 840 268 Q800 270 790 250 L800 232 Q840 236 858 214 Q872 196 860 180 Q848 168 820 170 L170 168 L160 176 Q150 184 120 182 L40 150 Z" fill="url(#br)" stroke="#6e521a" stroke-width="3"/>'+
+ '<rect x="20" y="118" width="40" height="24" rx="6" fill="#222"/>';
+SN.forEach(function(n,i){var x=230+i*76;svg+='<g class="pad" data-m="'+n[0]+'" role="button" aria-label="Saxophone note '+n[1]+'"><circle cx="'+x+'" cy="148" r="30"/><text x="'+x+'" y="148">'+n[1]+'</text></g>'});
+sax.innerHTML=svg+'</svg>';
+wire(sax,'.pad',saxNote);
+
+/* ---------- tabs ---------- */
+var cur='piano';
+function show(k){cur=k;$('#b-piano').hidden=k!=='piano';$('#b-sax').hidden=k!=='sax';$('#t-piano').setAttribute('aria-selected',k==='piano');$('#t-sax').setAttribute('aria-selected',k==='sax');
+ $('#stageName').textContent=k==='piano'?'Piano':'Saxophone';$('#stageSwap').textContent=k==='piano'?'Switch to saxophone':'Switch to piano'}
+$('#t-piano').onclick=function(){show('piano')};$('#t-sax').onclick=function(){show('sax')};
+
+/* ---------- full screen, sideways on a phone ---------- */
+var stage=$('#stage'),home=$('#boardHome'),inStage=$('#boardStage');
+function fit(){var portrait=innerHeight>innerWidth;var locked=screen.orientation&&/landscape/.test(screen.orientation.type);stage.classList.toggle('rot',portrait&&!locked)}
+function openStage(){[$('#b-piano'),$('#b-sax')].forEach(function(b){inStage.appendChild(b)});stage.classList.add('open');document.body.style.overflow='hidden';fit();ac();
+ var el=document.documentElement;if(el.requestFullscreen){el.requestFullscreen().then(function(){if(screen.orientation&&screen.orientation.lock)return screen.orientation.lock('landscape').catch(function(){})}).then(fit).catch(function(){})}}
+function closeStage(){[$('#b-piano'),$('#b-sax')].forEach(function(b){home.appendChild(b)});stage.classList.remove('open','rot');document.body.style.overflow='';if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(function(){})}
+$('#goFull').onclick=openStage;$('#stageClose').onclick=closeStage;$('#stageSwap').onclick=function(){show(cur==='piano'?'sax':'piano')};
+addEventListener('resize',function(){if(stage.classList.contains('open'))fit()});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&stage.classList.contains('open'))closeStage()});
+document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement&&stage.classList.contains('open'))closeStage()});
+
+/* ---------- gallery: two rows that rotate on their own ---------- */
+var G=[['g1','Flute and piano duet at the recital'],['g2','Suren and a student play saxophone together'],['g3','Suren coaches a young flute player on stage'],['g4','A piano and flute duet in the church hall'],['g5','A saxophone student with his certificate'],['g6','A student receives her certificate from Suren'],['g7','A pianist and flutist play together on stage'],['g8','A flute recital with piano accompaniment'],['g9','Two students play flute and piano'],['g10','A pianist accompanies a flute student'],['g11','A flute student plays with the piano'],['g12','A saxophone and piano duet'],['g13','A saxophone student at the music stand'],['g14','A flute student at the recital'],['g15','A student plays on the church stage'],['g16','A piano and flute duet on the wooden stage'],['g17','A saxophone student plays a solo'],['g18','Students and teachers after the recital'],['g19','Two flute students play a duet'],['g20','A flute and piano piece at the recital']];
+function row(el,list){var h=list.map(function(p){return '<button type="button" data-src="img/'+p[0]+'.webp" aria-label="Open photo: '+p[1]+'"><img src="img/'+p[0]+'.webp" alt="'+p[1]+'" loading="lazy"></button>'}).join('');el.innerHTML=h+h.replace(/<button /g,'<button tabindex="-1" aria-hidden="true" ')}
+row($('.gal__row.r1'),G.slice(0,10));row($('.gal__row.r2'),G.slice(10));
+var gal=$('#gal');$('#galPause').onclick=function(){var p=gal.classList.toggle('paused');this.textContent=p?'Play photos':'Pause photos';this.setAttribute('aria-pressed',p)};
+var lb=$('#lb');gal.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;lb.querySelector('img').src=b.dataset.src;lb.querySelector('img').alt=b.querySelector('img').alt;lb.classList.add('open')});
+lb.addEventListener('click',function(e){if(e.target.tagName!=='IMG')lb.classList.remove('open')});
+addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('open')});
+
+/* ---------- booking flow (saves leads; emails no one while this is a preview) ---------- */
+LeadFlow($('#lf'),{site:'keyspipes',store:'lf-keyspipes',email:'',sendLabel:'Book my free trial',doneTitle:'Request sent',doneText:'Thanks! Keys & Pipes will call or email you to set up the free trial lesson. You can also call (647) 847-9789.',focus:false,questions:[
+ {id:'instrument',q:'Which instrument?',type:'choice',options:[['Piano','Piano'],['Flute','Flute or piccolo'],['Clarinet','Clarinet'],['Saxophone','Saxophone'],['Recorder','Recorder'],['Not sure','Not sure yet','We will help you choose']]},
+ {id:'who',q:'Who are the lessons for?',type:'choice',options:[['Child','A child','Under 12'],['Teen','A teen'],['Adult','An adult']]},
+ {id:'where',q:'Where would you like lessons?',type:'choice',options:[['Studio','At the studio','Weldrick Road East'],['Home','At home'],['Online','Online']]},
+ {id:'note',q:'Anything we should know? Level, exams, best days?',type:'long',ph:'Optional'},
+ {id:'name',q:"What's your name?",type:'text',ph:'Your name'},
+ {id:'contact',q:'How should we reach you?',type:'contact',ph:'Phone number or email'}]});
+
+/* ---------- public view counter ---------- */
+(function(){var S="keyspipes",U="https://exeupgnbqonkvcvseqmg.supabase.co/rest/v1/",H={apikey:"sb_publishable_rluAQ_DgrbSN16phZasCuQ_gTMgxbmR","Content-Type":"application/json"},seen=false;try{seen=sessionStorage.getItem("vc_"+S)}catch(e){}
+ var p=seen?fetch(U+"site_views?select=views&site=eq."+S,{headers:H}).then(function(r){return r.json()}).then(function(j){return j&&j[0]&&j[0].views}):fetch(U+"rpc/bump_view",{method:"POST",headers:H,body:JSON.stringify({p_site:S})}).then(function(r){return r.json()}).then(function(v){try{sessionStorage.setItem("vc_"+S,"1")}catch(e){}return v});
+ p.then(function(v){v=Number(v);if(v)$('#vc').textContent=v.toLocaleString()}).catch(function(){})})();
+})();
+</script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>
