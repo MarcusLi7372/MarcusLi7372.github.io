@@ -80,6 +80,15 @@
 .sax{position:relative;height:clamp(200px,30vw,300px);background:#0e1622;border-radius:14px;overflow:hidden}
 .sax svg{position:absolute;inset:0;width:100%;height:100%}
 .pad{cursor:pointer}
+.kbonly{display:none}@media (hover:hover) and (pointer:fine){.kbonly{display:inline}}
+.pad text.skl{display:none}
+@media (hover:hover) and (pointer:fine){.pad text.skl{display:block;fill:#1c2a3e;font:700 14px "Rethink Sans",sans-serif;paint-order:stroke;stroke:#ffe08a;stroke-width:6px;stroke-linejoin:round}.pad.knext text.skl{stroke:#fff}}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+.stats{perspective:900px}
+.stats .stat{padding:14px 16px 10px;border-radius:0 0 12px 12px;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .3s;will-change:transform}
+.stats .stat.tilt{transition:transform .08s linear,box-shadow .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),#ffffffd9,#ffffff00 70%);box-shadow:0 18px 40px -18px #1c2a3e55}
+.stats .stat .stat__v{display:inline-block;transition:transform .45s cubic-bezier(.2,.8,.2,1)}.stats .stat.tilt .stat__v{transform:translateZ(30px)}}
+
 .pad .cup{transition:fill .08s}
 .pad text{fill:#e9dcc0;font:600 15px "Rethink Sans",sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
 .pad.on .cup{fill:#fff2c2;stroke:#fff}
@@ -365,7 +374,7 @@
         </div>
         <div class="board" id="b-sax" role="tabpanel" aria-labelledby="t-sax" hidden>
           <div class="sax" id="sax" aria-label="Saxophone with eight keys"></div>
-          <p class="hint muted">Hold a key to play the note. Slide across the keys for a run.</p>
+          <p class="hint muted">Hold a key to play the note. Slide across the keys for a run.<span class="kbonly"> On a computer, play with <kbd>A</kbd> to <kbd>K</kbd>: the letters are on the keys.</span></p>
         </div>
       </div>
     </div>
@@ -612,10 +621,12 @@ var svg=(function(){
   '<path d="'+d(cr([[740,230],[790,262],[836,276]],6))+'" fill="none" stroke="#e8c56a" stroke-width="10" stroke-linecap="round" opacity=".9"/>';
  /* 8 playable key cups along the body */
  var idx=[8,17,26,35,44,53,62,71];o+='</g>';
- SN.forEach(function(n,i){var c=body[idx[i]],x=c[0],y=c[1]+4;o+='<g class="pad" data-m="'+n[0]+'" role="button" aria-label="Saxophone note '+n[1]+'"><circle class="cup" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="24" fill="#d9b25a" stroke="#7a5614" stroke-width="3"/><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="15" fill="url(#pearl)" stroke="#a37a2a" stroke-width="2" pointer-events="none"/><text x="'+x.toFixed(1)+'" y="'+(y+46).toFixed(1)+'">'+n[1]+'</text></g>'});
+ SN.forEach(function(n,i){var c=body[idx[i]],x=c[0],y=c[1]+4;o+='<g class="pad" data-m="'+n[0]+'" role="button" aria-label="Saxophone note '+n[1]+'"><circle class="cup" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="24" fill="#d9b25a" stroke="#7a5614" stroke-width="3"/><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="15" fill="url(#pearl)" stroke="#a37a2a" stroke-width="2" pointer-events="none"/><text x="'+x.toFixed(1)+'" y="'+(y+46).toFixed(1)+'">'+n[1]+'</text><text class="skl" x="'+x.toFixed(1)+'" y="'+(y-38).toFixed(1)+'">'+'ASDFGHJK'[i]+'</text></g>'});
  return o})();
 sax.innerHTML=svg+'</svg>';
-wire(sax,'.pad',saxNote);
+var SXW=wire(sax,'.pad',saxNote);
+addEventListener('keydown',function(e){if(e.repeat||e.metaKey||e.ctrlKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||'')))return;var bs=document.getElementById('b-sax');if(!bs||bs.hidden)return;var k=e.key.toLowerCase(),i='asdfghjk'.indexOf(k);if(i<0||k.length!==1)return;var r=sax.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;SXW.down('s'+k,sax.querySelectorAll('.pad')[i])});
+addEventListener('keyup',function(e){SXW.up('s'+e.key.toLowerCase())});
 
 /* ---------- tabs ---------- */
 var cur='piano';
@@ -823,6 +834,10 @@ document.querySelectorAll('.tapsound').forEach(function(f){var t;function go(){f
  panel.addEventListener('click',function(e){var o=e.target.closest('.opt');if(!o)return;if(o.dataset.where)book({where:o.dataset.where});else if(o.dataset.go==='rec')book({instrument:'Recorder',who:'Child'});else book()})})();
 
 /* result numbers: tap for the detail behind each one */
+/* stat tiles tilt toward the cursor */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('.stats .stat').forEach(function(t){
+ t.addEventListener('pointermove',function(e){var r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;t.classList.add('tilt');t.style.setProperty('--ry',((x-.5)*16).toFixed(2)+'deg');t.style.setProperty('--rx',((.5-y)*14).toFixed(2)+'deg');t.style.setProperty('--mx',(x*100).toFixed(1)+'%');t.style.setProperty('--my',(y*100).toFixed(1)+'%')});
+ t.addEventListener('pointerleave',function(){t.classList.remove('tilt');t.style.setProperty('--rx','0deg');t.style.setProperty('--ry','0deg')})});
 document.querySelectorAll('button.stat').forEach(function(b){var m=b.querySelector('.stat__m');b.addEventListener('click',function(){var on=b.classList.toggle('on');m.textContent=on?b.dataset.more:'';b.setAttribute('aria-expanded',on)});b.setAttribute('aria-expanded','false')});
 
 /* footer: highlight today's hours (Toronto time) */
