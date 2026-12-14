@@ -154,7 +154,7 @@ html.flat #stage{transform:rotateX(var(--rx,0deg))}
 #iburst i{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;background:#fff;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);box-shadow:0 0 12px #fff}
 #iname,#iport{position:absolute;font-family:"Archivo Black";letter-spacing:-.02em;white-space:nowrap;background:linear-gradient(180deg,#fff,#d6dbe5 40%,#7d8598 54%,#eef1f6 72%,#a2aaba);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0}
 #iname{font-size:clamp(44px,10vw,150px)}
-#iport{font-size:clamp(54px,15vw,240px);letter-spacing:-.04em;overflow:hidden;line-height:1}
+#iport{font-size:clamp(54px,15vw,240px);letter-spacing:-.04em;overflow:hidden;line-height:1.1;padding:0 .12em .04em}
 #iport span{display:inline-block;background:inherit;-webkit-background-clip:text;background-clip:text}
 .viewer{position:fixed;z-index:60;left:0;top:0;width:100vw;height:100%;background:var(--ink);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 90px rgba(0,0,0,.7)}
 .viewer[hidden]{display:none}
@@ -335,7 +335,7 @@ function draw(now){var t=(now-t0)/1000,i0=Math.floor(-ox/(CW+G))-1;
   var drift=RM?0:(mod(i,2)?1:-1)*t*14,y=mod(oy+(drift+mod(i,NC)*97)*Z,s.L)-s.L,x=i*(CW+G)+ox;
   el.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) skewY('+sk.toFixed(2)+'deg)'}
  stage.style.setProperty('--rx',rx.toFixed(2)+'deg')}
-var FLAT=/[?&]flat\b/.test(location.search),CO=FLAT?1:Math.cos(14*Math.PI/180),SI=FLAT?0:Math.sin(14*Math.PI/180);if(FLAT)document.documentElement.classList.add('flat');
+var FLAT=!/[?&]tilt\b/.test(location.search),CO=FLAT?1:Math.cos(14*Math.PI/180),SI=FLAT?0:Math.sin(14*Math.PI/180);if(FLAT)document.documentElement.classList.add('flat');
 function pan(dx,dy){ox+=dx*CO-dy*SI;oy+=dx*SI+dy*CO}
 function setZoom(z,sx,sy){z=Math.max(.45,Math.min(1.35,z));if(Math.abs(z-Z)<.005)return;var r=z/Z;if(sx==null){sx=innerWidth/2;sy=innerHeight/2}var L=toLocal(sx,sy),px=L[0],py=L[1];ox=px-(px-ox)*r;oy=py-(py-oy)*r;Z=z;hideHint();if(!mq)mq=requestAnimationFrame(function(){mq=0;measure()})}
 var PT={},pinch=null,probes=[];
@@ -514,7 +514,9 @@ if(window.gsap&&!RM){
  var tl=gsap.timeline({onComplete:endIntro}),ip=$('#iport');ip.innerHTML='PORTFOLIO'.split('').map(function(c){return '<span>'+c+'</span>'}).join('');
  gsap.set(view,{opacity:0,scale:.55});gsap.set('.top,.hint',{opacity:0,y:-10});gsap.set('.dock',{opacity:0,y:30});
  var big=Math.max(innerWidth,innerHeight)/120;
- tl.fromTo('#istar',{scale:.04,rotation:-40},{scale:3.2,rotation:0,duration:3.2,ease:'expo.out'})
+ tl.fromTo('#istar',{scale:.04,rotation:-1080},{scale:3.2,rotation:0,duration:3.2,ease:'expo.out'})
+   .to('#istar',{scale:3.4,duration:.35,ease:'sine.inOut'})
+   .to('#istar',{rotation:900,scale:4,duration:.5,ease:'power3.in'})
    .add(function(){var b=$('#iburst'),h='';for(var k=0;k<50;k++)h+='<i></i>';b.innerHTML=h;var R=Math.hypot(innerWidth,innerHeight)*.6;[].forEach.call(b.children,function(d){var a=Math.random()*6.283,r=R*(.3+Math.random()*.8);gsap.fromTo(d,{x:0,y:0,scale:.3+Math.random()*1.4,opacity:1,rotation:0},{x:Math.cos(a)*r,y:Math.sin(a)*r,rotation:(Math.random()-.5)*600,duration:1.1+Math.random()*.6,ease:'expo.out'});gsap.to(d,{opacity:0,duration:.5,delay:.7+Math.random()*.5})})})
    .to('#istar',{scale:big,opacity:0,duration:.55,ease:'power3.in'},'<')
    .fromTo('#intro',{backgroundColor:'#fff'},{backgroundColor:'#000',duration:.6,ease:'power2.out',immediateRender:false},'<.4')
