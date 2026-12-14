@@ -131,21 +131,35 @@ a{color:inherit}
 .vbar a{font-size:14px;font-weight:600;opacity:.8;white-space:nowrap}
 .vbar .btn{min-height:40px}
 .viewer iframe{flex:1;border:0;width:100%;background:#fff}
-.vload{position:absolute;inset:61px 0 0;overflow:hidden;display:grid;place-items:center;background:var(--ink)}
-.vload.gone{transform:translateY(-102%);transition:transform .75s cubic-bezier(.7,0,.2,1);pointer-events:none}
-.vload .shot{position:absolute;inset:-30px;background-size:cover;background-position:top center;filter:blur(20px) brightness(.4) saturate(1.2);transform:scale(1.1);transition:filter .8s,transform .8s}
-.vload.done .shot{filter:blur(0) brightness(1) saturate(1);transform:scale(1)}
-.vload .mid{position:relative;display:grid;justify-items:center;gap:14px;text-align:center;padding:0 24px;transition:opacity .35s,transform .35s}
-.vload.done .mid{opacity:0;transform:scale(.92)}
-.vload .mk{width:96px;height:96px;color:#fff;filter:drop-shadow(0 10px 30px rgba(255,194,51,.35))}
-.vload .frame{stroke-dasharray:120;stroke-dashoffset:120;animation:draw 1s cubic-bezier(.6,0,.2,1) forwards}
-.vload .star{transform:scale(0) rotate(-180deg);animation:starIn .7s .55s cubic-bezier(.2,1.5,.3,1) forwards,spin 2.2s 1.4s ease-in-out infinite}
-@keyframes draw{to{stroke-dashoffset:0}}
-@keyframes starIn{from{transform:scale(0) rotate(-180deg)}to{transform:scale(1) rotate(0)}}
-@keyframes spin{0%,55%{transform:scale(1) rotate(0)}80%{transform:scale(1.2) rotate(72deg)}100%{transform:scale(1) rotate(72deg)}}
+.viewer.loading iframe{visibility:hidden}
+.vload{position:absolute;inset:61px 0 0;overflow:hidden;display:grid;place-items:center;background:radial-gradient(90% 70% at 50% 40%,#16284a,#070d18 70%)}
+.vload.gone{opacity:0;transition:opacity .45s;pointer-events:none}
+.vload .mid{position:relative;display:grid;justify-items:center;gap:12px;text-align:center;padding:0 20px;width:100%}
+.scene{width:min(440px,88vw);height:auto;overflow:visible}
+.scene .ln{transform-box:fill-box;transform-origin:left center;transform:scaleX(0);animation:type 3.2s steps(12,end) infinite}
+@keyframes type{0%{transform:scaleX(0)}40%,100%{transform:scaleX(1)}}
+.scene .cur{animation:blink .8s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+.scene .armA{transform-box:fill-box;transform-origin:0% 0%;animation:tapA .32s ease-in-out infinite alternate}
+.scene .armB{transform-box:fill-box;transform-origin:0% 0%;animation:tapA .32s .16s ease-in-out infinite alternate}
+@keyframes tapA{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
+.scene .head{transform-box:fill-box;transform-origin:50% 100%;animation:nod 1.6s ease-in-out infinite}
+@keyframes nod{50%{transform:rotate(4deg) translateY(1px)}}
+.scene .spark{animation:spark 1s ease-out infinite;opacity:0}
+.scene .spark:nth-of-type(2){animation-delay:.35s}.scene .spark:nth-of-type(3){animation-delay:.7s}
+@keyframes spark{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(-16px)}}
+.screenglow{animation:glow 2s ease-in-out infinite}@keyframes glow{50%{opacity:.55}}
 .vload .t1{font-size:14px;color:#dfe6f2;font-weight:600}
-.vload .t2{font-family:"Archivo Black";font-size:clamp(28px,5vw,52px);line-height:1.05;text-shadow:0 4px 30px rgba(0,0,0,.6)}
-.pbar{width:min(300px,70vw);height:5px;border-radius:5px;background:rgba(255,255,255,.18);overflow:hidden}.pbar i{display:block;height:100%;width:0;background:var(--star);box-shadow:0 0 14px var(--star);border-radius:5px}
+.vload .t2{font-family:"Archivo Black";font-size:clamp(24px,4.5vw,44px);line-height:1.05}
+.sbarS{display:flex;gap:6px;justify-content:center;margin-top:4px}
+.sbarS svg{width:clamp(22px,6vw,30px);height:auto;overflow:visible}
+.sbarS path{fill:rgba(255,255,255,.08);stroke:rgba(255,255,255,.35);stroke-width:1.2;transition:fill .25s,stroke .25s;transform-box:fill-box;transform-origin:center}
+.sbarS .on path{fill:var(--star);stroke:var(--star);animation:pop .45s cubic-bezier(.2,1.6,.3,1)}
+@keyframes pop{0%{transform:scale(.3)}100%{transform:scale(1)}}
+.pct{font-size:13px;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
+.burst{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.burst svg{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;overflow:visible}
+.burst path{fill:var(--star)}
+.bigstar{position:absolute;inset:0;background:radial-gradient(circle,#ffd463,#ffc233 40%,#f2a900);pointer-events:none;clip-path:polygon(50% 50%,50% 50%,50% 50%)}
 .vload .slow{display:none;margin-top:4px}.vload.slow .slow{display:inline-flex}
 @media(max-width:480px){.vbar a{display:none}}
 .scrim{position:fixed;inset:0;z-index:70;background:rgba(4,8,16,.6);backdrop-filter:blur(4px)}
@@ -217,7 +231,29 @@ label.lab{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
 <section class="viewer" id="viewer" hidden aria-label="Live website">
  <div class="vbar"><span class="name" id="vname"></span><a id="vnew" href="#" target="_blank" rel="noopener">Open in new tab</a><button class="btn btn--star" type="button" id="vexit">Exit</button></div>
  <iframe id="vframe" title="Live website"></iframe>
- <div class="vload" id="vload"><div class="shot" id="vshot"></div><div class="mid"><div id="vmark"></div><div class="t1">Opening the live site</div><div class="t2" id="vt2"></div><div class="pbar"><i id="pbar"></i></div><a class="btn btn--star slow" id="vslow" href="#" target="_blank" rel="noopener">Taking a while? Open in new tab</a></div></div>
+ <div class="vload" id="vload"><div class="mid"><svg class="scene" viewBox="0 0 400 250" aria-hidden="true">
+<ellipse cx="205" cy="236" rx="175" ry="10" fill="rgba(0,0,0,.35)"/>
+<rect x="56" y="112" width="14" height="72" rx="7" fill="#26344f"/><rect x="58" y="176" width="66" height="9" rx="4" fill="#26344f"/><rect x="86" y="185" width="6" height="40" fill="#1b2740"/><rect x="66" y="224" width="46" height="5" rx="2.5" fill="#1b2740"/>
+<path d="M98 182 L156 184 L156 228" fill="none" stroke="#24324f" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="150" y="224" width="22" height="7" rx="3.5" fill="#0c1220"/>
+<path class="armB" d="M118 124 L146 150 L176 156" fill="none" stroke="#2f62d6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="80" y="104" width="46" height="82" rx="22" fill="#3d7bff"/>
+<g class="head"><circle cx="114" cy="84" r="18" fill="#f1c27d"/><path d="M96 82 Q97 62 116 63 Q132 64 132 80 Q124 72 112 74 Q103 75 98 86Z" fill="#1d1a26"/><circle cx="125" cy="86" r="1.8" fill="#1d1a26"/></g>
+<path class="armA" d="M112 124 L140 152 L172 160" fill="none" stroke="#5b8fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="34" y="168" width="346" height="9" rx="4.5" fill="#c99a5b"/><rect x="60" y="177" width="7" height="58" fill="#a87c45"/><rect x="350" y="177" width="7" height="58" fill="#a87c45"/>
+<rect x="150" y="162" width="66" height="6" rx="2" fill="#dfe6f2"/>
+<rect x="268" y="150" width="14" height="18" fill="#9aa6bd"/><rect x="250" y="165" width="50" height="4" rx="2" fill="#9aa6bd"/>
+<rect x="198" y="52" width="156" height="102" rx="9" fill="#0c1220" stroke="#9aa6bd" stroke-width="3"/>
+<rect class="screenglow" x="204" y="58" width="144" height="90" rx="5" fill="#13203a"/>
+<rect class="ln" x="212" y="68" width="70" height="5" rx="2.5" fill="#ffc233"/>
+<rect class="ln" x="220" y="80" width="96" height="5" rx="2.5" fill="#5b8fff" style="animation-delay:.25s"/>
+<rect class="ln" x="220" y="92" width="58" height="5" rx="2.5" fill="#dfe6f2" style="animation-delay:.5s"/>
+<rect class="ln" x="228" y="104" width="84" height="5" rx="2.5" fill="#7ee0a4" style="animation-delay:.75s"/>
+<rect class="ln" x="220" y="116" width="64" height="5" rx="2.5" fill="#5b8fff" style="animation-delay:1s"/>
+<rect class="ln" x="212" y="128" width="40" height="5" rx="2.5" fill="#ffc233" style="animation-delay:1.25s"/>
+<rect class="cur" x="256" y="127" width="3" height="8" fill="#fff"/>
+<g fill="#ffc233"><circle class="spark" cx="168" cy="156" r="2"/><circle class="spark" cx="186" cy="154" r="1.6"/><circle class="spark" cx="202" cy="157" r="2"/></g>
+</svg><div class="t1">Building your site</div><div class="t2" id="vt2"></div><div class="sbarS" id="sbarS"><svg viewBox="9 12 14 13"><path d="M16.00 12.40 L17.65 16.73 L22.28 16.96 L18.66 19.87 L19.88 24.34 L16.00 21.80 L12.12 24.34 L13.34 19.87 L9.72 16.96 L14.35 16.73Z"/></svg><svg viewBox="9 12 14 13"><path d="M16.00 12.40 L17.65 16.73 L22.28 16.96 L18.66 19.87 L19.88 24.34 L16.00 21.80 L12.12 24.34 L13.34 19.87 L9.72 16.96 L14.35 16.73Z"/></svg><svg viewBox="9 12 14 13"><path d="M16.00 12.40 L17.65 16.73 L22.28 16.96 L18.66 19.87 L19.88 24.34 L16.00 21.80 L12.12 24.34 L13.34 19.87 L9.72 16.96 L14.35 16.73Z"/></svg><svg viewBox="9 12 14 13"><path d="M16.00 12.40 L17.65 16.73 L22.28 16.96 L18.66 19.87 L19.88 24.34 L16.00 21.80 L12.12 24.34 L13.34 19.87 L9.72 16.96 L14.35 16.73Z"/></svg><svg viewBox="9 12 14 13"><path d="M16.00 12.40 L17.65 16.73 L22.28 16.96 L18.66 19.87 L19.88 24.34 L16.00 21.80 L12.12 24.34 L13.34 19.87 L9.72 16.96 L14.35 16.73Z"/></svg><svg viewBox="9 12 14 13"><path d="M16.00 12.40 L17.65 16.73 L22.28 16.96 L18.66 19.87 L19.88 24.34 L16.00 21.80 L12.12 24.34 L13.34 19.87 L9.72 16.96 L14.35 16.73Z"/></svg><svg viewBox="9 12 14 13"><path d="M16.00 12.40 L17.65 16.73 L22.28 16.96 L18.66 19.87 L19.88 24.34 L16.00 21.80 L12.12 24.34 L13.34 19.87 L9.72 16.96 L14.35 16.73Z"/></svg><svg viewBox="9 12 14 13"><path d="M16.00 12.40 L17.65 16.73 L22.28 16.96 L18.66 19.87 L19.88 24.34 L16.00 21.80 L12.12 24.34 L13.34 19.87 L9.72 16.96 L14.35 16.73Z"/></svg><svg viewBox="9 12 14 13"><path d="M16.00 12.40 L17.65 16.73 L22.28 16.96 L18.66 19.87 L19.88 24.34 L16.00 21.80 L12.12 24.34 L13.34 19.87 L9.72 16.96 L14.35 16.73Z"/></svg><svg viewBox="9 12 14 13"><path d="M16.00 12.40 L17.65 16.73 L22.28 16.96 L18.66 19.87 L19.88 24.34 L16.00 21.80 L12.12 24.34 L13.34 19.87 L9.72 16.96 L14.35 16.73Z"/></svg></div><div class="pct" id="pct">0%</div><a class="btn btn--star slow" id="vslow" href="#" target="_blank" rel="noopener">Taking a while? Open in new tab</a></div><div class="burst" id="burst"></div><div class="bigstar" id="bigstar"></div><template id="starp"><path d="M16.00 12.40 L17.65 16.73 L22.28 16.96 L18.66 19.87 L19.88 24.34 L16.00 21.80 L12.12 24.34 L13.34 19.87 L9.72 16.96 L14.35 16.73Z"/></template></div>
 </section>
 <div class="scrim" id="scrim" hidden></div>
 <aside class="panel" id="panel" aria-label="Get a free preview" hidden>
@@ -290,22 +326,36 @@ function loop(now){last=now;
  requestAnimationFrame(loop)}
 view.addEventListener('click',function(e){var el=e.target.closest('.tile')||document.elementsFromPoint(e.clientX,e.clientY).map(function(n){return n.closest&&n.closest('.tile')}).filter(Boolean)[0];if(!el||moved>6)return;if(el.dataset.k){openFolder('cards');return}openSite(SITES[el.dataset.s],el)});
 var hinted=false;function hideHint(){if(hinted)return;hinted=true;$('#hint').style.opacity=0}
-var viewer=$('#viewer'),vframe=$('#vframe'),vload=$('#vload'),fromEl=null,fromRect=null,curUrl='',ready=0,lt1=null,lt2=null,MARK=$('#logo .mk').outerHTML;
-function resetLoader(){clearTimeout(lt1);clearTimeout(lt2);vload.className='vload';if(window.gsap)gsap.killTweensOf('#pbar');$('#pbar').style.width='0%'}
+var viewer=$('#viewer'),vframe=$('#vframe'),vload=$('#vload'),fromEl=null,fromRect=null,curUrl='',ready=0,lt2=null,prog={v:0},ptw=null,fin=null,STARP=$('#starp').innerHTML,bs={r:0,a:-90};
+var sb=[].slice.call(document.querySelectorAll('#sbarS svg'));
+function setProg(v){var n=Math.round(v);$('#pct').textContent=n+'%';var k=Math.floor(v/10+.001);sb.forEach(function(s,i){var on=i<k;if(on!==s.classList.contains('on'))s.classList.toggle('on',on)})}
+function resetLoader(){clearTimeout(lt2);if(ptw)ptw.kill();if(fin)fin.kill();prog.v=0;setProg(0);vload.className='vload';$('#burst').innerHTML='';bs.r=0;bs.a=-90;starClip();if(window.gsap)gsap.set(vload,{opacity:1})}
+function starClip(){var W=vload.clientWidth||innerWidth,H=vload.clientHeight||innerHeight,cx=W/2,cy=H/2,p=[];for(var i=0;i<10;i++){var a=(bs.a-90+i*36)*Math.PI/180,r=i%2?bs.r*.42:bs.r;p.push((cx+r*Math.cos(a)).toFixed(1)+'px '+(cy+r*Math.sin(a)).toFixed(1)+'px')}$('#bigstar').style.clipPath='polygon('+p.join(',')+')'}
 function openSite(S,el){closeSheet();viewerOpen=true;fromEl=el;fromRect=el.getBoundingClientRect();curUrl=S.url;ready=0;resetLoader();
- var im=el.querySelector('.ph img')||el.querySelector('img');$('#vshot').style.backgroundImage=im?'url('+im.src+')':'none';
- $('#vmark').innerHTML=MARK;$('#vt2').textContent=S.name;$('#vname').textContent=S.name;$('#vnew').href=S.url;$('#vslow').href=S.url;viewer.hidden=false;
- if(window.gsap&&!RM)gsap.fromTo('#pbar',{width:'0%'},{width:'88%',duration:2.6,ease:'power2.out'});else $('#pbar').style.width='60%';
- var t0=performance.now();lt2=setTimeout(function(){vload.classList.add('slow')},7000);
+ viewer.classList.add('loading');$('#vt2').textContent=S.name;$('#vname').textContent=S.name;$('#vnew').href=S.url;$('#vslow').href=S.url;viewer.hidden=false;viewer._t0=performance.now();
+ if(window.gsap&&!RM)ptw=gsap.to(prog,{v:80,duration:2.4,ease:'power1.out',onUpdate:function(){setProg(prog.v)}});else setProg(60);
+ lt2=setTimeout(function(){vload.classList.add('slow')},8000);
  var go=function(){vframe.src=S.url};
  if(window.gsap&&!RM)gsap.fromTo(viewer,{left:fromRect.left,top:fromRect.top,width:fromRect.width,height:fromRect.height,borderRadius:16,rotation:-10},{left:0,top:0,width:innerWidth,height:innerHeight,borderRadius:0,rotation:0,duration:.75,ease:'expo.inOut',onComplete:go});
  else{Object.assign(viewer.style,{left:'0px',top:'0px',width:innerWidth+'px',height:innerHeight+'px',borderRadius:'0'});go()}
- viewer._t0=t0;setTimeout(function(){$('#vexit').focus()},60)}
-vframe.addEventListener('load',function(){if(!viewerOpen||!curUrl||ready)return;ready=1;var wait=Math.max(0,1700-(performance.now()-viewer._t0));
- lt1=setTimeout(function(){clearTimeout(lt2);vload.classList.remove('slow');
-  if(window.gsap&&!RM)gsap.to('#pbar',{width:'100%',duration:.3,ease:'power2.out'});else $('#pbar').style.width='100%';
-  setTimeout(function(){vload.classList.add('done');setTimeout(function(){vload.classList.add('gone')},750)},320)},wait)});
-function closeSite(){if(!viewerOpen)return;curUrl='';vframe.removeAttribute('src');resetLoader();
+ setTimeout(function(){$('#vexit').focus()},60)}
+function boom(){var b=$('#burst'),W=vload.clientWidth,H=vload.clientHeight,R=Math.hypot(W,H)*.6,h='';
+ for(var i=0;i<46;i++)h+='<svg viewBox="9 12 14 13">'+STARP+'</svg>';b.innerHTML=h;
+ var tl=gsap.timeline();
+ [].forEach.call(b.children,function(s){var a=Math.random()*Math.PI*2,d=R*(.35+Math.random()*.75),sc=.5+Math.random()*1.6;
+  tl.fromTo(s,{x:0,y:0,scale:0,rotation:0,opacity:1},{x:Math.cos(a)*d,y:Math.sin(a)*d,scale:sc,rotation:(Math.random()-.5)*540,duration:1+Math.random()*.5,ease:'expo.out'},0).to(s,{opacity:0,duration:.4},.8+Math.random()*.4)});
+ tl.add(function(){viewer.classList.remove('loading')},1.2).to('.vload .mid',{scale:.85,opacity:0,duration:.35,ease:'power2.in'},0)
+   .fromTo(bs,{r:0,a:-90},{r:70,a:0,duration:.55,ease:'back.out(2)',onUpdate:starClip},.15)
+   .to(bs,{r:Math.hypot(W,H)*1.3,a:72,duration:.75,ease:'power3.in',onUpdate:starClip},.85)
+   .to(vload,{opacity:0,duration:.35},1.62)
+   .add(function(){vload.classList.add('gone')});
+ return tl}
+vframe.addEventListener('load',function(){if(!viewerOpen||!curUrl||ready)return;ready=1;var wait=Math.max(0,2600-(performance.now()-viewer._t0));
+ setTimeout(function(){if(!viewerOpen)return;clearTimeout(lt2);vload.classList.remove('slow');if(ptw)ptw.kill();
+  if(window.gsap&&!RM){fin=gsap.timeline();fin.to(prog,{v:100,duration:.45,ease:'power2.out',onUpdate:function(){setProg(prog.v)}}).add(function(){fin2=boom()},'+=.15')}
+  else{setProg(100);vload.classList.add('gone');viewer.classList.remove('loading')}},wait)});
+var fin2=null;
+function closeSite(){if(!viewerOpen)return;curUrl='';vframe.removeAttribute('src');if(fin2)fin2.kill();resetLoader();if(window.gsap)gsap.set('.vload .mid',{clearProps:'all'});
  var r=fromEl&&fromEl.isConnected?fromEl.getBoundingClientRect():fromRect;
  var done=function(){viewer.hidden=true;viewerOpen=false;if(fromEl&&fromEl.isConnected)fromEl.focus({preventScroll:true})};
  if(window.gsap&&!RM)gsap.to(viewer,{left:r.left,top:r.top,width:r.width,height:r.height,borderRadius:16,rotation:-10,duration:.55,ease:'expo.inOut',onComplete:done});else done()}
@@ -387,6 +437,7 @@ render();
  var p=seen?fetch(U+'site_views?select=views&site=eq.'+SITE,{headers:H}).then(function(r){return r.json()}).then(function(j){return j&&j[0]&&j[0].views}):fetch(U+'rpc/bump_view',{method:'POST',headers:H,body:JSON.stringify({p_site:SITE})}).then(function(r){return r.json()}).then(function(v){try{sessionStorage.setItem('vc_'+SITE,'1')}catch(e){}return v});
  p.then(function(v){v=Number(v);if(v)$('#vc').textContent=v.toLocaleString()}).catch(function(){})})();
 
+if(window.gsap)gsap.ticker.lagSmoothing(0);
 var intro=$('#intro');
 function endIntro(){if(introDone)return;introDone=true;intro.remove();setTimeout(peek,700);setTimeout(toast,11000)}
 measure();requestAnimationFrame(loop);
