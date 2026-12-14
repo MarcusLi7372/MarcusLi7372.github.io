@@ -305,9 +305,9 @@ label.lab{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
 var $=function(s){return document.querySelector(s)};
 var RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 var CONTACT={email:'5stars.n.sites@gmail.com',phone:'416-998-1177',instagram:'',tiktok:''};
-var SITES={laser:{name:'Laser Lab',url:'https://www.laser-lab.ca'},fgn:{name:'Foking Good Nails',url:'https://foking-good-nails.vercel.app'},kp:{name:'Keys & Pipes Music',url:'https://keys-and-pipes-preview.vercel.app'},verdo:{name:'Verdo Landscaping',url:'https://verdo-landscaping.vercel.app'},sparkle:{name:'Sparkle Armor',url:'https://sparkle-armor-preview.vercel.app'},ct:{name:'839A Caution Tape Alpha',url:'https://ctr839a.com'},aim:{name:'AI Motion',url:'https://ai-motion.vercel.app'},risk:{name:'Risk Radar',url:'https://region-risk.vercel.app'}};
-var D='fgn_d0 fgn_d1 fgn_d3 fgn_d4 fgn_d5 kp_d0 kp_d2 kp_d3 kp_d4 laser_d0 laser_d1 laser_d2 sparkle_d0 sparkle_d1 sparkle_d2 sparkle_d3 sparkle_d4 sparkle_d5 sparkle_d6 verdo_d0 verdo_d1 verdo_d2 verdo_d3 verdo_d4 ct_d0 ct_d1 ct_d3 aim_d0 aim_d1 risk_d0'.split(' ');
-var M='fgn_m0 fgn_m1 kp_m0 kp_m1 laser_m0 laser_m1 sparkle_m0 sparkle_m1 verdo_m0 verdo_m1 ct_m0 ct_m1 aim_m0 risk_m0'.split(' ');
+var SITES={laser:{name:'Laser Lab',url:'https://www.laser-lab.ca'},fgn:{name:'Foking Good Nails',url:'https://foking-good-nails.vercel.app'},kp:{name:'Keys & Pipes Music',url:'https://keys-and-pipes-preview.vercel.app'},verdo:{name:'Verdo Landscaping',url:'https://verdo-landscaping.vercel.app'},sparkle:{name:'Sparkle Armor',url:'https://sparkle-armor-preview.vercel.app'},ct:{name:'839A Caution Tape Alpha',url:'https://ctr839a.com'}};
+var D='fgn_d0 fgn_d1 fgn_d3 fgn_d4 fgn_d5 kp_d0 kp_d2 kp_d3 kp_d4 laser_d0 laser_d1 laser_d2 sparkle_d0 sparkle_d1 sparkle_d2 sparkle_d3 sparkle_d4 sparkle_d5 sparkle_d6 verdo_d0 verdo_d1 verdo_d2 verdo_d3 verdo_d4 ct_d0 ct_d1 ct_d3'.split(' ');
+var M='fgn_m0 fgn_m1 kp_m0 kp_m1 laser_m0 laser_m1 sparkle_m0 sparkle_m1 verdo_m0 verdo_m1 ct_m0 ct_m1'.split(' ');
 var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 function site(it){return it.f?it.f.split('_')[0]:'k'}
