@@ -352,9 +352,9 @@ var viewerOpen=false,panelOpen=false,introDone=false;
 function seqLen(s){var h=0;s.forEach(function(it){h+=(it.t==='d'?CW*.625:CW*1.25+G)+G});return h}
 var Z=1,mq=0;function measure(){var cs=getComputedStyle(document.documentElement);CW=parseFloat(cs.getPropertyValue('--cw'))*Z;G=Math.max(6,parseFloat(cs.getPropertyValue('--g'))*Z);stage.style.setProperty('--cw',CW+'px');stage.style.setProperty('--g',G+'px');stage.classList.toggle('small',CW<160);
  var W=stage.offsetWidth,H=stage.offsetHeight;ncols=Math.ceil(W/(CW+G))+2;
- SEQ.forEach(function(s){s.L=seqLen(s);s.rep=Math.ceil(H/s.L)+2});
+ var repCh=false;SEQ.forEach(function(s){s.L=seqLen(s);var need=Math.ceil(H/s.L)+2;if(!s.rep||need>s.rep){s.rep=need+2;repCh=true}});
  while(cols.length<ncols){var el=document.createElement('div');el.className='col';stage.appendChild(el);cols.push(el)}
- cols.forEach(function(el,k){el.style.display=k<ncols?'':'none';el._i=null});draw(performance.now())}
+ cols.forEach(function(el,k){el.style.display=k<ncols?'':'none';if(repCh)el._i=null});draw(performance.now())}
 function mod(a,n){return((a%n)+n)%n}
 function draw(now){var t=(now-t0)/1000,i0=Math.floor(-ox/(CW+G))-1;
  for(var a=0;a<ncols;a++){var i=i0+a,el=cols[a],s=SEQ[mod(i,NC)];
@@ -364,7 +364,9 @@ function draw(now){var t=(now-t0)/1000,i0=Math.floor(-ox/(CW+G))-1;
  stage.style.setProperty('--rx',rx.toFixed(2)+'deg')}
 var FLAT=!/[?&]tilt\b/.test(location.search),CO=FLAT?1:Math.cos(14*Math.PI/180),SI=FLAT?0:Math.sin(14*Math.PI/180);if(FLAT)document.documentElement.classList.add('flat');
 function pan(dx,dy){ox+=dx*CO-dy*SI;oy+=dx*SI+dy*CO}
-function setZoom(z,sx,sy){z=Math.max(.45,Math.min(1.35,z));if(Math.abs(z-Z)<.005)return;var r=z/Z;if(sx==null){sx=innerWidth/2;sy=innerHeight/2}var L=toLocal(sx,sy),px=L[0],py=L[1];ox=px-(px-ox)*r;oy=py-(py-oy)*r;Z=z;hideHint();if(!mq)mq=requestAnimationFrame(function(){mq=0;measure()})}
+var TZ=1,zax=null,zay=null,pwx=0,pwy=0;
+function setZoom(z,sx,sy){TZ=Math.max(.45,Math.min(1.35,z));if(sx==null){sx=innerWidth/2;sy=innerHeight/2}zax=sx;zay=sy;hideHint()}
+function applyZoom(z,sx,sy){var r=z/Z,L=toLocal(sx,sy),px=L[0],py=L[1];ox=px-(px-ox)*r;oy=py-(py-oy)*r;Z=z;measure()}
 var PT={},pinch=null,probes=[];
 (function(){var W=stage.offsetWidth,H=stage.offsetHeight;[[.3,.3],[.7,.3],[.7,.7],[.3,.7]].forEach(function(f){var d=document.createElement('i');d.style.cssText='position:absolute;width:0;height:0;pointer-events:none;left:'+(f[0]*100)+'%;top:'+(f[1]*100)+'%';d._f=f;stage.appendChild(d);probes.push(d)})})();
 function toLocal(sx,sy){var W=stage.offsetWidth,H=stage.offsetHeight,A=[],B=[];
@@ -378,17 +380,19 @@ view.addEventListener('pointerdown',function(e){PT[e.pointerId]={x:e.clientX,y:e
 addEventListener('pointermove',function(e){if(PT[e.pointerId]){PT[e.pointerId]={x:e.clientX,y:e.clientY};if(pinch){var d=pdist();if(d&&pinch.d){var k=Object.keys(PT),a=PT[k[0]],b=PT[k[1]];setZoom(pinch.z*d/pinch.d,(a.x+b.x)/2,(a.y+b.y)/2)}}}},true);
 function pup(e){delete PT[e.pointerId];if(Object.keys(PT).length<2)pinch=null}
 addEventListener('pointerup',pup,true);addEventListener('pointercancel',pup,true);
-document.querySelectorAll('[data-zoom]').forEach(function(b){b.addEventListener('click',function(){setZoom(Z*(+b.dataset.zoom>0?1.25:0.8))})});
+document.querySelectorAll('[data-zoom]').forEach(function(b){b.addEventListener('click',function(){setZoom(TZ*(+b.dataset.zoom>0?1.25:0.8))})});
 var down=false,moved=0,lx,ly,lt,last=performance.now(),mx=innerWidth/2,my=innerHeight/2;
 view.addEventListener('pointerdown',function(e){if(e.button||pinch)return;down=true;moved=0;lx=e.clientX;ly=e.clientY;lt=performance.now();vx=vy=0;view.classList.add('drag')});
 addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY;if(!down||pinch)return;var dx=e.clientX-lx,dy=e.clientY-ly,now=performance.now(),dt=Math.max(1,now-lt);moved+=Math.abs(dx)+Math.abs(dy);pan(dx,dy);vx=dx/dt*16;vy=dy/dt*16;lx=e.clientX;ly=e.clientY;lt=now;if(moved>6)hideHint()});
 function up(){if(!down)return;down=false;view.classList.remove('drag')}
 addEventListener('pointerup',up);addEventListener('pointercancel',up);
-view.addEventListener('wheel',function(e){e.preventDefault();if(e.ctrlKey||e.metaKey){setZoom(Z*Math.exp(-e.deltaY*.01),e.clientX,e.clientY);return}var dx=-(e.shiftKey?e.deltaY:e.deltaX),dy=e.shiftKey?0:-e.deltaY;pan(dx*.8,dy*.8);vx=dx*.04;vy=dy*.04;hideHint()},{passive:false});
-addEventListener('keydown',function(e){if(viewerOpen||panelOpen)return;if(e.key==='-'||e.key==='_'){setZoom(Z*.8);return}if(e.key==='='||e.key==='+'){setZoom(Z*1.25);return}var s=90,m={ArrowLeft:[s,0],ArrowRight:[-s,0],ArrowUp:[0,s],ArrowDown:[0,-s]}[e.key];if(!m||(e.target.closest&&e.target.closest('.sheet,.dock')))return;e.preventDefault();pan(m[0],m[1])});
+view.addEventListener('wheel',function(e){e.preventDefault();if(e.ctrlKey||e.metaKey){setZoom(TZ*Math.exp(-e.deltaY*.01),e.clientX,e.clientY);return}var k=e.deltaMode===1?18:e.deltaMode===2?innerHeight:1,dx=-(e.shiftKey?e.deltaY:e.deltaX)*k,dy=(e.shiftKey?0:-e.deltaY)*k;pwx+=dx*.85;pwy+=dy*.85;vx=vy=0;hideHint()},{passive:false});
+addEventListener('keydown',function(e){if(viewerOpen||panelOpen)return;if(e.key==='-'||e.key==='_'){setZoom(TZ*.8);return}if(e.key==='='||e.key==='+'){setZoom(TZ*1.25);return}var s=90,m={ArrowLeft:[s,0],ArrowRight:[-s,0],ArrowUp:[0,s],ArrowDown:[0,-s]}[e.key];if(!m||(e.target.closest&&e.target.closest('.sheet,.dock')))return;e.preventDefault();pan(m[0],m[1])});
 var g1={x:mx,y:my},g2={x:mx,y:my},gl=document.querySelectorAll('#glow i'),spot=$('#spot');
 function loop(now){last=now;
- if(!down&&!viewerOpen&&(Math.abs(vx)>.05||Math.abs(vy)>.05)){pan(vx,vy);vx*=.93;vy*=.93}
+ if(!viewerOpen&&Math.abs(TZ-Z)>.0004){var nz=Math.abs(TZ-Z)<.0015?TZ:Z+(TZ-Z)*(pinch?.45:.16);applyZoom(nz,zax==null?innerWidth/2:zax,zay==null?innerHeight/2:zay)}
+ if(!viewerOpen&&(Math.abs(pwx)>.05||Math.abs(pwy)>.05)){var qx=pwx*.16,qy=pwy*.16;pan(qx,qy);pwx-=qx;pwy-=qy;vx=vx*.6+qx*.4;vy=vy*.6+qy*.4}
+ else if(!down&&!viewerOpen&&(Math.abs(vx)>.05||Math.abs(vy)>.05)){pan(vx,vy);vx*=.94;vy*=.94}
  var tsk=Math.max(-9,Math.min(9,vx*.9)),trx=(FLAT?0:20)+Math.max(-8,Math.min(8,vy*.6));
  sk+=(tsk-sk)*.12;rx+=(trx-rx)*.1;
  if(!viewerOpen)draw(now);
