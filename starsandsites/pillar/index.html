@@ -241,6 +241,18 @@ label.lab{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
 .lead{color:#5d6a80}
 .plist{margin-top:26px;border-top:1px solid #e3ddd0;padding-top:18px;display:grid;gap:12px;font-weight:600}
 .plist .copy{background:var(--ink);color:#fff;margin-left:8px}
+/* free-preview side panel: glass */
+.panel{background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.04)),rgba(10,16,30,.38);color:#fff;border-left:1px solid rgba(255,255,255,.22);backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);box-shadow:inset 1px 0 0 rgba(255,255,255,.3),-30px 0 60px -20px rgba(0,0,0,.6)}
+.panel .px{background:rgba(255,255,255,.14);color:#fff}
+.panel .px:hover{background:rgba(255,255,255,.24)}
+.panel .sub,.panel .back,.panel .saved,.panel .lead{color:var(--muted)}
+.panel .bar{background:rgba(255,255,255,.14)}.panel .bar i{background:var(--star)}
+.panel .opt,.panel .field{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff}
+.panel .opt:hover,.panel .field:focus{border-color:var(--star)}
+.panel .field::placeholder{color:rgba(255,255,255,.5)}
+.panel .err{color:#ff8a80}
+.panel .plist{border-top-color:rgba(255,255,255,.18)}
+.panel .plist .copy{background:rgba(255,255,255,.14);color:#fff}
 @media(max-width:700px){.vbar{padding-top:max(10px,env(safe-area-inset-top))}}
 .trail{position:fixed;z-index:50;left:0;top:0;width:10px;height:10px;margin:-5px;pointer-events:none;background:var(--star);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
 .shoot{position:fixed;z-index:2;left:0;top:0;width:160px;height:2px;border-radius:2px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,226,140,.9));filter:drop-shadow(0 0 6px #ffc233)}
